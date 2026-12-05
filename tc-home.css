@@ -201,3 +201,5 @@ html.wg-light .al-notice small{color:var(--red)}
  .al-board>div+div{border-left:0; border-top:1px solid var(--line)}
  .al-board>div+div{padding-top:30px}
 }
+.tc-land>*{position:relative; z-index:1}
+.tc-land>.tc-land-title{z-index:2}

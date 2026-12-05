@@ -2553,3 +2553,22 @@ html.wg-light .wg-sec-text small{color:var(--gold-text)!important}
 
 /* ospiti in linea senza avatar */
 li.visitatore .aa.thumbs a{border-radius:50%!important}
+
+/* scheda dell'account accanto ai post fuori gioco: ritratto ad arco */
+.al3-ac-pic{border:1px solid color-mix(in srgb, var(--gold) 55%, transparent)!important; border-radius:999px 999px 10px 10px!important; background:var(--panel3)!important; box-shadow:0 0 0 4px var(--panel), 0 0 24px rgba(var(--acc-rgb),.22)!important; overflow:visible!important}
+.al3-ac-pic img, .al3-ac-pic span{border-radius:999px 999px 7px 7px}
+.al3-ac-pic span{font-family:var(--f-goth)!important; text-transform:lowercase; color:var(--text-strong)!important; text-shadow:var(--glow)}
+.al3-ac-pic::before, .al3-ac-pic::after{content:'\2726'!important; width:auto!important; height:auto!important; border:0!important; top:auto!important; bottom:-13px!important; font:400 11px/1 var(--f-display); color:var(--gold-text); text-shadow:0 0 8px var(--gold)}
+.al3-ac-pic::before{left:-13px!important}
+.al3-ac-pic::after{right:-13px!important; left:auto!important}
+.al3-ac-grp{transform:none!important; border-radius:20px!important; font-family:var(--f-text)!important}
+.al3-ac-grp.is-staff{background:linear-gradient(90deg, var(--gold), var(--rose))!important; border-color:transparent!important}
+.al3-ac-facts>div{border-left-width:1px!important; border-radius:10px}
+.al3-ac-facts b{font:400 18px/1 var(--f-display)!important}
+/* titoli degli ultimi messaggi: come sono scritti */
+.wg-card .wg-last-title{text-transform:none!important; letter-spacing:0!important}
+/* cupola dei gruppi: piu' respiro sotto il sottotitolo */
+.board .mback_center{padding-bottom:40px!important}
+.board .mback_center::before{bottom:110px}
+#forum .container>.board .mback_center{padding-bottom:30px!important}
+#forum .container>.board .mback_center::before{bottom:86px}
