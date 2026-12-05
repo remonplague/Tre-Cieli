@@ -197,12 +197,12 @@ html.tc-day .tc-card-last:hover .tc-lt{background:rgba(255,255,255,.95)}
 html.tc-day .tc-land::after{background:radial-gradient(ellipse at 50% 45%, rgba(239,236,231,.1), rgba(239,236,231,.65) 70%), linear-gradient(180deg, transparent 60%, var(--tc-frame))}
 .tc-land>*{position:relative; z-index:1}
 .tc-land .tc-kick{color:var(--tc-soft); letter-spacing:.46em}
-.tc-arches{display:flex; align-items:flex-end; justify-content:center; gap:26px; margin:26px 0 0}
+.tc-arches{display:flex; align-items:flex-end; justify-content:center; gap:26px; margin:46px 0 0}
 .tc-arch{position:relative; display:block; width:150px; height:250px; border-radius:75px 75px 0 0; padding:6px; border:1px solid rgba(236,232,239,.35); box-shadow:0 0 40px var(--ag, rgba(171,157,200,.35)), inset 0 0 0 1px rgba(0,0,0,.4); transition:transform .5s, box-shadow .5s}
 .tc-arch.is-main{width:200px; height:330px; border-radius:100px 100px 0 0}
 .tc-arch i{position:absolute; inset:6px; border-radius:inherit; background:center/cover no-repeat; filter:grayscale(1) contrast(1.1) brightness(.85)}
 .tc-arch::after{content:''; position:absolute; inset:6px; border-radius:inherit; background:linear-gradient(180deg, transparent 40%, var(--ag2, rgba(171,157,200,.45)))}
-.tc-arch b{position:absolute; left:0; right:0; bottom:16px; z-index:1; font:700 9px var(--f-ui); letter-spacing:.34em; text-transform:uppercase; color:#f2eff5}
+.tc-arch b{position:absolute; left:-20px; right:-20px; top:-26px; z-index:1; font:700 9px var(--f-ui); letter-spacing:.34em; text-transform:uppercase; color:var(--tc-soft)}
 .tc-arch:hover{transform:translateY(-6px); box-shadow:0 0 60px var(--ag, rgba(171,157,200,.5))}
 .tc-arch .tc-spark{position:absolute; bottom:-14px; font-size:10px; color:rgba(236,232,239,.7)}
 .tc-arch .tc-spark.l{left:-12px} .tc-arch .tc-spark.r{right:-12px}
