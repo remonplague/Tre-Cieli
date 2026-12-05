@@ -1,7 +1,8 @@
 # Tre Cieli
 
 Skin e script del forum **Tre Cieli** (acotarproject.forumfree.it), un GDR play by forum
-nel Maasverse: Prythian, Midgard (Lunathion) ed Erilea, con storia e personaggi originali.
+nel Maasverse, con storia e personaggi originali. I tre mondi: **Ataraxia** (Prythian e le Sette Corti),
+**Midgard** (Lunathion) e **Iphraxia** (Erilea e i suoi regni).
 
 ## File
 
@@ -10,7 +11,7 @@ nel Maasverse: Prythian, Midgard (Lunathion) ed Erilea, con storia e personaggi 
 | `tc-boot.js` | Avvio: dati salvati, tema Notte/Giorno, ingresso riservato agli utenti registrati | Riquadro "in cima", per primo |
 | `tc.css` | Tutta la grafica del forum (Notte e Giorno) | Riquadro "in cima", su tutte le pagine |
 | `tc.js` | Tutti gli script (vedi sotto) | Riquadro "in cima", su tutte le pagine |
-| `tc-home.css` | Grafica della homepage: arrivo con i tre archi, il velo, bacheca, ultime attivita' | Riquadro "homepage" |
+| `tc-home.css` | Grafica della homepage: arrivo con i tre archi e cruscotto (il velo, aggiornamenti, ultime attivita', guida, staff) | Riquadro "homepage" |
 | `forumfree/` | Il codice da incollare nei riquadri di ForumFree e in "Colori e stili" | — |
 
 `forumfree/colori-e-stili.css` e' una base di emergenza: vale solo se i file di GitHub
@@ -42,7 +43,7 @@ sezioni in `WG_CONFIG.sections` (colore, foto, citazione).
 ## Aggiornare
 
 I file arrivano al forum tramite jsDelivr, sempre con una versione fissa
-(per esempio `@v3` nell'indirizzo, cioe' la release "v3").
+(per esempio `@v4` nell'indirizzo, cioe' la release "v4").
 Una modifica qui diventa visibile sul forum solo quando si pubblica una nuova
 release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFree.
 
@@ -65,3 +66,8 @@ release e si aggiorna quel numero nei riquadri "in cima" e "homepage" di ForumFr
   scheda accanto ai post e testo di gioco come un romanzo, profilo, lista utenti e
   Messenger. Gruppi della homepage sotto una cupola con foto, filigrana e titolo gotico;
   ritratti ad arco con stelline; Notte e Giorno.
+- **v4**: i mondi diventano Ataraxia, Midgard e Iphraxia (Prythian ed Erilea restano le terre
+  dentro i mondi); archi in homepage con Midgard al centro; cruscotto compatto (il velo,
+  aggiornamenti, ultime attivita', guida, staff con i ritratti, collegamenti rapidi); i gruppi di
+  sezioni sotto una cupola senza foto, con filigrana e titolo gotico; ogni sezione ha di nuovo
+  il suo colore, sottovoce; il fondatore compare come Amministrazione.

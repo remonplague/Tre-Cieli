@@ -9,6 +9,13 @@ try {
   });
 } catch (e) {}
 /* foto in bianco e nero da Unsplash (licenza Unsplash) */
+/* nome del gruppo di un utente: il fondatore arriva con id 0, ma e' l'amministrazione */
+function tcGroup(u, fb) {
+  var g = (u && u.group) || {};
+  if (/admin|founder/i.test(String(g["class"] || "") + " " + String(g.name || ""))) return "Amministrazione";
+  if (/moderat/i.test(String(g["class"] || "") + " " + String(g.name || ""))) return "Moderazione";
+  return (+g.id && g.name) || fb || "";
+}
 function tcPhoto(id, w) {
   return id ? "https://images.unsplash.com/photo-" + id + "?w=" + (w || 900) + "&q=60&sat=-100&auto=format&fit=crop" : "";
 }
@@ -19,7 +26,7 @@ var WG_CONFIG = {
   title: "Tre Cieli",
   absenceTopic: "",
   minChars: 0,
-  tagline: "GDR play by forum · Prythian, Midgard, Erilea",
+  tagline: "GDR play by forum · Ataraxia, Midgard, Iphraxia",
   banner: tcPhoto("1781345977602-5cfe632fda29", 1800),
   banners: [],
   nav: [
@@ -64,7 +71,7 @@ var WG_CONFIG = {
   hiddenSections: [],
   stripCategories: [],
   housesPage: "",
-  gameCategories: ["Prythian", "Midgard", "Erilea", "La Soglia"],
+  gameCategories: ["Ataraxia", "Midgard", "Iphraxia", "La Soglia"],
   realmCategories: [],
   guideCategory: "",
   avatars: true,
@@ -98,9 +105,9 @@ var WG_CONFIG = {
   catInfo: {
     benvenuto: ["Primi passi", "B"],
     schedario: ["Personaggi, volti e legami", "S"],
-    prythian: ["Le Sette Corti e le terre mortali", "P"],
+    ataraxia: ["Prythian, le Sette Corti e le terre mortali", "A"],
     midgard: ["Lunathion, la Città della Luna Crescente", "M"],
-    erilea: ["Regni di ferro, vetro e fuoco", "E"],
+    iphraxia: ["Erilea, regni di ferro, vetro e fuoco", "I"],
     "la soglia": ["Dove i mondi si toccano", "S"],
     "fuori dal gioco": ["Chiacchiere e archivio", "F"],
   },
@@ -149,9 +156,9 @@ var WG_CONFIG = {
   var MARKS = new RegExp("[" + String.fromCharCode(768) + "-" + String.fromCharCode(879) + "]", "g");
   /* i tre mondi: il personaggio appartiene a uno di questi (campo Mondo della scheda) */
   var VILL = [
-    { k: "prythian", re: /prythian|corte|velaris|illyri|alta fae|high fae|terre mortali|hybern/, name: "Prythian", land: "Le Sette Corti", kanji: "P", c: "#8D80DC", f: "65123166" },
+    { k: "ataraxia", re: /ataraxia|prythian|corte|velaris|illyri|alta fae|high fae|terre mortali|hybern/, name: "Ataraxia", land: "Prythian e le Sette Corti", kanji: "A", c: "#8D80DC", f: "65123166" },
     { k: "midgard", re: /midgard|lunathion|crescent|valbara|pangera|vanir|mutaforma|shifter/, name: "Midgard", land: "Lunathion", kanji: "M", c: "#6FB6C4", f: "65123174" },
-    { k: "erilea", re: /erilea|adarlan|terrasen|wendlyn|eyllwe|rifthold|orynth|doranelle|strega|streghe|crochan|ironteeth/, name: "Erilea", land: "I regni di Erilea", kanji: "E", c: "#D39A5C", f: "65123179" },
+    { k: "iphraxia", re: /iphraxia|erilea|adarlan|terrasen|wendlyn|eyllwe|rifthold|orynth|doranelle|strega|streghe|crochan|ironteeth/, name: "Iphraxia", land: "Erilea e i suoi regni", kanji: "I", c: "#D39A5C", f: "65123179" },
   ];
   var NUKE = { k: "viandante", name: "Viandante", land: "Tra i mondi", kanji: "✦", c: "#B49AD6" };
   var NONE = { k: "none", name: "", land: "", kanji: "✦", c: "#C9A3B6" };
@@ -471,7 +478,7 @@ var WG_CONFIG = {
           });
           ids.forEach(function (id) {
             var u = by[id] || {},
-              o = { t: Date.now(), n: u.nickname || "", a: u.avatar || "", g: (u.group && +u.group.id && u.group.name) || "", m: u.messages || "" };
+              o = { t: Date.now(), n: u.nickname || "", a: u.avatar || "", g: tcGroup(u, ""), m: u.messages || "" };
             c[id] = o;
             q[id].r(o);
           });
@@ -865,7 +872,7 @@ var WG_CONFIG = {
     a.className = "al-brand";
     a.href = "/";
     a.innerHTML =
-      '<span class="al-brand-plate al-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 36V19a11 11 0 0 1 22 0v17"/><path d="M5 36h30"/><path class="al-dot" d="M20 11l1.2 4.3 4.3 1.2-4.3 1.2L20 22l-1.2-4.3-4.3-1.2 4.3-1.2z"/><path class="al-dot" d="M13.5 22.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z"/><path class="al-dot" d="M26.5 22.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z"/></svg></span><span class="al-brand-name">Tre Cieli<small>Prythian \u00b7 Midgard \u00b7 Erilea</small></span>';
+      '<span class="al-brand-plate al-mark" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M9 36V19a11 11 0 0 1 22 0v17"/><path d="M5 36h30"/><path class="al-dot" d="M20 11l1.2 4.3 4.3 1.2-4.3 1.2L20 22l-1.2-4.3-4.3-1.2 4.3-1.2z"/><path class="al-dot" d="M13.5 22.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z"/><path class="al-dot" d="M26.5 22.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z"/></svg></span><span class="al-brand-name">Tre Cieli<small>Ataraxia \u00b7 Midgard \u00b7 Iphraxia</small></span>';
     bar.insertBefore(a, bar.firstChild);
     var t = document.querySelector(".wg-theme-btn"),
       right = bar.querySelector("ul.right");
@@ -1860,7 +1867,7 @@ var WG_CONFIG = {
           ids.forEach(function (id) {
             var u = byId[id] || {},
               s = idx[id],
-              g = (u.group && +u.group.id && u.group.name) || "Nuovo arrivato";
+              g = tcGroup(u, "Nuovo arrivato");
             var seen = Date.parse(u.lastActivity || u.lastVisit || "");
             var cardE = el("article", "al3-uc");
             cardE.innerHTML =
@@ -2355,7 +2362,7 @@ var WG_CONFIG = {
                 type: "user",
                 title: u.nickname,
                 href: "/?act=Profile" + AMP + "MID=" + u.id,
-                sub: (u.group && +u.group.id && u.group.name) || "Nuovo arrivato",
+                sub: tcGroup(u, "Nuovo arrivato"),
                 ava: u.avatar || "",
                 cls: (u.group && u.group["class"]) || "",
               };
@@ -3292,7 +3299,7 @@ var WG_CONFIG = {
             order = [];
           (users || []).forEach(function (u) {
             if (+u.banned || (W.isHiddenUser && W.isHiddenUser(u.nickname))) return;
-            var g = (u.group && +u.group.id && u.group.name) || "Nuovi arrivati";
+            var g = tcGroup(u, "Nuovi arrivati");
             if (!map[g]) {
               map[g] = { name: g, cls: (u.group && u.group["class"]) || "", users: [] };
               order.push(g);
@@ -3388,9 +3395,9 @@ var WG_CONFIG = {
     var JUMPS = [
       ["f65116514", "Benvenuto", "B"],
       ["f65116527", "Schedario", "S"],
-      ["f65123166", "Prythian", "P"],
+      ["f65123166", "Ataraxia", "A"],
       ["f65123174", "Midgard", "M"],
-      ["f65123179", "Erilea", "E"],
+      ["f65123179", "Iphraxia", "I"],
       ["f65123184", "La Soglia", "\u2726"],
       ["f65123186", "Fuori dal gioco", "F"],
       ["al-registry", "Registro dei mondi", "R"],
@@ -3715,8 +3722,8 @@ var WG_CONFIG = {
         var b = e.target.closest("[data-hub]");
         if (b) show(b.getAttribute("data-hub"));
       });
-      show(cur);
       var tb = q(".container > div.tag") || q("div.tag");
+      show(!tb && cur === "tag" ? "forum" : cur);
       if (tb) {
         var pane = q('[data-pane="tag"]', hub);
         pane.innerHTML = "";
@@ -7629,4 +7636,46 @@ var WG_CONFIG = {
     window.scrollTo({ top: box.getBoundingClientRect().top + window.scrollY - 76, behavior: "smooth" });
   }
   document.addEventListener("click", go);
+})();
+/* ===== TRE CIELI - homepage: lo staff nel cruscotto, con i ritratti ===== */
+(function () {
+  function run(W) {
+    if (W.tcStaffDone || document.body.id !== "board") return;
+    W.tcStaffDone = true;
+    var box = document.querySelector(".tc-staff-list[data-auto]");
+    if (!box || !W.memberIds || !W.apiUsers) return;
+    var esc = W.esc;
+    Promise.resolve(W.memberIds())
+      .then(function (ids) {
+        return W.apiUsers(ids);
+      })
+      .then(function (users) {
+        var staff = (users || []).filter(function (u) {
+          return /^(Amministrazione|Moderazione)$/.test(tcGroup(u)) && !(W.isHiddenUser && W.isHiddenUser(u.nickname));
+        });
+        if (!staff.length) return;
+        staff.sort(function (a, b) {
+          return (tcGroup(a) === "Amministrazione" ? 0 : 1) - (tcGroup(b) === "Amministrazione" ? 0 : 1);
+        });
+        box.innerHTML = staff
+          .map(function (u) {
+            var n = String(u.nickname || "");
+            return (
+              '<a class="tc-mem" href="/?act=Profile&amp;MID=' +
+              u.id +
+              '"><span class="tc-pic">' +
+              (u.avatar ? '<img src="' + esc(u.avatar) + '" alt="" loading="lazy">' : esc(n.charAt(0))) +
+              '</span><span class="tc-mem-t"><b>' +
+              esc(n) +
+              "</b><small>" +
+              esc(tcGroup(u).toLowerCase()) +
+              "</small></span></a>"
+            );
+          })
+          .join("");
+      })
+      .catch(function () {});
+  }
+  if (window.WG && window.WG.ready) run(window.WG);
+  else (window.WG_PLUGINS = window.WG_PLUGINS || []).push(run);
 })();

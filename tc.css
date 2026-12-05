@@ -1702,7 +1702,7 @@ html.wg-light .wg-topbar .al-theme .av-moon{display:none}
 html.wg-light .header.has-img::after{background:radial-gradient(ellipse at 50% 60%, rgba(240,237,232,.15), rgba(240,237,232,.7) 75%), linear-gradient(180deg, transparent 55%, var(--frame))}
 .wg-hero-art{display:none}
 .header a{position:absolute; z-index:2; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px; padding:0 24px; text-decoration:none!important}
-.header a::before{content:'\2726  prythian \00B7  midgard \00B7  erilea  \2726'; font:700 9px/1 var(--f-text); letter-spacing:.42em; text-transform:uppercase; color:var(--hero-sub)}
+.header a::before{content:'\2726  ataraxia \00B7  midgard \00B7  iphraxia  \2726'; font:700 9px/1 var(--f-text); letter-spacing:.42em; text-transform:uppercase; color:var(--hero-sub)}
 .header a>span:not(.wg-tagline){display:block; font:400 66px/.9 var(--f-goth); letter-spacing:0; text-transform:lowercase; color:var(--hero-title); text-shadow:0 0 18px rgba(240,235,250,.3), 0 0 50px rgba(171,157,200,.35), 0 4px 24px rgba(0,0,0,.7)}
 html.wg-light .header a>span:not(.wg-tagline){text-shadow:0 2px 20px rgba(255,255,255,.8)}
 .header a:hover>span:not(.wg-tagline){color:var(--hero-title)}
@@ -1720,34 +1720,28 @@ body#board .container>.header{display:none}
 .board .mback{margin:0; background:transparent!important; border:0!important}
 .board .mback td{display:block; padding:0}
 .board .mback_left, .board .mback_right{display:none!important}
-.board .mback_center{--cimg:none; position:relative; display:flex!important; flex-direction:column; align-items:center; justify-content:flex-end; height:200px; padding:0 0 28px; overflow:hidden; text-align:center; isolation:isolate;
- border:1px solid rgba(var(--acc-rgb),.28); border-radius:50% 50% 10px 10px / 110px 110px 10px 10px; background:var(--panel3); box-shadow:inset 0 0 0 5px var(--panel), inset 0 0 0 6px rgba(var(--acc-rgb),.14)}
+.board .mback_center{position:relative; display:flex!important; flex-direction:column; align-items:center; justify-content:flex-end; height:158px; padding:0 0 28px; overflow:hidden; text-align:center; isolation:isolate;
+ border:1px solid rgba(var(--acc-rgb),.3); border-radius:50% 50% 12px 12px / 84px 84px 12px 12px; background:radial-gradient(ellipse 60% 90% at 50% 0, color-mix(in srgb, var(--gold) 13%, transparent), transparent 75%), linear-gradient(180deg, rgba(var(--ink-rgb),.015), transparent)}
 .board .mback_center>*{position:relative; z-index:2}
-.board .mback_center::after{content:''; position:absolute; z-index:0; inset:6px; border-radius:inherit; background:linear-gradient(180deg, rgba(11,11,12,.25), rgba(11,11,12,.78) 78%), var(--cimg) center 40% / cover no-repeat; filter:grayscale(1) contrast(1.05)}
-html.wg-light .board .mback_center::after{background:linear-gradient(180deg, rgba(246,244,240,.2), rgba(246,244,240,.86) 78%), var(--cimg) center 40% / cover no-repeat}
-.board .mback_center::before{content:''; position:absolute; z-index:2; left:50%; bottom:96px; width:170px; height:44px; margin-left:-85px; background:var(--gold); -webkit-mask:var(--orn) center / contain no-repeat; mask:var(--orn) center / contain no-repeat; opacity:.85; filter:drop-shadow(0 0 6px rgba(var(--acc-rgb),.6))}
-.board .mtitle{position:static!important; z-index:2; display:block!important; margin:0!important; padding:0!important; text-align:center!important; font:400 52px/.95 var(--f-goth)!important; letter-spacing:0!important; text-transform:lowercase!important; color:var(--text-strong)!important; text-shadow:var(--glow)!important; background:none!important; box-shadow:none!important; clip-path:none!important}
+.board .mback_center::after{content:''; position:absolute; z-index:0; inset:6px; border:1px solid rgba(var(--acc-rgb),.12); border-radius:50% 50% 8px 8px / 78px 78px 8px 8px; pointer-events:none}
+.board .mback_center::before{content:''; position:absolute; z-index:2; left:50%; bottom:100px; width:160px; height:38px; margin-left:-80px; background:var(--gold); -webkit-mask:var(--orn) center / contain no-repeat; mask:var(--orn) center / contain no-repeat; opacity:.85; filter:drop-shadow(0 0 6px rgba(var(--acc-rgb),.6))}
+.board .mtitle{position:static!important; z-index:2; display:block!important; margin:0!important; padding:0!important; text-align:center!important; font:400 48px/.95 var(--f-goth)!important; letter-spacing:0!important; text-transform:lowercase!important; color:var(--text-strong)!important; text-shadow:var(--glow)!important; background:none!important; box-shadow:none!important; clip-path:none!important}
 .board .mtitle::before{content:none!important}
 .board .mtitle::after{content:attr(data-kick); display:block; margin-top:12px; font:700 9px/1 var(--f-text); letter-spacing:.42em; text-transform:uppercase; color:var(--rose); text-shadow:none}
 html.wg-light .board .mtitle::after{color:var(--red)}
 .board .mtitle a{color:inherit!important}
 .board .mainbg{padding:18px 14px 0!important; background:transparent!important; border:0!important}
 .board .big_list{display:flex!important; flex-wrap:wrap; gap:18px!important; margin:0; padding:0; list-style:none; background:transparent!important; border:0!important}
-.av-cat-benvenuto .mback_center{--cimg:url('https://images.unsplash.com/photo-1500412830877-c77d92c33203?w=1400&q=55&sat=-100&auto=format&fit=crop')}
-.av-cat-schedario .mback_center{--cimg:url('https://images.unsplash.com/photo-1603032966995-00c987a1eb0c?w=1400&q=55&sat=-100&auto=format&fit=crop')}
-.av-cat-prythian .mback_center{--cimg:url('https://images.unsplash.com/photo-1726711340790-ccaa3ae7e0c9?w=1400&q=55&sat=-100&auto=format&fit=crop')}
-.av-cat-midgard .mback_center{--cimg:url('https://images.unsplash.com/photo-1558584402-61820fd81dec?w=1400&q=55&sat=-100&auto=format&fit=crop')}
-.av-cat-erilea .mback_center{--cimg:url('https://images.unsplash.com/photo-1579515272228-47115b24824c?w=1400&q=55&sat=-100&auto=format&fit=crop')}
-.av-cat-la-soglia .mback_center{--cimg:url('https://images.unsplash.com/photo-1559833656-6c2256504176?w=1400&q=55&sat=-100&auto=format&fit=crop')}
-.av-cat-fuori-dal-gioco .mback_center{--cimg:url('https://images.unsplash.com/photo-1629596596897-5be5b7445d1b?w=1400&q=55&sat=-100&auto=format&fit=crop')}
-.av-cat-prythian{--gold:#a99ce0} .av-cat-midgard{--gold:#86c0cb} .av-cat-erilea{--gold:#d6a46f}
-#forum .container>.board .mback_center{height:160px; padding-bottom:22px}
-#forum .container>.board .mback_center::before{bottom:76px; width:130px; height:34px; margin-left:-65px}
+.av-cat-ataraxia{--gold:#a99ce0} .av-cat-midgard{--gold:#86c0cb} .av-cat-iphraxia{--gold:#d6a46f}
+html.wg-light .av-cat-ataraxia{--gold:#6a5895} html.wg-light .av-cat-midgard{--gold:#3f7f8a} html.wg-light .av-cat-iphraxia{--gold:#9a6a2f}
+#forum .container>.board .mback_center{height:140px; padding-bottom:22px}
+#forum .container>.board .mback_center::before{bottom:84px; width:130px; height:32px; margin-left:-65px}
 #forum .container>.board .mtitle{font-size:40px!important}
 @media screen and (max-width: 768px){
  .board>li.skin_tbl{padding:8px 8px 16px!important}
- .board .mback_center{height:160px; padding-bottom:20px; border-radius:50% 50% 10px 10px / 70px 70px 10px 10px}
- .board .mback_center::before{bottom:72px; width:120px; height:32px; margin-left:-60px}
+ .board .mback_center{height:140px; padding-bottom:20px; border-radius:50% 50% 10px 10px / 60px 60px 10px 10px}
+ .board .mback_center::after{border-radius:50% 50% 7px 7px / 55px 55px 7px 7px}
+ .board .mback_center::before{bottom:80px; width:120px; height:30px; margin-left:-60px}
  .board .mtitle{font-size:36px!important}
  .board .mainbg{padding:12px 4px 0!important}
 }
@@ -2567,8 +2561,11 @@ li.visitatore .aa.thumbs a{border-radius:50%!important}
 .al3-ac-facts b{font:400 18px/1 var(--f-display)!important}
 /* titoli degli ultimi messaggi: come sono scritti */
 .wg-card .wg-last-title{text-transform:none!important; letter-spacing:0!important}
-/* cupola dei gruppi: piu' respiro sotto il sottotitolo */
-.board .mback_center{padding-bottom:40px!important}
-.board .mback_center::before{bottom:110px}
-#forum .container>.board .mback_center{padding-bottom:30px!important}
-#forum .container>.board .mback_center::before{bottom:86px}
+/* schede delle sezioni: ognuna con il suo colore, ma sottovoce */
+.board .big_list>li.wg-card{border-top:2px solid color-mix(in srgb, var(--acc, var(--gold)) 62%, var(--line2))!important}
+.board .big_list>li.wg-card.has-img::before{background:linear-gradient(180deg, transparent 38%, var(--panel2)), linear-gradient(180deg, transparent 5%, color-mix(in srgb, var(--acc, var(--gold)) 34%, transparent) 80%), var(--img) center / cover no-repeat}
+.wg-card .wg-card-title{text-shadow:0 0 12px color-mix(in srgb, var(--acc, var(--gold)) 50%, transparent), 0 0 32px color-mix(in srgb, var(--acc, var(--gold)) 30%, transparent)}
+.wg-card .wg-card-bar{background:linear-gradient(90deg, color-mix(in srgb, var(--acc, var(--gold)) 11%, transparent), transparent 75%)}
+.wg-card .wg-ava{box-shadow:0 0 0 1px color-mix(in srgb, var(--acc, var(--gold)) 55%, var(--line3))}
+.wg-card .wg-card-desc{color:color-mix(in srgb, var(--acc, var(--gold)) 18%, var(--muted))}
+html.wg-light .wg-card .wg-card-desc{color:var(--muted)}

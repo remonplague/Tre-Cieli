@@ -26,7 +26,7 @@
   var g = document.createElement('div');
   g.id = 'al-gate';
   g.innerHTML = '<div class="al-box"><div class="al-mark"><svg viewBox="0 0 40 40" width="52" height="52" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 36V19a11 11 0 0 1 22 0v17"/><path d="M5 36h30"/><path fill="currentColor" stroke="none" d="M20 11l1.2 4.3 4.3 1.2-4.3 1.2L20 22l-1.2-4.3-4.3-1.2 4.3-1.2z"/><path fill="currentColor" stroke="none" d="M13.5 22.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z"/><path fill="currentColor" stroke="none" d="M26.5 22.5l.7 2.3 2.3.7-2.3.7-.7 2.3-.7-2.3-2.3-.7 2.3-.7z"/></svg></div><h1>tre cieli</h1>' +
-    '<div class="al-sub">Prythian &middot; Midgard &middot; Erilea</div>' +
+    '<div class="al-sub">Ataraxia &middot; Midgard &middot; Iphraxia</div>' +
     '<p>Il velo si apre solo a chi ha un nome. Accedi con il tuo account ForumFree oppure registrati per attraversarlo.</p>' +
     '<div class="al-actions"><a class="al-btn is-main" href="/?act=Login">Accedi</a>' +
     '<a class="al-btn" href="https://accounts.forumfree.it/?act=Reg&amp;cid=1089904">Registrati</a></div></div>';
