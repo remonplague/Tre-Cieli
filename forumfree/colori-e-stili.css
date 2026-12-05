@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Grenze+Gotisch:wght@500&family=Quicksand:wght@500;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Quicksand:wght@500;700&display=swap');
 /* TRE CIELI - base di emergenza. La grafica completa arriva da GitHub (tc.css) e accende html.tc-on.
    Questa base vale solo quando quei file non arrivano, per esempio nelle pagine di errore di ForumFree.
    Nota: ForumFree rinomina qui le classi con l'iniziale maiuscola, quindi non si usano. */
@@ -10,12 +10,12 @@ html:not(.tc-on) .menuwrap{background:#0a0a0b; border-bottom:1px solid #232326}
 html:not(.tc-on) .menuwrap a{font:700 10px 'Quicksand', sans-serif; letter-spacing:.16em; text-transform:uppercase; color:#d0cbd4}
 html:not(.tc-on) .menu ul{background:#141415; border:1px solid #2e2e32}
 html:not(.tc-on) .container{max-width:1120px; margin:0 auto; padding:24px 18px 36px; background:#111112; border-left:1px solid #232326; border-right:1px solid #232326}
-html:not(.tc-on) .container::before{content:'tre cieli'; display:block; margin:10px 0 24px; text-align:center; font:500 64px/1 'Grenze Gotisch', Georgia, serif; color:#ece8ef; text-shadow:0 0 12px rgba(230,224,240,.3)}
+html:not(.tc-on) .container::before{content:'tre cieli'; display:block; margin:10px 0 24px; text-align:center; font:500 64px/1 'UnifrakturMaguntia', Georgia, serif; color:#ece8ef; text-shadow:0 0 12px rgba(230,224,240,.3)}
 html:not(.tc-on) .skin_tbl{background:#141415; border:1px solid #2e2e32}
 html:not(.tc-on) .mback, html:not(.tc-on) .title, html:not(.tc-on) .darkbar{background:#19191b; color:#88838d}
-html:not(.tc-on) .mtitle{font:500 26px/1.2 'Grenze Gotisch', Georgia, serif; text-transform:lowercase; color:#ece8ef}
+html:not(.tc-on) .mtitle{font:500 26px/1.2 'UnifrakturMaguntia', Georgia, serif; text-transform:lowercase; color:#ece8ef}
 html:not(.tc-on) .big_list>li, html:not(.tc-on) li.post{background:#141415; border-bottom:1px solid #232326}
-html:not(.tc-on) .web a, html:not(.tc-on) .nick a{font-family:'Grenze Gotisch', Georgia, serif; font-size:20px; text-transform:lowercase; color:#ece8ef}
+html:not(.tc-on) .web a, html:not(.tc-on) .nick a{font-family:'UnifrakturMaguntia', Georgia, serif; font-size:20px; text-transform:lowercase; color:#ece8ef}
 html:not(.tc-on) .color{color:#d0cbd4; font-size:14px; line-height:1.8}
 html:not(.tc-on) input, html:not(.tc-on) textarea, html:not(.tc-on) select{color:#d0cbd4; background:#19191b; border:1px solid #2e2e32}
 html:not(.tc-on) input[type=submit]{color:#121113; background:#c9bede; border:0; padding:8px 18px; font-weight:700; letter-spacing:.14em; text-transform:uppercase}
