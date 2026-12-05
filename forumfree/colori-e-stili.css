@@ -46,7 +46,7 @@ html:not(.tc-skin) .container a{color:#C4B8DE}
 html:not(.tc-skin) .container a:hover{color:#EFEBF2}
 html:not(.tc-skin) .container>.header{margin:0 0 16px; padding:40px 20px 36px; text-align:center; background:linear-gradient(180deg, #18181A, #0D0D0E) !important; border-bottom:1px solid #2C2C30}
 html:not(.tc-skin) .container>h1.header{padding:58px 20px 50px}
-html:not(.tc-skin) .container>.header::before{content:'Prythian \0000B7\000020Midgard \0000B7\000020Erilea'; display:block; margin:0 0 14px; font:500 10px/1 'Quicksand','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#C4B8DE}
+html:not(.tc-skin) .container>.header::before{content:'Ataraxia \0000B7\000020Midgard \0000B7\000020Iphraxia'; display:block; margin:0 0 14px; font:500 10px/1 'Quicksand','Segoe UI',Arial,sans-serif; letter-spacing:.34em; text-transform:uppercase; color:#C4B8DE}
 html:not(.tc-skin) .container>.header::after{content:''; display:block; width:120px; height:1px; margin:18px auto 0; background:linear-gradient(90deg, transparent, #AB9DC8, transparent)}
 html:not(.tc-skin) .container>.header a, html:not(.tc-skin) .container>.header span{background:none!important; font:400 40px/1.1 'EB Garamond',Georgia,Georgia,serif!important; letter-spacing:.12em; text-transform:uppercase; color:#EFEBF2!important; text-decoration:none!important}
 html:not(.tc-skin) .container>h1.header a, html:not(.tc-skin) .container>h1.header span{font-size:46px!important}
