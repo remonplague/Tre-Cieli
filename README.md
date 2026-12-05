@@ -27,11 +27,15 @@ release (v2, v3, ...) e si aggiorna quel numero nel riquadro "in cima" di ForumF
 ## Versioni
 
 - **v1**: prima versione. Notte in nero fumo con lilla e rosa spina, Giorno in carta
-  chiara; titoli in gotico (Grenze Gotisch); arrivo in homepage con tre archi (Midgard,
+  chiara; titoli in gotico; arrivo in homepage con tre archi (Midgard,
   Prythian, Erilea); il velo, aggiornamenti, staff e guida; gruppi con divisori a
   filigrana; schede dei luoghi con foto, contatori, citta' e ultimo messaggio nel colore
   della corte; testata delle sezioni; post con ritratto ad arco, fascia con l'epiteto
   (titolo personalizzato) e capolettera gotico nelle sezioni di gioco; barra laterale
   con tema Notte/Giorno.
+- **v2**: titoli in UnifrakturMaguntia; le schede non si restringono piu' (ForumFree da'
+  margin:auto ai div); schede fuori gioco due per riga; ornamento sopra i nomi dei gruppi;
+  testi allineati a sinistra; barra laterale sotto il menu; anteprima dei post di gioco con
+  #tc-game nell'indirizzo.
 
 Codice di Skylark. Tutti i diritti riservati.

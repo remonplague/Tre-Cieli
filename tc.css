@@ -15,7 +15,7 @@
  --tc-photo:grayscale(1) contrast(1.06) brightness(.8);
  --tc-plate:rgba(12,12,13,.74); --tc-plate-text:#f1edf3;
  --g1:#6d6873; --g2:#c9c3cf;
- --f-goth:'Grenze Gotisch', 'UnifrakturMaguntia', Georgia, serif;
+ --f-goth:'UnifrakturMaguntia', 'Grenze Gotisch', Georgia, serif;
  --f-serif:'EB Garamond', Garamond, Georgia, serif;
  --f-read:'Crimson Pro', 'EB Garamond', Georgia, serif;
  --f-ui:'Quicksand', 'Segoe UI', Arial, sans-serif;
@@ -49,6 +49,22 @@ input, select, textarea, button{font-family:var(--f-ui)}
 .container{box-sizing:border-box; max-width:var(--wrap); margin:0 auto; padding:0 18px 36px; background:var(--tc-frame); border-left:1px solid var(--tc-line); border-right:1px solid var(--tc-line); box-shadow:var(--tc-shadow)}
 .container, .tabs.top, .tabs.bottom{max-width:var(--wrap)}
 
+/* ForumFree da' margin:0 auto a ogni div: nelle griglie li restringe a zero. Qui si azzera (specificita' bassa, le regole con classe vincono) */
+html :where(div[class*="tc-"]), html :where(.tc-card > *, .tc-dash > *, .tc-post > *, .tc-sec > *){margin-left:0; margin-right:0}
+.tc-dash, .tc-card, .tc-sec, .tc-post, .tc-box, .tc-feed{text-align:left}
+.tc-staff, .tc-mem{text-align:center}
+
+/* schede fuori gioco: due per riga, colonna della foto stretta */
+.board .tc-cat:not(.is-game) .big_list{grid-template-columns:repeat(auto-fill, minmax(440px, 1fr))}
+.board .tc-cat:not(.is-game) .big_list>li.tc-done:last-child:nth-child(odd){grid-column:1 / -1}
+.tc-cat:not(.is-game) .tc-card{grid-template-columns:130px minmax(0, 1fr); min-height:176px}
+.tc-cat:not(.is-game) .tc-card-body{margin-left:-30px; padding:28px 22px 12px 0}
+.tc-cat:not(.is-game) .tc-chips, .tc-cat:not(.is-game) .tc-card-desc, .tc-cat:not(.is-game) .tc-card-cities, .tc-cat:not(.is-game) .tc-card .tc-sub{margin-left:30px}
+.tc-cat:not(.is-game) .tc-card-last{margin-left:-24px}
+.tc-cat:not(.is-game) .tc-card-last .tc-ava{width:48px; height:48px}
+@media (max-width:980px){.board .tc-cat:not(.is-game) .big_list{grid-template-columns:1fr}}
+@media (max-width:700px){.tc-cat:not(.is-game) .tc-card{grid-template-columns:1fr} .tc-cat:not(.is-game) .tc-card-body{margin-left:0; padding:16px 18px 10px} .tc-cat:not(.is-game) .tc-chips, .tc-cat:not(.is-game) .tc-card-desc, .tc-cat:not(.is-game) .tc-card-cities{margin-left:0} .tc-cat:not(.is-game) .tc-card-last{margin-left:0}}
+
 /* ===================== barra in alto (menu di ForumFree) ===================== */
 .menuwrap{font-family:var(--f-ui); background:rgba(10,10,11,.88); -webkit-backdrop-filter:blur(8px); backdrop-filter:blur(8px); border-bottom:1px solid var(--tc-line); box-shadow:none}
 html.tc-day .menuwrap{background:rgba(244,242,238,.9)}
@@ -68,7 +84,7 @@ html.tc-day .menuwrap{background:rgba(244,242,238,.9)}
 .menu li strong{display:block; padding:10px 12px 5px; font:700 9px var(--f-ui); letter-spacing:.22em; text-transform:uppercase; color:var(--tc-acc)}
 
 /* ===================== barra laterale (creata dallo script) ===================== */
-#tc-rail{position:fixed; z-index:50; left:0; top:0; bottom:0; width:var(--rail); display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 0; background:#09090a; border-right:1px solid var(--tc-line)}
+#tc-rail{position:fixed; z-index:50; left:0; top:47px; bottom:0; width:var(--rail); display:flex; flex-direction:column; align-items:center; gap:6px; padding:12px 0; background:#09090a; border-right:1px solid var(--tc-line)}
 html.tc-day #tc-rail{background:#f3f1ed}
 #tc-rail .tc-r-me{width:38px; height:38px; margin:0 0 10px; overflow:hidden; border-radius:50%; background:var(--tc-tile) center/cover; box-shadow:0 0 0 1px var(--tc-line3), 0 0 18px rgba(201,163,182,.45)}
 #tc-rail a, #tc-rail button{position:relative; display:flex; align-items:center; justify-content:center; width:40px; height:40px; padding:0; border:0; border-radius:50%; background:transparent; color:var(--tc-muted); cursor:pointer}
@@ -86,7 +102,7 @@ html.tc-day #tc-rail{background:#f3f1ed}
 .tc-head::after{content:''; position:absolute; inset:0; z-index:0; background:linear-gradient(180deg, rgba(11,11,12,.35), rgba(11,11,12,.55) 55%, var(--tc-frame))}
 html.tc-day .tc-head::after{background:linear-gradient(180deg, rgba(240,237,232,.25), rgba(240,237,232,.6) 55%, var(--tc-frame))}
 .tc-head>*{position:relative; z-index:1}
-.tc-logo{display:inline-block; font:500 76px/.9 var(--f-goth); letter-spacing:.01em; text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.tc-logo{display:inline-block; font:400 76px/.9 var(--f-goth); letter-spacing:.01em; text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .tc-logo:hover{color:#fff}
 html.tc-day .tc-logo:hover{color:#000}
 .tc-tag{margin:10px 0 0; font:700 9.5px var(--f-ui); letter-spacing:.42em; text-transform:uppercase; color:var(--tc-soft)}
@@ -100,7 +116,7 @@ body#board .tc-head{display:none}
 /* ===================== ornamenti comuni ===================== */
 .tc-frame{position:relative; margin:0 0 26px; padding:14px; border:1px solid var(--tc-line2); clip-path:polygon(16px 0, calc(100% - 16px) 0, 100% 16px, 100% calc(100% - 16px), calc(100% - 16px) 100%, 16px 100%, 0 calc(100% - 16px), 0 16px)}
 .tc-frame::before{content:''; position:absolute; inset:6px; border:1px solid var(--tc-line); pointer-events:none; clip-path:inherit}
-.tc-goth{font-family:var(--f-goth); font-weight:500; text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.tc-goth{font-family:var(--f-goth); font-weight:400; text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .tc-chip{display:inline-flex; align-items:center; padding:3px 8px; font:700 10px/1.3 var(--f-ui); letter-spacing:.08em; text-transform:uppercase; color:#121113; background:linear-gradient(90deg, var(--g1), var(--g2))}
 .tc-kick{font:700 9.5px var(--f-ui); letter-spacing:.3em; text-transform:uppercase; color:var(--tc-faint)}
 .tc-orn{display:block; width:150px; height:26px; margin:0 auto; color:var(--tc-line3)}
@@ -108,8 +124,9 @@ body#board .tc-head{display:none}
 /* divisori dei gruppi di sezioni */
 .tc-div{position:relative; display:flex; flex-direction:column; align-items:center; gap:2px; margin:34px -18px 18px; padding:14px 20px 12px; text-align:center; background:linear-gradient(180deg, transparent, rgba(255,255,255,.015)); border-top:1px solid var(--tc-line); border-bottom:1px solid var(--tc-line)}
 html.tc-day .tc-div{background:linear-gradient(180deg, transparent, rgba(0,0,0,.02))}
-.tc-div .tc-orn{position:absolute; left:50%; top:50%; width:170px; height:44px; transform:translate(-50%, -50%); opacity:.55; color:var(--wc, var(--tc-line3))}
-.tc-div b{position:relative; font:500 40px/1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.tc-div .tc-orn{position:static; width:150px; height:34px; margin:0 auto 4px; opacity:.75; color:var(--wc, var(--tc-line3))}
+.tc-div.is-small .tc-orn{width:110px; height:24px; margin-bottom:2px}
+.tc-div b{position:relative; font:400 40px/1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .tc-div small{position:relative; font:700 9.5px var(--f-ui); letter-spacing:.32em; text-transform:uppercase; color:var(--wc, var(--tc-faint))}
 .tc-div.is-small b{font:700 11px var(--f-ui); letter-spacing:.32em; text-transform:uppercase; text-shadow:none; color:var(--tc-soft)}
 .tc-div.is-small{margin-top:28px; padding:10px 20px}
@@ -117,13 +134,13 @@ html.tc-day .tc-div{background:linear-gradient(180deg, transparent, rgba(0,0,0,.
 /* ===================== homepage: le sezioni (native, senza script) ===================== */
 .board .skin_tbl{margin:26px 0 0; background:transparent; border:0; box-shadow:none}
 .board .mback{background:transparent; border-bottom:1px solid var(--tc-line2)}
-.board .mtitle{padding:12px 4px; text-align:center; font:500 30px/1.1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow); background:transparent}
+.board .mtitle{padding:12px 4px; text-align:center; font:400 30px/1.1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow); background:transparent}
 .board .mtitle a{color:inherit}
 .board .mainbg{padding:10px 0 0; background:transparent}
 .board .title.top, .board .title.bottom{display:none}
 .big_list>li{background:var(--tc-panel); border:1px solid var(--tc-line); margin:0 0 8px}
 .big_list>li:hover{border-color:var(--tc-line3)}
-.big_list .web{margin:0; font:500 22px/1.2 var(--f-goth); text-transform:lowercase}
+.big_list .web{margin:0; font:400 22px/1.2 var(--f-goth); text-transform:lowercase}
 .big_list .web a{color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .big_list .desc{margin:4px 0 0; font:500 12px/1.55 var(--f-ui); color:var(--tc-muted)}
 .big_list .yy em, .big_list .yy span{font-style:normal; font-size:11px; color:var(--tc-faint)}
@@ -146,7 +163,7 @@ html.tc-day .tc-div{background:linear-gradient(180deg, transparent, rgba(0,0,0,.
 .tc-card-img::after{content:''; position:absolute; inset:0; background:linear-gradient(90deg, transparent 55%, rgba(20,20,21,.65))}
 html.tc-day .tc-card-img::after{background:linear-gradient(90deg, transparent 60%, rgba(247,245,241,.4))}
 .tc-card-body{position:relative; z-index:1; min-width:0; padding:30px 26px 14px 0; margin-left:-46px}
-.tc-card-name{display:inline-block; font:500 44px/.95 var(--f-goth); letter-spacing:.005em; text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.tc-card-name{display:inline-block; font:400 44px/.95 var(--f-goth); letter-spacing:.005em; text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .tc-cat:not(.is-game) .tc-card-name{font-size:34px}
 .tc-card-name:hover{color:#fff}
 html.tc-day .tc-card-name:hover{color:#000}
@@ -155,7 +172,7 @@ html.tc-day .tc-card-name:hover{color:#000}
 .tc-card-cities{margin:9px 0 0 46px; font:700 10.5px/1.6 var(--f-ui); letter-spacing:.06em; text-transform:uppercase; color:var(--tc-soft)}
 .tc-card-cities span + span::before{content:', '}
 .tc-card-last{grid-column:2; position:relative; display:flex; align-items:center; gap:0; min-height:48px; margin:0 0 16px -40px; background:linear-gradient(90deg, var(--g1), var(--g2)); color:var(--tc-plate-text)}
-.tc-card-last .tc-ava{flex:0 0 auto; width:58px; height:58px; margin:-5px 0 -5px 0; background:var(--tc-tile) center/cover no-repeat; border:1px solid var(--tc-line3); filter:grayscale(1); display:flex; align-items:center; justify-content:center; font:500 26px var(--f-goth); color:var(--tc-strong)}
+.tc-card-last .tc-ava{flex:0 0 auto; width:58px; height:58px; margin:-5px 0 -5px 0; background:var(--tc-tile) center/cover no-repeat; border:1px solid var(--tc-line3); filter:grayscale(1); display:flex; align-items:center; justify-content:center; font:400 26px var(--f-goth); color:var(--tc-strong)}
 .tc-card-last .tc-lt{flex:1; min-width:0; margin:0 14px; padding:8px 14px; text-align:center; background:var(--tc-plate); font:600 11px/1.5 var(--f-ui); letter-spacing:.08em; text-transform:uppercase; color:var(--tc-plate-text); overflow:hidden; white-space:nowrap; text-overflow:ellipsis}
 .tc-card-last .tc-lt b{font-weight:700}
 .tc-card-last .tc-lt i{font-style:normal; margin:0 8px; opacity:.7}
@@ -189,7 +206,7 @@ html.tc-day .tc-land::after{background:radial-gradient(ellipse at 50% 45%, rgba(
 .tc-arch:hover{transform:translateY(-6px); box-shadow:0 0 60px var(--ag, rgba(171,157,200,.5))}
 .tc-arch .tc-spark{position:absolute; bottom:-14px; font-size:10px; color:rgba(236,232,239,.7)}
 .tc-arch .tc-spark.l{left:-12px} .tc-arch .tc-spark.r{right:-12px}
-.tc-land-title{margin:-58px 0 0; font:500 128px/.9 var(--f-goth); letter-spacing:.005em; text-transform:lowercase; color:var(--tc-strong); text-shadow:0 0 18px rgba(240,235,250,.35), 0 0 60px rgba(171,157,200,.35), 0 4px 30px rgba(0,0,0,.8)}
+.tc-land-title{margin:-58px 0 0; font:400 128px/.9 var(--f-goth); letter-spacing:.005em; text-transform:lowercase; color:var(--tc-strong); text-shadow:0 0 18px rgba(240,235,250,.35), 0 0 60px rgba(171,157,200,.35), 0 4px 30px rgba(0,0,0,.8)}
 html.tc-day .tc-land-title{text-shadow:0 2px 24px rgba(255,255,255,.8)}
 .tc-land-sub{margin:10px 0 0; font:italic 400 20px/1.4 var(--f-serif); color:var(--tc-soft)}
 .tc-land-worlds{margin:14px 0 0; font:700 10px var(--f-ui); letter-spacing:.44em; text-transform:uppercase; color:var(--tc-soft)}
@@ -213,13 +230,13 @@ html.tc-day .tc-land-title{text-shadow:0 2px 24px rgba(255,255,255,.8)}
 .tc-staff h3{align-self:flex-start}
 .tc-staff-list{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:22px; padding:10px 0 20px}
 .tc-mem{display:flex; flex-direction:column; align-items:center; gap:8px; text-align:center}
-.tc-mem .tc-pic{width:64px; height:64px; padding:3px; border:1px solid var(--tc-line3); background:var(--tc-tile) center/cover no-repeat content-box; box-shadow:0 0 22px rgba(201,163,182,.45); display:flex; align-items:center; justify-content:center; font:500 30px var(--f-goth); color:var(--tc-strong)}
-.tc-mem b{font:500 22px/1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.tc-mem .tc-pic{width:64px; height:64px; padding:3px; border:1px solid var(--tc-line3); background:var(--tc-tile) center/cover no-repeat content-box; box-shadow:0 0 22px rgba(201,163,182,.45); display:flex; align-items:center; justify-content:center; font:400 30px var(--f-goth); color:var(--tc-strong)}
+.tc-mem b{font:400 22px/1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .tc-mem small{font:700 9px var(--f-ui); letter-spacing:.24em; text-transform:uppercase; color:var(--tc-faint)}
 .tc-guide{grid-area:guide; position:relative; display:flex; align-items:center; justify-content:center; min-height:190px; overflow:hidden; text-align:center}
 .tc-guide::before{content:''; position:absolute; inset:0; background:url('https://images.unsplash.com/photo-1471279242033-069fff896a57?w=1100&q=55&sat=-100&auto=format&fit=crop') center 40%/cover; filter:var(--tc-photo)}
 .tc-guide::after{content:''; position:absolute; inset:0; background:linear-gradient(115deg, rgba(143,132,216,.45), rgba(120,185,196,.25) 50%, rgba(211,154,92,.45)), rgba(10,10,11,.3)}
-.tc-guide .tc-gw{position:relative; z-index:1; font:600 120px/.8 var(--f-goth); text-transform:lowercase; color:transparent; -webkit-text-stroke:1.5px rgba(245,242,248,.85); text-shadow:0 0 30px rgba(240,235,250,.35)}
+.tc-guide .tc-gw{position:relative; z-index:1; font:400 120px/.8 var(--f-goth); text-transform:lowercase; color:transparent; -webkit-text-stroke:1.5px rgba(245,242,248,.85); text-shadow:0 0 30px rgba(240,235,250,.35)}
 .tc-guide .tc-gb{position:absolute; z-index:2; left:0; right:0; top:50%; transform:translateY(-50%); padding:7px 10px; font:600 14px var(--f-serif); letter-spacing:.14em; text-transform:uppercase; color:#1a181c; background:linear-gradient(90deg, rgba(171,157,200,.85), rgba(240,236,244,.9) 50%, rgba(211,154,92,.85))}
 .tc-guide:hover .tc-gw{-webkit-text-stroke-color:#fff}
 .tc-feed{grid-area:f1; display:flex; flex-direction:column; gap:6px; padding:20px 22px}
@@ -272,7 +289,7 @@ html.tc-day .buttons a:hover span{color:#000}
 .tc-sec-img{position:relative; margin-top:17px; overflow:hidden; border-right:1px solid var(--tc-line2)}
 .tc-sec-img i{position:absolute; inset:0; background:center/cover no-repeat; filter:var(--tc-photo)}
 .tc-sec-body{padding:30px 28px 18px; margin-left:-50px; position:relative; z-index:1}
-.tc-sec-body h1{margin:0; font:500 58px/.95 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.tc-sec-body h1{margin:0; font:400 58px/.95 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .tc-sec-body p{margin:12px 0 0 50px; font:500 13px/1.65 var(--f-ui); color:var(--tc-text)}
 .tc-sec-body .tc-card-cities{margin-left:50px}
 .tc-sec-band{grid-column:1 / -1; height:6px; background:linear-gradient(90deg, var(--g1), var(--g2))}
@@ -280,12 +297,12 @@ html.tc-day .buttons a:hover span{color:#000}
 
 .forum .skin_tbl, #forum .forum>.skin_tbl{background:var(--tc-panel); border:1px solid var(--tc-line2); box-shadow:none}
 .forum .mback{background:transparent; border-bottom:1px solid var(--tc-line2)}
-.forum .mtitle{padding:12px 18px; font:500 28px/1.1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.forum .mtitle{padding:12px 18px; font:400 28px/1.1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .forum .title.top, .forum .title.bottom{padding:9px 14px; font:700 9.5px var(--f-ui); letter-spacing:.22em; text-transform:uppercase; color:var(--tc-faint); background:var(--tc-panel2); border-bottom:1px solid var(--tc-line)}
 .forum .title.top a, .forum .title.bottom a{color:var(--tc-muted)}
 .forum .big_list>li{margin:0; background:transparent; border:0; border-bottom:1px solid var(--tc-line)}
 .forum .big_list>li:hover{background:var(--tc-panel2)}
-.forum .web{font:500 21px/1.2 var(--f-goth); text-transform:lowercase}
+.forum .web{font:400 21px/1.2 var(--f-goth); text-transform:lowercase}
 .forum .web a{color:var(--tc-strong)}
 .forum .desc{font:italic 400 13px var(--f-serif); color:var(--tc-muted)}
 .forum .xx, .forum .yy, .forum .zz{font-size:11px; color:var(--tc-faint)}
@@ -297,7 +314,7 @@ html.tc-day .buttons a:hover span{color:#000}
 .topic .skin_tbl{background:transparent; border:0; box-shadow:none}
 .topic .mback{background:transparent; border:0}
 .topic .mtitle{padding:26px 10px 8px; text-align:center}
-.topic .mtitle h1{margin:0; font:500 56px/1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.topic .mtitle h1{margin:0; font:400 56px/1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .tc-tkick{display:block; margin:0 0 10px; text-align:center}
 .topic .title.top, .topic .title.bottom{padding:10px 4px; font:700 9.5px var(--f-ui); letter-spacing:.2em; text-transform:uppercase; color:var(--tc-faint); background:transparent; border-top:1px solid var(--tc-line); border-bottom:1px solid var(--tc-line)}
 .topic .title a{color:var(--tc-muted)}
@@ -306,7 +323,7 @@ li.post{margin:22px 0; background:var(--tc-panel); border:1px solid var(--tc-lin
 li.post>table{width:100%}
 .post .title2.top{background:var(--tc-panel2); border-bottom:1px solid var(--tc-line)}
 .post .title2.top td{padding:8px 14px}
-.post .nick{font:500 26px/1 var(--f-goth); text-transform:lowercase; text-align:center}
+.post .nick{font:400 26px/1 var(--f-goth); text-transform:lowercase; text-align:center}
 .post .nick a{color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .post .when, .post .lt{font:700 9.5px var(--f-ui); letter-spacing:.14em; text-transform:uppercase; color:var(--tc-faint)}
 .post .center .left{width:220px; padding:18px 14px; vertical-align:top; border-right:1px solid var(--tc-line)}
@@ -337,15 +354,15 @@ li.post.tc-p>table{display:none}
 .tc-arch-p i{position:absolute; inset:5px; border-radius:inherit; background:var(--tc-tile) center/cover no-repeat; filter:grayscale(1) contrast(1.05)}
 .tc-arch-p::before, .tc-arch-p::after{content:'✦'; position:absolute; bottom:-8px; font-size:9px; color:var(--tc-faint)}
 .tc-arch-p::before{left:-9px} .tc-arch-p::after{right:-9px}
-.tc-ps .tc-pn{margin:8px 0 0; font:500 26px/1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.tc-ps .tc-pn{margin:8px 0 0; font:400 26px/1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .tc-ps small{font:700 9px var(--f-ui); letter-spacing:.2em; text-transform:uppercase; color:var(--tc-faint)}
 .tc-pm{min-width:0; padding:0 26px 18px 4px}
 .tc-band{position:relative; margin:22px -26px 0 -10px; height:58px; display:flex; align-items:center; justify-content:flex-end; padding:0 26px; background:linear-gradient(90deg, var(--g1), var(--g2))}
-.tc-band b{font:500 64px/1 var(--f-goth); text-transform:lowercase; color:#f4f1f6; text-shadow:0 0 14px rgba(255,255,255,.45), 0 2px 14px rgba(0,0,0,.45); transform:translateY(-14px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
+.tc-band b{font:400 64px/1 var(--f-goth); text-transform:lowercase; color:#f4f1f6; text-shadow:0 0 14px rgba(255,255,255,.45), 0 2px 14px rgba(0,0,0,.45); transform:translateY(-14px); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%}
 .tc-pt{padding:22px 0 6px}
 .tc-pt table.color{width:100%}
 .tc-game .tc-pt .color, .tc-game .tc-pt .color td{font:400 17.5px/1.75 var(--f-read); text-align:justify; color:var(--tc-soft); -webkit-hyphens:auto; hyphens:auto}
-.tc-game .tc-pt .color tr:last-child>td::first-letter{float:left; margin:6px 10px 0 0; font:500 4em/.78 var(--f-goth); color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.tc-game .tc-pt .color tr:last-child>td::first-letter{float:left; margin:6px 10px 0 0; font:400 4em/.78 var(--f-goth); color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .tc-game .tc-pt .color b, .tc-game .tc-pt .color strong{color:var(--tc-strong)}
 .tc-mood{display:flex; flex-direction:column; gap:12px; padding:26px 18px 0 0}
 .tc-mood i{display:block; width:62px; height:62px; border:1px solid var(--tc-line3); background:var(--tc-tile) center/cover no-repeat; filter:grayscale(1); box-shadow:0 0 16px var(--g1)}
@@ -377,18 +394,18 @@ input[type=submit]:hover, .fast.send .forminput:hover{filter:brightness(1.08)}
 #newReply, #newreply{margin:26px 0 0}
 #newReply .skin_tbl, #newreply .skin_tbl{background:var(--tc-panel); border:1px solid var(--tc-line2); box-shadow:none}
 #newReply .mback, #newreply .mback{background:transparent; border-bottom:1px solid var(--tc-line)}
-#newReply .mtitle, #newreply .mtitle, .fast div.mtitle{padding:14px 18px; font:500 30px/1 var(--f-goth)!important; text-transform:lowercase!important; letter-spacing:0!important; color:var(--tc-strong)!important; text-shadow:var(--tc-glow)}
+#newReply .mtitle, #newreply .mtitle, .fast div.mtitle{padding:14px 18px; font:400 30px/1 var(--f-goth)!important; text-transform:lowercase!important; letter-spacing:0!important; color:var(--tc-strong)!important; text-shadow:var(--tc-glow)}
 #newReply textarea, #newreply textarea, textarea#post{width:100%; min-height:200px; padding:16px 18px; font:400 16px/1.7 var(--f-read); color:var(--tc-soft); background:var(--tc-frame); border:1px solid var(--tc-line2)}
 .skin_tbl{background:var(--tc-panel); border:1px solid var(--tc-line2)}
 .mback{background:var(--tc-panel2)}
-.mtitle{font:500 26px/1.15 var(--f-goth); text-transform:lowercase; color:var(--tc-strong)}
+.mtitle{font:400 26px/1.15 var(--f-goth); text-transform:lowercase; color:var(--tc-strong)}
 .mdesc{font:italic 400 14px var(--f-serif); color:var(--tc-muted)}
 .title, .darkbar{font:700 10px var(--f-ui); letter-spacing:.18em; text-transform:uppercase; color:var(--tc-faint); background:var(--tc-panel2)}
 .mainbg{background:transparent}
 
 /* pagine di ForumFree: profilo, messenger, utenti */
 body#user .skin_tbl, body#msg .skin_tbl, body#send .skin_tbl, body#members .skin_tbl, body#online .skin_tbl{background:var(--tc-panel); border:1px solid var(--tc-line2)}
-body#user h2.mtitle, body#msg h2.mtitle, body#send h2.mtitle{font:500 34px/1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+body#user h2.mtitle, body#msg h2.mtitle, body#send h2.mtitle{font:400 34px/1 var(--f-goth); text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 #msg .cp ol.big_list>li.row-mp{background:transparent; border-bottom:1px solid var(--tc-line)}
 #msg .cp ol.big_list>li.row-mp:hover{background:var(--tc-panel2)}
 .profile .skin_tbl{background:var(--tc-panel)}
@@ -404,7 +421,7 @@ body#user h2.mtitle, body#msg h2.mtitle, body#send h2.mtitle{font:500 34px/1 var
 .footer a:hover{color:var(--tc-strong)}
 .footer_links{box-sizing:border-box; max-width:var(--wrap); margin:0 auto 30px; padding:14px 20px; text-align:center; font:700 9.5px/2 var(--f-ui); letter-spacing:.14em; text-transform:uppercase; background:var(--tc-frame); border:1px solid var(--tc-line); border-top:0}
 .tc-foot{margin:34px -18px -36px; padding:22px 20px; text-align:center; border-top:1px solid var(--tc-line); font:700 9.5px/1.8 var(--f-ui); letter-spacing:.24em; text-transform:uppercase; color:var(--tc-faint)}
-.tc-foot b{display:block; margin:0 0 4px; font:500 28px/1 var(--f-goth); letter-spacing:0; text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
+.tc-foot b{display:block; margin:0 0 4px; font:400 28px/1 var(--f-goth); letter-spacing:0; text-transform:lowercase; color:var(--tc-strong); text-shadow:var(--tc-glow)}
 .tc-foot a{color:var(--tc-muted)}
 
 /* modale delle notifiche e popup di ForumFree */

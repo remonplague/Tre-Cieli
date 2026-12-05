@@ -220,6 +220,8 @@
   }
   function topic() {
     var id = forumId(), c = F[id] || [null, N[0], N[1], ''], w = W[c[3]] || ['', '', '', 0], game = !!w[3];
+    /* anteprima: con #tc-game nell'indirizzo un post fuori gioco si vede come una giocata della Corte della Notte */
+    if (!game && location.hash === '#tc-game') { c = F['65123166']; w = W.prythian; game = true; }
     B.classList.add(game ? 'tc-game' : 'tc-ooc');
     var mt = $('.topic .mtitle');
     if (mt && !$('.tc-tkick', mt)) {
