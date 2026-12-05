@@ -2563,9 +2563,17 @@ li.visitatore .aa.thumbs a{border-radius:50%!important}
 .wg-card .wg-last-title{text-transform:none!important; letter-spacing:0!important}
 /* schede delle sezioni: ognuna con il suo colore, ma sottovoce */
 .board .big_list>li.wg-card{border-top:2px solid color-mix(in srgb, var(--acc, var(--gold)) 62%, var(--line2))!important}
-.board .big_list>li.wg-card.has-img::before{background:linear-gradient(180deg, transparent 38%, var(--panel2)), linear-gradient(180deg, transparent 5%, color-mix(in srgb, var(--acc, var(--gold)) 34%, transparent) 80%), var(--img) center / cover no-repeat}
+.board .big_list>li.wg-card.has-img::before{background:linear-gradient(180deg, transparent 38%, var(--panel2)), linear-gradient(180deg, transparent 5%, color-mix(in srgb, var(--acc, var(--gold)) 42%, transparent) 80%), var(--img) center / cover no-repeat}
 .wg-card .wg-card-title{text-shadow:0 0 12px color-mix(in srgb, var(--acc, var(--gold)) 50%, transparent), 0 0 32px color-mix(in srgb, var(--acc, var(--gold)) 30%, transparent)}
-.wg-card .wg-card-bar{background:linear-gradient(90deg, color-mix(in srgb, var(--acc, var(--gold)) 11%, transparent), transparent 75%)}
+.wg-card .wg-card-bar{background:linear-gradient(90deg, color-mix(in srgb, var(--acc, var(--gold)) 15%, transparent), transparent 80%)}
 .wg-card .wg-ava{box-shadow:0 0 0 1px color-mix(in srgb, var(--acc, var(--gold)) 55%, var(--line3))}
 .wg-card .wg-card-desc{color:color-mix(in srgb, var(--acc, var(--gold)) 18%, var(--muted))}
 html.wg-light .wg-card .wg-card-desc{color:var(--muted)}
+/* cupola dei gruppi: lo spazio sotto il sottotitolo (una regola di base lo azzerava) */
+.board .mback_center{height:124px!important; padding:0 0 34px!important}
+.board .mback_center::before{bottom:110px}
+#forum .container>.board .mback_center{height:108px!important; padding-bottom:26px!important}
+#forum .container>.board .mback_center::before{bottom:90px}
+@media screen and (max-width: 768px){.board .mback_center{height:108px!important; padding-bottom:26px!important} .board .mback_center::before{bottom:88px}}
+/* schede del riquadro attivita': pillole, non piu' trapezi */
+.wg-hub-tabs button{clip-path:none!important}
