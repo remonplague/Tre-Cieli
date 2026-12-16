@@ -323,7 +323,7 @@ function homeHTML() {
  <section class="view" data-view="cielo" id="v-cielo"></section><section class="view" data-view="stella" id="v-stella"></section><section class="view" data-view="guida" id="v-guida"></section>`;
 }
 function arches(box) {
- const a = (k, main) => `<a class="arch ${CL[k]}${main ? ' main' : ''}" href="#" data-goto="p-${k}" data-hw="${k}"><span class="fr"></span>${ph(W[k].img, 520)}<b>${W[k].n}</b><small>${W[k].tag}</small>${sp}</a>`;
+ const a = (k, main) => `<a class="arch ${CL[k]}${main ? ' cmain' : ''}" href="#" data-goto="p-${k}" data-hw="${k}"><span class="fr"></span>${ph(W[k].img, 520)}<b>${W[k].n}</b><small>${W[k].tag}</small>${sp}</a>`;
  $('#arches', box).innerHTML = a('ataraxia') + a('midgard', 1) + a('iphraxia');
  const hero = $('.hero', box); const wish = d.createElement('button'); wish.className = 'wish'; wish.type = 'button'; wish.textContent = '✦ esprimi un desiderio'; hero.appendChild(wish);
  const lines = ['Il tuo desiderio è passato oltre il velo.', 'Una stella ha sentito. Forse risponderà.', 'Desiderio custodito. Non dirlo a nessuno.', 'Stanotte ne sono stati espressi <b>{n}</b>. Il tuo era il più bello.'];
@@ -595,14 +595,14 @@ function topicPage(view) {
  const lastP = posts[posts.length - 1]; let now = null;
  if (order.length > 1 && lastP) { const i = order.findIndex(p => p.mid === lastP.mid); now = order[(i + 1) % order.length]; } else if (order.length === 1) now = order[0];
  const nowMe = now && ME && now.mid === ME.id;
- const reply = linkBy(/^rispondi$/i, $('.navsub.top') || tp), newT = linkBy(/nuova disc/i, $('.navsub.top') || tp), track = linkBy(/segui|iscrivit|notific/i, tp);
+ const reply = linkBy(/^rispondi$/i, $('.navsub.top') || tp), newT = linkBy(/nuova disc/i, $('.navsub.top') || tp), track = document.querySelector('a.track[href*="act=Track"]') || document.querySelector('a[href*="act=Track"][href*="t="]'), trackOff = track && /disiscri/i.test(track.textContent);
  const form = $('#newReply'); const pager = $$('.title.top, .title.bottom', tp).find(x => $$('a', x).some(a => /[?&]st=\d+/.test(a.getAttribute('href') || '')));
  const first = posts.find(p => p.num === 1);
  const words = title.split(' '); const lastWord = words.length > 2 ? words.pop() : ''; const tHTML = esc(words.join(' ')) + (lastWord ? ' <em>' + esc(lastWord) + '</em>' : '');
  const crumbW = s.w !== 'soglia' ? `<a href="/#cielo/${s.w}">${W[s.w].n}</a><i>✦</i>` : '';
  view.innerHTML = `<header class="thead ${L}"><div class="crumbs" style="justify-content:center"><a href="/">Tre Cieli</a><i>✦</i>${crumbW}<a href="/?f=${fid}">${esc(secName)}</a></div><div class="k">${esc(secName)}${s.w !== 'soglia' ? ' · ' + W[s.w].n : ''}</div><h1>${tHTML}</h1>${desc ? `<p class="lede">${esc(desc)}</p>` : ''}
   <div class="tmeta"><div><b>Luogo</b><span>${esc(secName)}</span></div><div><b>${first ? 'Aperta' : 'Pagina'}</b><span>${esc(first ? first.when : String(Math.floor(st / 30) + 1))}</span></div>${order.length ? `<div><b>Ordine dei turni</b><span class="corder" id="tc-order"></span></div>` : ''}${now ? `<div><b>Tocca a</b><span style="color:var(--c)">${esc(now.n.split(' ')[0])}${nowMe ? ' · a te' : ''}</span></div>` : ''}</div>
-  <div class="ctas" style="margin-top:26px"><button class="btn gh cbtn" type="button" id="cbtn">🕯 Lume di candela</button>${track ? `<a class="btn gh" href="${esc(track.getAttribute('href'))}" id="tc-track">Segui la giocata</a>` : ''}${form || reply ? `<a class="btn" href="${esc(reply ? reply.getAttribute('href') : '#')}" ${form ? 'data-goto="rispondi"' : ''}><span class="st">✦</span> Rispondi</a>` : ''}</div></header>
+  <div class="ctas" style="margin-top:26px"><button class="btn gh cbtn" type="button" id="cbtn">🕯 Lume di candela</button>${track ? `<a class="btn gh" href="${esc(track.getAttribute('href'))}" id="tc-track">${trackOff ? 'Smetti di seguire' : 'Segui la giocata'}</a>` : ''}${form || reply ? `<a class="btn" href="${esc(reply ? reply.getAttribute('href') : '#')}" ${form ? 'data-goto="rispondi"' : ''}><span class="st">✦</span> Rispondi</a>` : ''}</div></header>
   <div class="posts" id="tc-posts"></div><div class="tc-pager posts" id="tc-pager"></div><div style="height:120px"></div>`;
  const box = $('#tc-posts', view);
  const draw = () => { const o = $('#tc-order', view); if (o) o.innerHTML = order.map(p => ava(p.mid, p.n, 80, now && p.mid === now.mid ? 'now' : '', s.w)).join('<i>›</i>'); };
@@ -621,6 +621,19 @@ function topicPage(view) {
   const r = d.createElement('div'); r.className = 'creply ' + L; r.id = 'rispondi';
   r.innerHTML = `<div class="who2"><div class="tiny" style="margin-bottom:12px">Rispondi come</div><div class="chars">${ME ? `<a href="${esc(ME.h)}" class="${L} on"><span class="pt ${L}"><img src="${esc(ME.a)}" alt=""></span>${esc(ME.n)}</a>` : ''}</div><div class="tiny" style="color:var(--dim)">${now ? (nowMe ? 'tocca a te' : 'il prossimo turno è di ' + esc(now.n.split(' ')[0])) : 'una stella per cielo'}</div></div><div class="tc-form"></div>`;
   $('.tc-form', r).appendChild(form); box.appendChild(r);
+  /* come nel prototipo: segnaposto, "il prossimo turno passerà a…", Anteprima e Invia */
+  const fw = $('.tc-form', r), ta = $('textarea', fw);
+  if (ta && !ta.getAttribute('placeholder')) ta.setAttribute('placeholder', 'La notte aspetta il tuo turno' + (ME ? ', ' + ME.n.split(' ')[0] : '') + '…');
+  const mi = ME ? order.findIndex(p => p.mid === ME.id) : -1, nx = mi >= 0 && order.length > 1 ? order[(mi + 1) % order.length] : null;
+  const bl = $('.bottom-editor .left', fw); if (bl && nx) bl.insertAdjacentHTML('afterbegin', `<span class="tc-next">Il prossimo turno passerà a ${esc(nx.n.split(' ')[0])}</span>`);
+  const br = $('.right-bottom-icons', fw);
+  if (br) {
+   const pv = $('#preview_button', br), full = $('button[name=full]', br), sub = $('input[type=submit]', br);
+   const mk = (cls, html, el, title) => { const b = d.createElement('button'); b.type = 'button'; b.className = cls; b.innerHTML = html; if (title) b.title = title; b.addEventListener('click', e => { e.preventDefault(); el.click(); }); br.appendChild(b); };
+   if (full) mk('btn gh tc-full', '<svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>', full, 'Editor completo');
+   if (pv) mk('btn gh', 'Anteprima', pv);
+   if (sub) mk('btn', '<span class="st">✦</span> Invia', sub);
+  }
  }
  if (pager) $('#tc-pager', view).appendChild(pager.cloneNode(true));
  draw(); loadUsers(order.map(p => p.mid)).then(draw);
@@ -638,8 +651,8 @@ function profilePage(view) {
  const name = tx($('.nick', pr)), av = ($('.avatar img', pr) || {}).src || '';
  const dl = sel => $$(sel + ' dl', pr).map(x => [tx($('dt', x)).replace(/:$/, ''), tx($('dd', x)), x]).filter(x => x[0]);
  const t1 = dl('#tab1'), t2 = dl('#tab2'), t3 = dl('#tab3'), sigEl = $('#tab4', pr);
- const pick = (list, re) => (list.find(x => re.test(x[0])) || [])[1] || '';
- const grp = pick(t1, /gruppo/i), posts = pick(t2, /messagg/i), status = tx($('.u_status dd', pr));
+ const pick = (list, re) => ((list.find(x => re.test(x[0])) || [])[1] || '').replace(/\s*\*\s*$/, '').replace(/\s*\(per giorno[^)]*\)/i, '').trim();
+ const grp = pick(t1, /gruppo/i), posts = pick(t2, /messagg/i), status = tx($('.u_status dd', pr)).replace(/\s*\*\s*$/, '');
  const pm = $('.profile-mp a', pr) || $$('#tab3 a', pr).find(a => /msg|messagg/i.test((a.getAttribute('href') || '') + tx(a)));
  const mp = $('a.member_posts', pr), mine = ME && ME.id === mid;
  const edit = mine && MENU.account.find(l => /modifica profilo/i.test(l.t));
@@ -683,6 +696,17 @@ function homeRoute(box) {
 }
 function navOn(k) { $$('nav.mn a', root).forEach(a => a.classList.toggle('on', a.dataset.nav === k)); }
 
+/* ===================== PAGINE DI SERVIZIO (lista utenti, ricerca, editor…): un titolo come nel resto del sito ===================== */
+function genericHead() {
+ const c = $('.container'); if (!c || $('.tc-ghead', c)) return;
+ const mt = $('.mtitle', c), raw = tx(mt) || d.title.replace(/\s*-\s*Tre Cieli\s*$/i, '').trim(); if (!raw || /^tre cieli$/i.test(raw)) return;
+ const w = raw.split(' '), last = w.length > 1 ? w.pop() : '';
+ const h = d.createElement('header'); h.className = 'tc-ghead';
+ h.innerHTML = `<div class="k">Tre Cieli</div><h1>${esc(w.join(' '))}${last ? ' <em>' + esc(last) + '</em>' : ''}</h1>`;
+ const nav = $('ul.nav', c); if (nav && nav.parentNode === c) nav.after(h); else c.prepend(h);
+ if (mt) { const mb = mt.closest('.mback') || mt; mb.classList.add('tc-dup'); }
+}
+
 /* ===================== AVVIO ===================== */
 function searchIndex() {
  const secs = Object.keys(B).length ? Object.values(B).map(b => ({ id: b.id, n: SI(b.id).n })) : (store.get('secs') || []);
@@ -721,7 +745,7 @@ function boot() {
   else if (page === 'topic') ok = topicPage(view);
   else if (page === 'profile') ok = profilePage(view);
  } catch (e) { console.error('Tre Cieli:', e); ok = false; }
- if (!ok) { view.remove(); html.classList.add('tc-generic'); setW('soglia'); }
+ if (!ok) { view.remove(); html.classList.add('tc-generic'); setW('soglia'); try { genericHead(); } catch (e) { console.error('Tre Cieli:', e); } }
  else if (page !== 'board') { body.classList.add('v-page'); navOn(NAVW); reveal(view); }
  searchIndex(); pops(); almanac(); turns();
  /* scorciatoie interne: le arcate, la barra delle tavole, i pulsanti che scendono a una parte della pagina */

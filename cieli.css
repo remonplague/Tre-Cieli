@@ -596,21 +596,45 @@ html.tc-on .footer *{background-color:transparent!important; border-color:var(--
 #tc .cpost .anchor{position:absolute}
 #tc .cpost{position:relative; scroll-margin-top:90px}
 
-/* la risposta rapida di ForumFree dentro la cornice */
+/* la risposta rapida di ForumFree dentro la cornice, disposta come nel prototipo:
+   testo in alto, poi la barra dei codici, poi la riga delle azioni */
 #tc .creply{margin-top:10px}
-#tc .creply .chars a{max-width:120px}
-#tc .creply .chars a .pt{height:96px}
-#tc .tc-form{min-width:0; padding:22px 26px}
-#tc .tc-form form, #tc .tc-form table, #tc .tc-form tbody, #tc .tc-form tr, #tc .tc-form td{display:block; width:auto!important; border:0!important; background:none!important; padding:0; margin:0; text-align:left}
-#tc .tc-form .mback, #tc .tc-form .skin_tbl > table:first-child, #tc .tc-form h2, #tc .tc-form .mtitle{display:none}
-#tc .tc-form textarea{width:100%!important; min-height:190px; margin:12px 0; padding:22px 26px; border:1px solid var(--line2); border-radius:18px; background:rgba(255,255,255,.025); color:var(--txt); font:400 17px/1.7 var(--ft); resize:vertical; outline:none; box-sizing:border-box}
-#tc .tc-form textarea:focus{border-color:color-mix(in srgb, var(--c) 55%, transparent)}
-#tc .tc-form button, #tc .tc-form input[type=button], #tc .tc-form input[type=submit], #tc .tc-form select{display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px; margin:0 4px 6px 0; padding:0 10px; border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--soft); font:500 10px/1 var(--fu); letter-spacing:.12em; cursor:pointer; vertical-align:middle}
-#tc .tc-form select{border-radius:10px; background:#0b0b10; color:var(--soft); letter-spacing:0; text-transform:none}
-#tc .tc-form button:hover, #tc .tc-form input[type=button]:hover{color:var(--txt); border-color:var(--line3)}
-#tc .tc-form input[type=submit], #tc .tc-form button[type=submit]{height:auto; padding:13px 22px; border-color:color-mix(in srgb, var(--c) 60%, rgba(236,228,214,.25)); background:color-mix(in srgb, var(--c) 10%, transparent); color:var(--txt); font-size:10.5px; letter-spacing:.26em; text-transform:uppercase}
-#tc .tc-form input[type=checkbox]{accent-color:var(--c); vertical-align:middle}
-#tc .tc-form label, #tc .tc-form span, #tc .tc-form div{font:400 13px/1.6 var(--fu); color:var(--mute)}
+#tc .creply .who2 .chars{justify-content:center}
+#tc .creply .who2 .chars a{flex:0 0 86px; max-width:86px}
+#tc .creply .who2 .chars a .pt{height:104px}
+#tc .tc-form{min-width:0; padding:0; display:flex; flex-direction:column}
+#tc .tc-form form, #tc .tc-form .fast, #tc .tc-form .skin_tbl, #tc .tc-form .mainbg{display:block; width:auto!important; border:0!important; background:none!important; padding:0; margin:0; text-align:left; box-shadow:none!important}
+#tc .tc-form table, #tc .tc-form tbody, #tc .tc-form tr, #tc .tc-form td{display:block; width:auto!important; border:0!important; background:none!important; padding:0; margin:0; text-align:left}
+#tc .tc-form .mback, #tc .tc-form .skin_tbl > table:first-child, #tc .tc-form h2, #tc .tc-form .mtitle, #tc .tc-form .Break, #tc .tc-form .nascosta{display:none!important}
+#tc .tc-form ul.List{display:flex; flex-direction:column; list-style:none; margin:0; padding:0}
+#tc .tc-form ul.List > li{display:block; margin:0; padding:0; list-style:none}
+#tc .tc-form ul.List > li:not(.top-addons):not(.bottom-addons){order:-1}
+#tc .tc-form textarea{display:block; width:100%!important; min-height:170px; margin:0; padding:28px 34px; border:0; border-radius:0; background:transparent; color:var(--txt); font:400 17px/1.7 var(--ft); resize:vertical; outline:none; box-sizing:border-box; box-shadow:none}
+#tc .tc-form textarea::placeholder{color:var(--dim); font-style:italic}
+#tc .tc-form .top-addons{padding:10px 22px; border-top:1px solid var(--line)}
+#tc .tc-form .top-editor, #tc .tc-form .bottom-editor{display:flex!important; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; width:auto!important; padding:0!important; margin:0!important}
+#tc .tc-form .Justify .left, #tc .tc-form .Justify .right{float:none!important; display:flex!important; align-items:center; gap:6px; flex-wrap:wrap; width:auto!important; height:auto!important; margin:0!important; padding:0!important; text-align:left}
+#tc .tc-form .right-top-icons{gap:12px!important}
+#tc .tc-form .right-top-icons img, #tc .tc-form .right-top-icons a, #tc .tc-form .right-top-icons span{display:inline-block; margin:0!important; opacity:.6; filter:grayscale(1) brightness(1.6); cursor:pointer; transition:opacity .2s, filter .2s}
+#tc .tc-form .right-top-icons img:hover, #tc .tc-form .right-top-icons a:hover, #tc .tc-form .right-top-icons span:hover{opacity:1; filter:none}
+#tc .tc-form .right-top-icons span img, #tc .tc-form .right-top-icons a img{opacity:1; filter:none}
+#tc .tc-form .codebuttons{display:inline-flex!important; align-items:center; justify-content:center; min-width:30px; height:28px!important; margin:0!important; padding:0 10px!important; border:1px solid var(--line)!important; border-radius:999px!important; background:transparent!important; color:var(--mute)!important; font:500 9.5px/1 var(--fu)!important; letter-spacing:.14em; text-transform:uppercase; cursor:pointer; box-shadow:none!important; vertical-align:middle}
+#tc .tc-form .codebuttons *{color:inherit!important; font-size:11px!important}
+#tc .tc-form .codebuttons img{max-height:13px; width:auto; opacity:.7}
+#tc .tc-form select.codebuttons{padding:0 26px 0 12px!important; background:#0b0b10!important; letter-spacing:.08em}
+#tc .tc-form .codebuttons:hover{color:var(--txt)!important; border-color:var(--line3)!important}
+#tc .tc-form .bottom-addons{padding:14px 22px; border-top:1px solid var(--line)}
+#tc .tc-form .bottom-editor .left{gap:14px!important}
+#tc .tc-form .bottom-editor label{font:500 9.5px/1 var(--fu)!important; letter-spacing:.2em; text-transform:uppercase; color:var(--mute)!important; margin:0 0 0 -8px; cursor:pointer}
+#tc .tc-form input[type=checkbox]{width:13px; height:13px; margin:0; accent-color:var(--c); vertical-align:middle}
+#tc .tc-form select{height:30px; margin:0; padding:0 10px; border:1px solid var(--line); border-radius:999px; background:#0b0b10; color:var(--soft); font:500 10px/1 var(--fu); letter-spacing:.08em; cursor:pointer}
+#tc .tc-form .tc-next{font:500 9.5px/1.4 var(--fu); letter-spacing:.2em; text-transform:uppercase; color:var(--mute)}
+#tc .tc-form .right-bottom-icons{gap:10px!important}
+#tc .tc-form .right-bottom-icons > img, #tc .tc-form .right-bottom-icons > button[name=full], #tc .tc-form .right-bottom-icons > input[type=submit]{position:absolute!important; width:1px!important; height:1px!important; overflow:hidden; opacity:0; pointer-events:none; margin:0!important; padding:0!important}
+#tc .tc-form .right-bottom-icons{position:relative}
+#tc .tc-form .tc-full{width:42px; height:42px; padding:0; justify-content:center}
+#tc .tc-form .tc-full svg{width:15px; height:15px; stroke:currentColor; fill:none; stroke-width:1.5}
+#tc .tc-form label, #tc .tc-form span, #tc .tc-form div{font-family:var(--fu); color:var(--mute)}
 
 /* paginazione */
 #tc .tc-pager{display:flex; justify-content:center; margin:24px auto 0}
@@ -645,15 +669,37 @@ html.tc-generic .mainbg{background:none!important; border:0!important}
 html.tc-generic .Item, html.tc-generic .Sub, html.tc-generic td, html.tc-generic th{background:transparent!important; border-color:var(--line)!important; color:var(--soft)}
 html.tc-generic th, html.tc-generic .title, html.tc-generic .Item.title{font:500 9.5px/1.6 var(--fu)!important; letter-spacing:.22em; text-transform:uppercase; color:var(--mute)!important}
 html.tc-generic .big_list > li, html.tc-generic .list > li{border-color:var(--line)!important; background:transparent!important}
-html.tc-generic input[type=text], html.tc-generic input[type=password], html.tc-generic input[type=email], html.tc-generic input[type=search], html.tc-generic input:not([type]), html.tc-generic textarea, html.tc-generic select{padding:10px 14px; border:1px solid var(--line2)!important; border-radius:12px; background:rgba(255,255,255,.03)!important; color:var(--txt)!important; font:400 16px var(--ft); outline:none}
-html.tc-generic textarea{border-radius:16px; line-height:1.7}
-html.tc-generic input[type=submit], html.tc-generic input[type=button], html.tc-generic button, html.tc-generic .forminput[type=submit]{padding:11px 18px; border:1px solid color-mix(in srgb, var(--w) 55%, rgba(236,228,214,.25))!important; border-radius:999px; background:color-mix(in srgb, var(--w) 9%, transparent)!important; color:var(--txt)!important; font:500 10px/1 var(--fu)!important; letter-spacing:.2em; text-transform:uppercase; cursor:pointer}
-html.tc-generic .codebuttons input, html.tc-generic .codebuttons button, html.tc-generic #bbcode input, html.tc-generic .bbcode input{padding:6px 10px; letter-spacing:.06em}
+:is(html.tc-generic input[type=text], html.tc-generic input[type=password], html.tc-generic input[type=email], html.tc-generic input[type=search], html.tc-generic input:not([type]), html.tc-generic textarea, html.tc-generic select):not(#tc *){padding:10px 14px; border:1px solid var(--line2)!important; border-radius:12px; background:rgba(255,255,255,.03)!important; color:var(--txt)!important; font:400 16px var(--ft); outline:none}
+:is(html.tc-generic textarea):not(#tc *){border-radius:16px; line-height:1.7}
+:is(html.tc-generic input[type=submit], html.tc-generic input[type=button], html.tc-generic button, html.tc-generic .forminput[type=submit]):not(#tc *){padding:11px 18px; border:1px solid color-mix(in srgb, var(--w) 55%, rgba(236,228,214,.25))!important; border-radius:999px; background:color-mix(in srgb, var(--w) 9%, transparent)!important; color:var(--txt)!important; font:500 10px/1 var(--fu)!important; letter-spacing:.2em; text-transform:uppercase; cursor:pointer}
+:is(html.tc-generic .codebuttons input, html.tc-generic .codebuttons button, html.tc-generic #bbcode input, html.tc-generic .bbcode input):not(#tc *){padding:6px 10px; letter-spacing:.06em}
 html.tc-generic .navsub{display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px; margin:0 0 16px!important; background:none!important; border:0!important}
 html.tc-generic .navsub .buttons a, html.tc-generic .buttons a{display:inline-flex; align-items:center; gap:8px; padding:10px 16px; border:1px solid var(--line2)!important; border-radius:999px; background:transparent!important; font:500 10px var(--fu); letter-spacing:.2em; text-transform:uppercase; color:var(--txt)!important; text-decoration:none}
 html.tc-generic .navsub .buttons img, html.tc-generic .buttons img{display:none}
 html.tc-on .tc-raw{margin:26px 4vw!important; border:1px dashed var(--line2)!important; border-radius:20px!important; background:rgba(8,8,12,.9)!important; padding:12px!important; color:var(--soft)}
 html.tc-on .tc-raw *{background-color:transparent!important; color:var(--soft); border-color:var(--line)!important}
+
+/* ForumFree ha regole generali su div, tabelle, titoli e liste di definizioni: dentro la skin valgono quelle del prototipo */
+#tc div, #tc table{margin:0}
+#tc dt, #tc dd{display:block; margin:0}
+#tc dt::after{content:none}
+#tc .tcbody div, #tc .tcbody table, #tc .tc-sig div, #tc .tc-sig table{margin:0 auto}
+
+/* scheda dell'account: i bottoni vanno a capo invece di finire sotto il sigillo */
+#tc .sheet .ctas{flex-wrap:wrap; max-width:100%}
+
+/* "gioca come": con uno o due personaggi gli archi restano della misura del prototipo (un terzo della riga), al centro */
+#tc .chars{justify-content:center}
+#tc .chars a{flex:0 1 calc((100% - 20px) / 3); min-width:0}
+#tc .creply .who2 .chars a{flex:0 0 86px; max-width:86px}
+
+/* pagine di servizio: il titolo grande, come le pagine delle sezioni */
+html.tc-generic .tc-ghead{margin:6px 0 38px; text-align:left}
+html.tc-generic .tc-ghead .k{display:flex; align-items:center; gap:12px; margin:0 0 16px; font:500 10px/1 var(--fu); letter-spacing:.32em; text-transform:uppercase; color:var(--soft)}
+html.tc-generic .tc-ghead .k::before{content:'✦'; color:var(--gold); letter-spacing:0}
+html.tc-generic .tc-ghead h1{margin:0; font:300 clamp(46px, 6vw, 88px)/1 var(--fd); letter-spacing:-.01em; color:var(--txt); text-shadow:0 0 40px rgba(0,0,0,.6)}
+html.tc-generic .tc-ghead h1 em{font-style:italic; color:var(--gold)}
+html.tc-generic .tc-dup{display:none!important}
 /* ingresso riservato */
 #tc-gate{display:none}
 html.tc-locked body > *:not(#tc-gate){display:none!important}
