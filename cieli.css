@@ -704,6 +704,17 @@ html.tc-generic .tc-ghead .k i{font-style:normal; color:var(--gold); letter-spac
 html.tc-generic .tc-ghead h1{margin:0; font:300 clamp(46px, 6vw, 88px)/1 var(--fd); letter-spacing:-.01em; color:var(--txt); text-shadow:0 0 40px rgba(0,0,0,.6)}
 html.tc-generic .tc-ghead h1 em{font-style:italic; color:var(--gold)}
 html.tc-generic .tc-dup{display:none!important}
+
+/* pagine di servizio e di errore: il contenuto di ForumFree sta fuori da #tc, quindi #tc non deve fare da strato unico
+   (altrimenti .container gli passa sopra e copre la barra in alto) */
+html.tc-generic #tc, html.tc-error #tc{z-index:auto}
+html.tc-generic body, html.tc-error body{background:transparent!important}
+
+/* editor completo (nuova discussione, modifica): la barra dei codici come quella della risposta rapida */
+:is(html.tc-generic button.codebuttons, html.tc-generic input.codebuttons, html.tc-generic select.codebuttons):not(#tc *){display:inline-flex; align-items:center; justify-content:center; min-width:30px; height:30px!important; margin:0 4px 6px 0!important; padding:0 11px!important; border:1px solid var(--line)!important; border-radius:999px!important; background:transparent!important; color:var(--mute)!important; font:500 9.5px/1 var(--fu)!important; letter-spacing:.14em; text-transform:uppercase; box-shadow:none!important; cursor:pointer; vertical-align:middle}
+:is(html.tc-generic button.codebuttons, html.tc-generic input.codebuttons, html.tc-generic select.codebuttons):not(#tc *):hover{color:var(--txt)!important; border-color:var(--line3)!important}
+:is(html.tc-generic select.codebuttons):not(#tc *){padding:0 24px 0 12px!important; background:#0b0b10!important; letter-spacing:.08em}
+:is(html.tc-generic button.codebuttons *):not(#tc *){color:inherit!important; font-size:11px!important}
 /* ingresso riservato */
 #tc-gate{display:none}
 html.tc-locked body > *:not(#tc-gate){display:none!important}
