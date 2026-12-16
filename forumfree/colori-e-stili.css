@@ -1,8 +1,8 @@
-@import url('https://fonts.googleapis.com/css?family=Cormorant+Garamond:300%2C300i%2C400%2C400i%2C500%7CEB+Garamond:400%2C400i%7CJost:400%2C500%2C600');
+@import url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@bde4f3dc5ef1266f40abceb9c0eaee2b5b23f6db/forumfree/font.css');
 /* Tre Cieli - Colori e stili: la base che vive su ForumFree. La grafica completa arriva da GitHub (cieli.css) e mette la classe tc-on sulla pagina.
    Queste regole valgono quando la grafica completa non c'e': pagine di errore e caricamenti falliti. Niente classi con l'iniziale maiuscola: ForumFree le rinomina.
    ForumFree altera anche le url(): aggiunge spazi dopo virgole e punti e virgola, spezza %3C/%3E/%3B, toglie http: e mette in minuscolo le stringhe piene di maiuscole.
-   Per questo i font arrivano da un solo indirizzo senza virgole e le icone sono file SVG in forumfree/ su GitHub (icona-*.svg). */
+   Per questo i font arrivano da forumfree/font.css su GitHub, le icone sono file SVG in forumfree/ su GitHub (icona-*.svg). */
 :root{--tc-ink:#050507; --tc-panel:#0b0b10; --tc-line:rgba(236,228,214,.09); --tc-line2:rgba(236,228,214,.17); --tc-txt:#eee7da; --tc-soft:#c2baab; --tc-mute:#8b8478; --tc-dim:#5f5a52; --tc-gold:#dcc28a; --tc-a:#b6a0ff; --tc-m:#ff5a6c; --tc-i:#6fd09a;
  --tc-fd:'Cormorant Garamond', Georgia, serif; --tc-ft:'EB Garamond', Georgia, serif; --tc-fu:'Jost', 'Segoe UI', Arial, sans-serif}
 html{background:var(--tc-ink)}
@@ -27,8 +27,7 @@ html:not(.tc-on) .menuwrap > ul.left > li:nth-child(2) > a{--i:url('https://cdn.
 html:not(.tc-on) .menuwrap > ul.left > li:nth-child(3) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-discussioni.svg')}
 html:not(.tc-on) .menuwrap > ul.left > li:nth-child(4) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-notifiche.svg')}
 html:not(.tc-on) .menuwrap > ul.left > li:nth-child(5) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-amministrazione.svg')}
-html:not(.tc-on) .menuwrap > ul.right > li:nth-child(3) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-utenti.svg')}
-html:not(.tc-on) .menuwrap > ul.right > li:nth-child(1), html:not(.tc-on) .menuwrap > ul.right > li:nth-child(2), html:not(.tc-on) .menuwrap > ul.right > li:nth-child(4), html:not(.tc-on) .menuwrap > ul.right > li:nth-child(5), html:not(.tc-on) .menuwrap > ul.right > li:nth-child(6){display:none}
+html:not(.tc-on) .menuwrap > ul.right{display:none}
 html:not(.tc-on) .menuwrap > ul > li > ul{display:none; position:absolute; z-index:5; top:48px; right:0; min-width:240px; padding:10px; box-sizing:border-box; background:rgba(11,11,16,.97); border:1px solid var(--tc-line2); border-radius:20px; box-shadow:0 34px 90px rgba(0,0,0,.65)}
 html:not(.tc-on) .menuwrap > ul > li:hover > ul, html:not(.tc-on) .menuwrap > ul > li:focus-within > ul{display:block}
 html:not(.tc-on) .menuwrap > ul > li > ul::before{content:''; position:absolute; left:0; right:0; top:-12px; height:12px}
