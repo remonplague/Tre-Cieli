@@ -557,8 +557,8 @@ function linkBy(re, scope = d) { return $$('a', scope).find(a => re.test(tx(a)) 
 function sectionPage(view) {
  const fid = (d.body.className.match(/\bf(\d+)/) || [])[1]; if (!fid) return false;
  const forum = $('.forum'); if (!forum) return false;
- const s = secInfo(fid, { n: tx($('.mback .mtitle', forum)) || tx(crumbsFF().pop()) }), L = CL[s.w];
- const cr = crumbsFF(); const nameFF = tx($('.mback .mtitle', forum)) || (cr.length ? tx(cr[cr.length - 1]) : '');
+ const s = secInfo(fid, { n: tx($('.mback .mtitle h1', forum)) || tx($('.mback .mtitle', forum)) || tx(crumbsFF().pop()) }), L = CL[s.w];
+ const cr = crumbsFF(); const nameFF = tx($('.mback .mtitle h1', forum)) || tx($('.mback .mtitle', forum)) || (cr.length ? tx(cr[cr.length - 1]) : '');
  const name = nameFF || s.n;
  const rows = $$('.big_list > li', forum).filter(li => /\bt\d+/.test(li.className)).map(li => {
   const a = $('.bb h3.web a', li) || $('h3 a', li), au = $('.xx a', li), z = $('.zz', li);
@@ -587,8 +587,10 @@ function topicPage(view) {
  const tp = $('.topic'); if (!tp) return false;
  const fid = (d.body.className.match(/\bf(\d+)/) || [])[1], s = secInfo(fid, {}), L = CL[s.w];
  const cr = crumbsFF(); const secName = cr.length > 1 ? tx(cr[cr.length - 1]) : s.n;
- const titleEl = $('.mback .mtitle', tp); let title = tx(titleEl) || d.title.split(' - ')[0];
- const desc = tx($('.mback .mdesc, .mback .desc', tp));
+ /* ForumFree mette titolo e descrizione nello stesso .mtitle: <h1>titolo</h1><h2 class="mdesc">descrizione</h2> */
+ const titleEl = $('.mback .mtitle', tp), descEl = $('.mback .mdesc, .mback .desc', tp);
+ let title = tx($('h1', titleEl || d.createElement('i'))) || (titleEl ? tx(titleEl).replace(tx(descEl), '').trim() : '') || d.title.split(' - ')[0];
+ const desc = tx(descEl);
  const st = +((location.search.match(/[?&]st=(\d+)/) || [])[1] || 0);
  const lis = $$('ol.List > li.post, .List > li.post', tp);
  const posts = lis.map((li, i) => {
@@ -711,7 +713,7 @@ function navOn(k) { $$('nav.mn a', root).forEach(a => a.classList.toggle('on', a
 /* ===================== PAGINE DI SERVIZIO (lista utenti, ricerca, editor…): un titolo come nel resto del sito ===================== */
 function genericHead() {
  const c = $('.container'); if (!c || $('.tc-ghead', c)) return;
- const mt = $('.mtitle', c), raw = tx(mt) || d.title.replace(/\s*-\s*Tre Cieli\s*$/i, '').trim(); if (!raw || /^tre cieli$/i.test(raw)) return;
+ const mt = $('.mtitle', c), raw = tx($('h1', mt || d.createElement('i'))) || tx(mt) || d.title.replace(/\s*-\s*Tre Cieli\s*$/i, '').trim(); if (!raw || /^tre cieli$/i.test(raw)) return;
  const w = raw.split(' '), last = w.length > 1 ? w.pop() : '';
  const h = d.createElement('header'); h.className = 'tc-ghead';
  const nav = $('ul.nav', c), links = nav ? $$('a', nav).map(a => [tx(a), a.getAttribute('href')]).filter(l => l[0] && l[1]) : [];
