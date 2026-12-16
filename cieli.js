@@ -275,6 +275,8 @@ function turns() {
 function intro() {
  let seen = false; try { seen = sessionStorage.getItem('tc-velo') === '1'; } catch (e) {}
  if (seen || location.hash.length > 2) return;
+ /* il velo si apre sempre dall'inizio della pagina, anche dopo un ricaricamento */
+ try { history.scrollRestoration = 'manual'; } catch (e) {} scrollTo(0, 0);
  const v = d.createElement('div'); v.className = 'intro';
  v.innerHTML = `<div class="half l"></div><div class="half r"></div><div class="veil"><svg viewBox="0 0 120 1000" preserveAspectRatio="none"><path class="halo" vector-effect="non-scaling-stroke" d="M60 0 L63 110 L55 220 L66 330 L57 450 L62 560 L53 680 L63 800 L58 1000"/><path class="core" vector-effect="non-scaling-stroke" d="M60 0 L63 110 L55 220 L66 330 L57 450 L62 560 L53 680 L63 800 L58 1000 M55 220 L38 250 M62 560 L80 590"/></svg></div><div class="it"><div class="k">Tre Cieli</div><h2>Tre mondi.<br><em>Un velo.</em></h2><p>Tocca il velo per attraversarlo</p></div><div class="skip">o premi un tasto qualsiasi</div>`;
  root.appendChild(v);
