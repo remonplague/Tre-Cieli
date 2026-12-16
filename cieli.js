@@ -10,7 +10,7 @@ const d = document, html = d.documentElement;
 const $ = (s, r = d) => r.querySelector(s), $$ = (s, r = d) => [...r.querySelectorAll(s)];
 const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => '&#' + c.charCodeAt(0) + ';');
-const tx = e => e ? e.textContent.replace(/\s+/g, ' ').trim() : '';
+const tx = e => e ? e.textContent.replace(/[\u00ad\u200b]/g, '').replace(/\s+/g, ' ').trim() : '';
 const WORLDS = ['ataraxia', 'midgard', 'iphraxia'];
 const store = {
  get(k, ttl) { try { const v = JSON.parse(localStorage.getItem('tc2:' + k)); if (!v) return null; if (ttl && Date.now() - v.t > ttl) return null; return v.v; } catch (e) { return null; } },
@@ -24,7 +24,8 @@ const setW = w => { html.dataset.w = w; };
 function readCfg() {
  const box = $('#tc-cfg'); let cfg = null;
  if (box) {
-  const A = (el, k) => (el.getAttribute('data-' + k) || '').trim();
+  /* ForumFree a volte infila trattini morbidi (&shy;) o spazi invisibili nei valori: si tolgono prima di leggerli */
+  const A = (el, k) => (el.getAttribute('data-' + k) || '').replace(/[\u00ad\u200b\u200c\u200d\ufeff]/g, '').trim();
   cfg = { tonight: {}, news: [], velo: 3, incr: [], varchi: [], stars: {}, bonds: [], feed: [], banners: [], staff: [] };
   $$('[data-stanotte]', box).forEach(e => { cfg.tonight[A(e, 'stanotte')] = [A(e, 'titolo'), e.innerHTML.trim()]; });
   $$('[data-notizia]', box).forEach(e => cfg.news.push([A(e, 'notizia'), e.innerHTML.trim()]));
