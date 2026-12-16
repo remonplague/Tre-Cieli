@@ -1,0 +1,1321 @@
+<!DOCTYPE html>
+<html lang="it" data-w="soglia">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tre Cieli · prototipo della nuova skin</title>
+<meta name="description" content="Tre Cieli: GDR play by forum ispirato al Maasverse. Tre mondi, un velo che si incrina. Prototipo della nuova skin.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ============ Tre Cieli · prototipo · Atlante dei tre cieli ============ */
+@property --w{syntax:'<color>';inherits:true;initial-value:#dcc28a}
+@property --w2{syntax:'<color>';inherits:true;initial-value:#9b7d43}
+:root{
+ --ink:#050507; --ink2:#08080c; --panel:#0b0b10; --panel2:#101017;
+ --line:rgba(236,228,214,.09); --line2:rgba(236,228,214,.17); --line3:rgba(236,228,214,.3);
+ --txt:#eee7da; --soft:#c2baab; --mute:#8b8478; --dim:#5f5a52;
+ --gold:#dcc28a;
+ --A:#b6a0ff; --A2:#5d45cf; --M:#ff5a6c; --M2:#b0162f; --I:#6fd09a; --I2:#1f7f50; --S:#dcc28a; --S2:#9b7d43;
+ --fd:'Cormorant Garamond', Georgia, serif; --ft:'EB Garamond', Georgia, serif; --fu:'Jost', system-ui, sans-serif;
+ --noise:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .6 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+html{--w:var(--S); --w2:var(--S2); transition:--w 1.2s ease, --w2 1.2s ease; background:var(--ink); scrollbar-gutter:stable; scroll-behavior:smooth; color-scheme:dark}
+html[data-w=ataraxia]{--w:var(--A); --w2:var(--A2)}
+html[data-w=midgard]{--w:var(--M); --w2:var(--M2)}
+html[data-w=iphraxia]{--w:var(--I); --w2:var(--I2)}
+.cA{--c:var(--A); --c2:var(--A2)} .cM{--c:var(--M); --c2:var(--M2)} .cI{--c:var(--I); --c2:var(--I2)} .cS{--c:var(--S); --c2:var(--S2)}
+*{box-sizing:border-box}
+body{margin:0; min-height:100vh; color:var(--txt); background:transparent; font:400 17px/1.65 var(--ft); -webkit-font-smoothing:antialiased; overflow-x:hidden}
+a{color:inherit}
+img{display:block; max-width:100%}
+::selection{background:color-mix(in srgb, var(--w) 40%, transparent); color:#fff}
+button{font:inherit; color:inherit}
+:focus-visible{outline:1px solid var(--w); outline-offset:3px}
+
+/* ---------- cielo di fondo ---------- */
+#sky{position:fixed; inset:0; z-index:-3; width:100%; height:100%}
+.aura{position:fixed; left:-10%; right:-10%; top:-30vh; height:110vh; z-index:-2; pointer-events:none; background:radial-gradient(55% 55% at 50% 30%, color-mix(in srgb, var(--w2) 30%, transparent), transparent 72%)}
+.aura.b{top:auto; bottom:-60vh; opacity:.55; background:radial-gradient(50% 50% at 50% 50%, color-mix(in srgb, var(--w2) 22%, transparent), transparent 70%)}
+.engr{position:fixed; z-index:-1; right:-22vh; top:50%; width:118vh; height:118vh; transform:translateY(-50%); opacity:.07; pointer-events:none; animation:turn 400s linear infinite}
+@keyframes turn{to{transform:translateY(-50%) rotate(360deg)}}
+.grain{position:fixed; inset:0; z-index:60; pointer-events:none; opacity:.05; background:var(--noise)}
+
+/* ---------- barra in alto ---------- */
+.bar{position:fixed; z-index:40; top:0; left:0; right:0; height:64px; display:flex; align-items:center; gap:24px; padding:0 26px; background:linear-gradient(180deg, rgba(5,5,7,.94), rgba(5,5,7,.78)); backdrop-filter:blur(12px); -webkit-backdrop-filter:blur(12px); border-bottom:1px solid var(--line)}
+.bar::after{content:''; position:absolute; left:20%; right:20%; bottom:-1px; height:1px; background:linear-gradient(90deg, transparent, var(--w), transparent); opacity:.6}
+.brand{display:flex; align-items:center; gap:13px; text-decoration:none; color:var(--txt); flex:none}
+.brand svg{width:34px; height:30px; overflow:visible}
+.brand b{display:block; font:500 16px/1 var(--fd); letter-spacing:.34em; text-transform:uppercase}
+.brand i{display:block; margin-top:5px; font:italic 400 12px/1 var(--ft); color:var(--mute)}
+nav.mn{display:flex; gap:2px; margin:0 auto}
+nav.mn a{position:relative; padding:9px 13px; font:500 10.5px/1 var(--fu); letter-spacing:.26em; text-transform:uppercase; color:var(--soft); text-decoration:none; transition:color .3s}
+nav.mn a:hover, nav.mn a.on{color:var(--txt)}
+nav.mn a.on::after{content:''; position:absolute; left:13px; right:13px; bottom:1px; height:1px; background:var(--w); box-shadow:0 0 8px var(--w)}
+nav.mn .d{display:inline-block; width:5px; height:5px; margin:0 8px 1px 0; border-radius:50%; background:var(--c); box-shadow:0 0 8px var(--c); vertical-align:middle}
+.icons{display:flex; align-items:center; gap:7px; flex:none}
+.ib{position:relative; display:grid; place-items:center; width:38px; height:38px; padding:0; border:1px solid var(--line); border-radius:50%; background:transparent; color:var(--soft); cursor:pointer; transition:.3s}
+.ib svg{width:17px; height:17px}
+.ib:hover, .ib.open{color:var(--txt); border-color:color-mix(in srgb, var(--w) 55%, transparent); box-shadow:0 0 16px color-mix(in srgb, var(--w) 25%, transparent)}
+.ib .n{position:absolute; top:-4px; right:-4px; min-width:16px; height:16px; padding:0 4px; border-radius:8px; background:var(--w); color:#0b0a0f; font:600 9px/16px var(--fu); text-align:center}
+.ib.acc{border-radius:999px 999px 8px 8px; width:36px; height:42px}
+.sep{width:1px; height:22px; background:var(--line2); margin:0 4px}
+
+/* ---------- finestre a comparsa ---------- */
+.pop{position:fixed; z-index:45; top:74px; right:22px; width:360px; max-height:min(72vh, 560px); overflow:auto; padding:18px; background:rgba(11,11,16,.97); border:1px solid var(--line2); border-radius:20px; box-shadow:0 34px 90px rgba(0,0,0,.65); opacity:0; transform:translateY(-8px); pointer-events:none; transition:opacity .25s, transform .25s; scrollbar-width:thin}
+.pop.show{opacity:1; transform:none; pointer-events:auto}
+.pop h4{display:flex; align-items:center; justify-content:space-between; margin:0 0 14px; font:500 10px/1 var(--fu); letter-spacing:.3em; text-transform:uppercase; color:var(--soft)}
+.pop h4 small{font:italic 400 13px var(--ft); letter-spacing:0; text-transform:none; color:var(--mute)}
+.pop .row{display:grid; grid-template-columns:34px 1fr; gap:12px; align-items:center; padding:10px 8px; border-radius:12px; text-decoration:none; color:var(--txt); cursor:pointer}
+.pop .row:hover{background:rgba(255,255,255,.035)}
+.pop .row b{display:block; font:500 17px/1.2 var(--fd)}
+.pop .row span{display:block; font:400 14px/1.35 var(--ft); color:var(--mute)}
+.pop .row em{font-style:normal; color:var(--c, var(--w))}
+.pop .dot{display:grid; place-items:center; width:34px; height:34px; border-radius:50%; border:1px solid var(--line2); color:var(--c, var(--w)); font-size:13px}
+.pop input, .pop textarea{width:100%; padding:12px 14px; border:1px solid var(--line2); border-radius:12px; background:rgba(255,255,255,.03); color:var(--txt); font:400 16px var(--ft); outline:none}
+.pop input:focus, .pop textarea:focus{border-color:color-mix(in srgb, var(--w) 60%, transparent)}
+.pop .hint{margin:10px 2px 0; font:500 9.5px var(--fu); letter-spacing:.2em; text-transform:uppercase; color:var(--dim)}
+.wh{display:flex; flex-direction:column; gap:10px; margin-bottom:12px}
+.wh p{margin:0; padding:9px 12px; border-radius:14px 14px 14px 4px; background:rgba(255,255,255,.035); font:400 15px/1.4 var(--ft); color:var(--soft)}
+.wh p b{display:block; font:600 9.5px/1.6 var(--fu); letter-spacing:.18em; text-transform:uppercase; color:var(--c, var(--w))}
+.wh p.me{align-self:flex-end; border-radius:14px 14px 4px 14px; background:color-mix(in srgb, var(--w) 12%, transparent)}
+.chars{display:flex; gap:10px; margin:0 0 14px}
+.chars a{flex:1; text-align:center; text-decoration:none; color:var(--soft); font:500 9px/1.3 var(--fu); letter-spacing:.14em; text-transform:uppercase}
+.chars a .pt{width:100%; height:78px; margin-bottom:7px}
+.chars a.on{color:var(--txt)}
+.chars a.on .pt{box-shadow:0 0 0 1px var(--c), 0 0 18px color-mix(in srgb, var(--c) 45%, transparent)}
+.menu a{display:flex; justify-content:space-between; padding:11px 8px; border-top:1px solid var(--line); text-decoration:none; color:var(--soft); font:500 10px var(--fu); letter-spacing:.22em; text-transform:uppercase}
+.menu a:hover{color:var(--txt)}
+
+/* ---------- foto tinte nel colore del mondo ---------- */
+.ph{position:relative; display:block; overflow:hidden; isolation:isolate; background:#111}
+.ph img{width:100%; height:100%; object-fit:cover; filter:grayscale(1) brightness(.6) contrast(1.16); transition:transform 1.2s cubic-bezier(.2,.7,.2,1), filter .6s}
+.ph::after{content:''; position:absolute; inset:0; z-index:1; pointer-events:none; mix-blend-mode:color; background:linear-gradient(180deg, color-mix(in srgb, var(--c, var(--w)) 32%, transparent), color-mix(in srgb, var(--c, var(--w)) 92%, transparent) 85%)}
+.ph::before{content:''; position:absolute; inset:0; z-index:2; pointer-events:none; background:linear-gradient(180deg, transparent 50%, color-mix(in srgb, var(--c2, var(--w2)) 28%, transparent))}
+.ph.soft img{filter:grayscale(1) brightness(.72) contrast(1.1)}
+.ph.soft::after{opacity:.6}
+.pt{position:relative; display:block; border-radius:999px 999px 6px 6px; overflow:hidden; isolation:isolate}
+.pt img{width:100%; height:100%; object-fit:cover; filter:grayscale(1) brightness(.78) contrast(1.08)}
+.pt::after{content:''; position:absolute; inset:0; mix-blend-mode:color; background:linear-gradient(180deg, transparent 20%, color-mix(in srgb, var(--c, var(--w)) 70%, transparent))}
+
+/* ---------- elementi comuni ---------- */
+main{position:relative}
+.view{display:none}
+.view.on{display:block; animation:fadein .7s ease}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+.plate{position:relative; min-height:100svh; padding:120px 6vw 90px; display:flex; flex-direction:column; justify-content:center}
+.wrap{width:min(1280px, 100%); margin:0 auto}
+.k{display:flex; align-items:center; gap:12px; margin:0 0 18px; font:500 10.5px/1 var(--fu); letter-spacing:.36em; text-transform:uppercase; color:var(--soft)}
+.k::before{content:'\2726'; font-size:11px; letter-spacing:0; color:var(--c, var(--w)); text-shadow:0 0 10px var(--c, var(--w))}
+.h2{margin:0; font:300 clamp(44px, 5.2vw, 80px)/.98 var(--fd); letter-spacing:-.005em}
+.h2 em{font-style:italic; color:var(--c, var(--w)); text-shadow:0 0 30px color-mix(in srgb, var(--c, var(--w)) 40%, transparent)}
+.lede{max-width:520px; margin:18px 0 0; font:italic 400 19px/1.55 var(--ft); color:var(--soft)}
+.btn{display:inline-flex; align-items:center; gap:10px; white-space:nowrap; padding:14px 24px; border:1px solid color-mix(in srgb, var(--w) 60%, rgba(236,228,214,.25)); border-radius:999px; background:color-mix(in srgb, var(--w) 9%, transparent); color:var(--txt); font:500 10.5px/1 var(--fu); letter-spacing:.26em; text-transform:uppercase; text-decoration:none; cursor:pointer; transition:.35s}
+.btn:hover{background:color-mix(in srgb, var(--w) 20%, transparent); box-shadow:0 0 28px color-mix(in srgb, var(--w) 30%, transparent)}
+.btn.gh{border-color:var(--line2); background:transparent}
+.btn.gh:hover{border-color:var(--line3)}
+.btn .st{color:var(--w)}
+.tiny{font:500 9.5px/1.5 var(--fu); letter-spacing:.2em; text-transform:uppercase; color:var(--mute)}
+.lk{font:500 10px/1 var(--fu); letter-spacing:.26em; text-transform:uppercase; color:var(--txt); text-decoration:none; border-bottom:1px solid color-mix(in srgb, var(--c, var(--w)) 70%, transparent); padding-bottom:5px; transition:.3s}
+.lk:hover{color:var(--c, var(--w))}
+.crack-sep{display:flex; align-items:center; gap:14px; margin:0 auto; width:min(560px, 80%); color:var(--w)}
+.crack-sep::before, .crack-sep::after{content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--line3))}
+.crack-sep::after{transform:scaleX(-1)}
+.rv{opacity:1}
+.js .rv{opacity:0; transform:translateY(18px); transition:opacity 1s ease, transform 1s cubic-bezier(.2,.7,.2,1)}
+.js .rv.in{opacity:1; transform:none}
+
+/* ---------- frontespizio ---------- */
+.hero{position:relative; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:96px 20px 84px; text-align:center; overflow:hidden}
+.hero .bg{position:absolute; inset:-4% -4% 0; z-index:-2; overflow:hidden; -webkit-mask-image:radial-gradient(75% 68% at 50% 58%, #000 35%, transparent 78%); mask-image:radial-gradient(75% 68% at 50% 58%, #000 35%, transparent 78%)}
+.hero .bg .ph{position:absolute; inset:0}
+.hero .bg .ph img{filter:grayscale(1) brightness(.36) contrast(1.2)}
+.hero .bg .ph::after{background:linear-gradient(180deg, color-mix(in srgb, var(--w) 25%, transparent), color-mix(in srgb, var(--w) 70%, transparent))}
+.veil{position:absolute; z-index:-1; left:50%; top:0; bottom:0; width:120px; transform:translateX(-50%); pointer-events:none}
+.veil svg{width:100%; height:100%; overflow:visible}
+.veil .core{fill:none; stroke:#fff8ec; stroke-width:1.3; filter:drop-shadow(0 0 3px #fff) drop-shadow(0 0 10px var(--w)) drop-shadow(0 0 26px var(--w)); stroke-dasharray:2400; stroke-dashoffset:2400; animation:draw 3.2s cubic-bezier(.6,.1,.2,1) .3s forwards, breathe 5s ease-in-out 3.5s infinite}
+.veil .halo{fill:none; stroke:var(--w); stroke-width:14; opacity:.13; filter:blur(8px)}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes breathe{50%{opacity:.55}}
+.hk{font:500 10.5px/1 var(--fu); letter-spacing:.42em; text-transform:uppercase; color:var(--soft); margin-bottom:46px}
+.arches{display:flex; align-items:flex-end; justify-content:center; gap:40px}
+.arch{position:relative; display:block; width:166px; height:268px; text-decoration:none; color:var(--txt); transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.arch.main{width:212px; height:340px}
+.arch .fr{position:absolute; inset:0; border:1px solid rgba(238,231,218,.5); border-radius:999px 999px 6px 6px; box-shadow:0 0 50px color-mix(in srgb, var(--c) 28%, transparent), inset 0 0 0 4px rgba(5,5,7,.8), inset 0 0 0 5px rgba(238,231,218,.16); transition:box-shadow .6s}
+.arch .ph{position:absolute; inset:9px; border-radius:999px 999px 3px 3px}
+.arch b{position:absolute; left:-30px; right:-30px; top:-32px; font:500 10px/1 var(--fu); letter-spacing:.38em; text-transform:uppercase; color:var(--soft); transition:color .4s}
+.arch small{position:absolute; left:-30px; right:-30px; bottom:-30px; font:italic 400 15px/1 var(--ft); color:var(--mute); transition:color .4s}
+.arch .sp{position:absolute; bottom:-7px; font:400 12px/1 var(--fd); color:#fff; text-shadow:0 0 8px var(--c), 0 0 16px var(--c)}
+.arch .sp.l{left:-6px} .arch .sp.r{right:-6px}
+.arch:hover{transform:translateY(-10px)}
+.arch:hover .fr{box-shadow:0 0 80px color-mix(in srgb, var(--c) 50%, transparent), inset 0 0 0 4px rgba(5,5,7,.8), inset 0 0 0 5px rgba(238,231,218,.3)}
+.arch:hover b, .arch:hover small{color:var(--c)}
+.arch:hover .ph img{transform:scale(1.06)}
+.ttl{margin:62px 0 0; font:300 clamp(80px, 11vw, 168px)/.8 var(--fd); letter-spacing:.01em; text-shadow:0 0 46px color-mix(in srgb, var(--w) 38%, transparent)}
+.ttl i{font-weight:300; font-size:.5em; vertical-align:.52em; margin-right:.12em; color:var(--soft)}
+.sub{margin:20px 0 0; font:italic 400 22px/1.3 var(--ft); color:var(--soft)}
+.meta{display:flex; justify-content:center; gap:16px; margin:20px 0 34px; font:500 10px/1 var(--fu); letter-spacing:.32em; text-transform:uppercase; color:var(--mute)}
+.meta span:nth-child(even){color:var(--w)}
+.ctas{display:flex; justify-content:center; gap:12px}
+.cue{position:absolute; left:50%; bottom:22px; transform:translateX(-50%); display:flex; flex-direction:column; align-items:center; gap:10px; font:500 9px/1 var(--fu); letter-spacing:.36em; text-transform:uppercase; color:var(--dim)}
+.cue::after{content:''; width:1px; height:34px; background:linear-gradient(var(--w), transparent); animation:cue 2.4s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0); transform-origin:top}50%{transform:scaleY(1); transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0); transform-origin:bottom}}
+
+/* ---------- stanotte (almanacco) ---------- */
+.tonight{display:grid; grid-template-columns:auto repeat(3, 1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line); background:rgba(8,8,12,.6)}
+.tonight>div{padding:22px 26px; border-left:1px solid var(--line)}
+.tonight>div:first-child{border-left:0; display:flex; align-items:center; gap:18px}
+.tonight .moon{width:44px; height:44px}
+.tonight b{display:block; font:400 24px/1.1 var(--fd)}
+.tonight span{display:block; margin-top:6px; font:italic 400 15px/1.35 var(--ft); color:var(--mute)}
+.tonight .wk{font:500 9.5px/1 var(--fu); letter-spacing:.3em; text-transform:uppercase; color:var(--c)}
+.tonight .wk::before{content:''; display:inline-block; width:6px; height:6px; margin:0 9px 1px 0; border-radius:50%; background:var(--c); box-shadow:0 0 10px var(--c)}
+
+/* ---------- prima di attraversare (fuori gioco) ---------- */
+.ofg{display:grid; grid-template-columns:minmax(0, 1fr) 380px; gap:56px; align-items:start}
+.doors{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:16px; margin-top:38px}
+.door{position:relative; display:flex; flex-direction:column; align-items:center; min-height:232px; padding:34px 14px 16px; text-align:center; text-decoration:none; color:var(--txt); border:1px solid var(--line); border-radius:999px 999px 14px 14px; background:linear-gradient(180deg, rgba(255,255,255,.025), transparent 60%); transition:.45s cubic-bezier(.2,.7,.2,1)}
+.door::before{content:''; position:absolute; inset:5px; border:1px solid rgba(236,228,214,.05); border-radius:inherit; pointer-events:none; transition:.45s}
+.door svg{width:30px; height:30px; color:var(--gold); margin-bottom:14px; transition:.45s}
+.door h3{margin:0; font:400 23px/1.1 var(--fd)}
+.door p{margin:8px 0 auto; font:italic 400 14px/1.35 var(--ft); color:var(--mute)}
+.door .tiny{margin-top:14px; font-size:8.5px}
+.door .sub2{margin-top:6px; font:italic 400 13px var(--ft); color:var(--dim)}
+.door:hover{transform:translateY(-6px); border-color:color-mix(in srgb, var(--w) 45%, transparent); box-shadow:0 18px 50px rgba(0,0,0,.5), 0 0 30px color-mix(in srgb, var(--w) 14%, transparent)}
+.door:hover::before{border-color:color-mix(in srgb, var(--w) 20%, transparent)}
+.door:hover svg{color:var(--w); filter:drop-shadow(0 0 8px var(--w))}
+.side h4{display:flex; justify-content:space-between; align-items:baseline; margin:0 0 6px; font:400 34px/1 var(--fd)}
+.side h4 small{font:500 9.5px var(--fu); letter-spacing:.24em; text-transform:uppercase; color:var(--mute)}
+.feed{list-style:none; margin:16px 0 0; padding:0}
+.feed li a{display:grid; grid-template-columns:32px 1fr; gap:14px; align-items:center; padding:12px 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--txt)}
+.feed .pt{width:32px; height:42px}
+.feed b{display:block; font:500 18px/1.2 var(--fd); overflow:hidden; white-space:nowrap; text-overflow:ellipsis; transition:color .3s}
+.feed span{display:block; margin-top:3px; font:500 9px/1.5 var(--fu); letter-spacing:.16em; text-transform:uppercase; color:var(--mute)}
+.feed span em{font-style:normal; color:var(--c)}
+.feed a:hover b{color:var(--c)}
+.news{margin-top:28px; padding:18px 20px; border:1px solid var(--line); border-radius:16px; background:rgba(255,255,255,.02)}
+.news p{margin:0 0 10px; font:400 15.5px/1.45 var(--ft); color:var(--soft)}
+.news p:last-child{margin:0}
+.news time{display:block; font:500 9px var(--fu); letter-spacing:.24em; text-transform:uppercase; color:var(--w)}
+
+/* ---------- i tre cieli (sezioni di gioco) ---------- */
+.world{display:grid; grid-template-columns:minmax(300px, .82fr) minmax(0, 1.45fr); gap:5.5vw; align-items:start}
+.world.rev{grid-template-columns:minmax(0, 1.45fr) minmax(300px, .82fr)}
+.world.rev .win{order:2}
+.win{position:sticky; top:96px}
+.win .big{position:relative; height:min(48vh, 470px); border-radius:999px 999px 10px 10px; padding:9px; border:1px solid rgba(238,231,218,.35); box-shadow:0 0 90px color-mix(in srgb, var(--c) 22%, transparent), inset 0 0 0 4px rgba(5,5,7,.9), inset 0 0 0 5px rgba(238,231,218,.1)}
+.win .big .ph{height:100%; border-radius:999px 999px 4px 4px}
+.win .big .sp{position:absolute; bottom:-8px; font:400 13px/1 var(--fd); color:#fff; text-shadow:0 0 8px var(--c), 0 0 18px var(--c)}
+.win .big .sp.l{left:-7px} .win .big .sp.r{right:-7px}
+.win h2{margin:30px 0 0; font:italic 300 clamp(56px, 6vw, 92px)/.9 var(--fd); color:var(--txt); text-shadow:0 0 40px color-mix(in srgb, var(--c) 45%, transparent)}
+.win .land{margin:12px 0 0; font:500 10px/1.5 var(--fu); letter-spacing:.32em; text-transform:uppercase; color:var(--c)}
+.win p.lo{margin:16px 0 0; font:italic 400 17.5px/1.55 var(--ft); color:var(--soft)}
+.stats{display:flex; gap:30px; margin:22px 0 24px}
+.stats b{display:block; font:300 38px/1 var(--fd)}
+.stats span{display:block; margin-top:6px; font:500 8.5px/1 var(--fu); letter-spacing:.24em; text-transform:uppercase; color:var(--mute)}
+.secs{border-top:1px solid var(--line)}
+.sec{position:relative; display:grid; grid-template-columns:118px minmax(0, 1fr) 236px; gap:22px; align-items:center; padding:15px 14px 15px 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--txt); transition:background .45s}
+.sec::before{content:''; position:absolute; left:-14px; top:50%; width:5px; height:5px; margin-top:-2.5px; border-radius:50%; background:var(--c); box-shadow:0 0 10px var(--c); opacity:0; transition:.4s}
+.sec .th{height:78px; border-radius:60px 60px 6px 6px}
+.sec h3{margin:0; font:400 27px/1.05 var(--fd); transition:color .35s}
+.sec p{margin:5px 0 0; font:italic 400 15.5px/1.4 var(--ft); color:var(--mute)}
+.sec .pl{margin-top:7px; font:500 8.5px/1.5 var(--fu); letter-spacing:.2em; text-transform:uppercase; color:color-mix(in srgb, var(--c) 75%, #fff)}
+.last{display:grid; grid-template-columns:28px 1fr; gap:11px; align-items:center; padding-left:18px; border-left:1px solid var(--line)}
+.last .pt{width:28px; height:37px}
+.last b{display:block; overflow:hidden; white-space:nowrap; text-overflow:ellipsis; font:500 15.5px/1.2 var(--fd)}
+.last span{display:block; margin-top:3px; font:500 8.5px/1.5 var(--fu); letter-spacing:.14em; text-transform:uppercase; color:var(--mute)}
+.last.none{display:block; font:italic 400 14.5px var(--ft); color:var(--dim)}
+.sec:hover{background:linear-gradient(90deg, color-mix(in srgb, var(--c) 9%, transparent), transparent 70%)}
+.sec:hover::before{opacity:1}
+.sec:hover h3{color:var(--c)}
+.sec:hover .th img{transform:scale(1.08)}
+
+/* ---------- la soglia: i varchi ---------- */
+.soglia{display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1.05fr); gap:5vw; align-items:center}
+.venn{position:relative; width:100%; max-width:620px; margin:0 auto; aspect-ratio:1 / .93}
+.venn svg{width:100%; height:100%; overflow:visible}
+.venn .ring{stroke-width:1}
+.venn text{font-family:var(--fd); fill:var(--txt)}
+.venn .vt{font-size:30px; font-style:italic; font-weight:300}
+.venn .vs{font-family:var(--fu); font-size:8.5px; letter-spacing:.28em; text-transform:uppercase; fill:var(--mute)}
+.vp{cursor:pointer}
+.vp .pulse{transform-box:fill-box; transform-origin:center; animation:pulse 2.6s ease-out infinite}
+@keyframes pulse{0%{transform:scale(.6); opacity:.9}100%{transform:scale(2.6); opacity:0}}
+.tip{position:absolute; z-index:5; width:250px; padding:14px 16px; border:1px solid var(--line2); border-radius:14px; background:rgba(10,10,14,.96); box-shadow:0 20px 50px rgba(0,0,0,.6); pointer-events:none; opacity:0; transform:translateY(6px); transition:.25s}
+.tip.show{opacity:1; transform:none}
+.tip .tiny{color:var(--gold)}
+.tip b{display:block; margin:6px 0 4px; font:400 22px/1.1 var(--fd)}
+.tip p{margin:0; font:italic 400 14px/1.4 var(--ft); color:var(--mute)}
+.meter{margin-top:30px}
+.meter .shards{display:flex; gap:6px; margin:12px 0 10px}
+.meter .shards i{flex:1; height:30px; background:rgba(238,231,218,.07); clip-path:polygon(0 0, 100% 12%, 88% 100%, 8% 88%)}
+.meter .shards i:nth-child(even){clip-path:polygon(10% 8%, 100% 0, 92% 92%, 0 100%)}
+.meter .shards i.on{background:linear-gradient(180deg, #fff6e4, var(--gold)); filter:drop-shadow(0 0 8px var(--gold))}
+.meter p{margin:0; font:italic 400 15.5px/1.45 var(--ft); color:var(--mute)}
+.mini{margin-top:26px; border-top:1px solid var(--line)}
+
+/* ---------- le stelle (personaggi) ---------- */
+.starmap{position:relative; margin-top:36px; border:1px solid var(--line); border-radius:28px; background:radial-gradient(70% 90% at 50% 40%, rgba(255,255,255,.025), transparent 70%), rgba(6,6,9,.75); overflow:hidden}
+.starmap svg{display:block; width:100%; height:auto}
+.starmap .zone{font:italic 300 64px var(--fd); fill:rgba(238,231,218,.07)}
+.starmap .zl{font:500 9px var(--fu); letter-spacing:.32em; text-transform:uppercase}
+.starmap .bond{fill:none; stroke-width:1.1; opacity:.55; transition:opacity .3s}
+.starmap .bond.amore{stroke:#f2a3bf}
+.starmap .bond.alleati{stroke:#eee7da}
+.starmap .bond.rivali{stroke:#eee7da; stroke-dasharray:6 6; opacity:.4}
+.starmap .bond.debito{stroke:var(--gold); stroke-dasharray:1.5 5; stroke-linecap:round; opacity:.8}
+.starmap .bond.varco{stroke:var(--gold); stroke-width:1.4; filter:drop-shadow(0 0 4px var(--gold)); opacity:.75}
+.starmap.focus .bond{opacity:.08}
+.starmap.focus .bond.hl{opacity:.95}
+.star{cursor:pointer}
+.star .cr{transition:r .3s}
+.star text{font:400 15px var(--fd); fill:var(--soft); transition:fill .3s}
+.star:hover text{fill:#fff}
+.starmap.focus .star{opacity:.35; transition:opacity .3s}
+.starmap.focus .star.hl{opacity:1}
+.scard{position:absolute; z-index:4; display:grid; grid-template-columns:86px 1fr; gap:16px; width:330px; padding:14px; border:1px solid var(--line2); border-radius:18px; background:rgba(10,10,14,.96); box-shadow:0 24px 60px rgba(0,0,0,.6); opacity:0; transform:translateY(8px); pointer-events:none; transition:.25s}
+.scard.show{opacity:1; transform:none}
+.scard .pt{width:86px; height:112px}
+.scard b{display:block; font:400 25px/1.05 var(--fd)}
+.scard i{display:block; margin-top:3px; font:italic 400 14.5px var(--ft); color:var(--soft)}
+.scard .tiny{margin-top:10px; color:var(--c)}
+.scard p{margin:8px 0 0; font:400 14px/1.4 var(--ft); color:var(--mute)}
+.legend{display:flex; flex-wrap:wrap; gap:8px 24px; padding:16px 22px; border-top:1px solid var(--line)}
+.legend span{display:flex; align-items:center; gap:9px; font:500 9px var(--fu); letter-spacing:.22em; text-transform:uppercase; color:var(--mute)}
+.legend svg{width:28px; height:6px}
+.filters{display:flex; gap:6px; margin-left:auto}
+.filters button{padding:7px 12px; border:1px solid var(--line); border-radius:999px; background:none; cursor:pointer; font:500 9px var(--fu); letter-spacing:.2em; text-transform:uppercase; color:var(--mute)}
+.filters button.on{color:var(--txt); border-color:var(--line3)}
+
+/* ---------- lo stato dei tre cieli ---------- */
+.state{display:grid; grid-template-columns:1.2fr 1fr 1fr; gap:22px; margin-top:38px}
+.card{padding:26px; border:1px solid var(--line); border-radius:22px; background:rgba(8,8,12,.7)}
+.card h4{margin:0 0 18px; font:500 10px/1 var(--fu); letter-spacing:.3em; text-transform:uppercase; color:var(--soft)}
+.moons{display:flex; justify-content:space-between; gap:12px}
+.moons div{flex:1; text-align:center}
+.moons .pt{width:54px; height:70px; margin:0 auto 12px}
+.moons b{display:block; font:300 34px/1 var(--fd)}
+.moons span{display:block; margin-top:6px; font:500 8.5px var(--fu); letter-spacing:.22em; text-transform:uppercase; color:var(--c)}
+.nums{display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-top:22px; padding-top:18px; border-top:1px solid var(--line)}
+.nums b{display:block; font:300 26px/1 var(--fd)}
+.nums span{font:500 8.5px var(--fu); letter-spacing:.2em; text-transform:uppercase; color:var(--mute)}
+.online{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+.online .pt{width:30px; height:40px}
+.staff{display:flex; flex-direction:column; gap:14px}
+.staff a{display:grid; grid-template-columns:44px 1fr; gap:14px; align-items:center; text-decoration:none; color:var(--txt)}
+.staff .pt{width:44px; height:58px}
+.staff b{display:block; font:400 22px/1 var(--fd)}
+.staff span{font:500 8.5px var(--fu); letter-spacing:.22em; text-transform:uppercase; color:var(--gold)}
+.banners{display:grid; grid-template-columns:repeat(3, 1fr); gap:8px}
+.banners span{display:grid; place-items:center; height:34px; border:1px dashed var(--line2); border-radius:6px; font:500 7.5px var(--fu); letter-spacing:.16em; text-transform:uppercase; color:var(--dim)}
+footer.ft{padding:40px 6vw 110px; text-align:center; font:italic 400 15px var(--ft); color:var(--dim)}
+footer.ft b{font:500 9.5px var(--fu); font-style:normal; letter-spacing:.3em; text-transform:uppercase; color:var(--mute)}
+
+/* ---------- almanacco in basso ---------- */
+.alm{position:fixed; z-index:30; left:18px; bottom:16px; display:flex; align-items:center; gap:12px; padding:9px 16px 9px 12px; border:1px solid var(--line); border-radius:999px; background:rgba(7,7,10,.86); backdrop-filter:blur(8px); -webkit-backdrop-filter:blur(8px); font:500 9.5px/1 var(--fu); letter-spacing:.18em; text-transform:uppercase; color:var(--soft)}
+.alm svg{width:16px; height:16px}
+.alm i{font-style:normal; color:var(--w)}
+.alm b{font-weight:500; color:var(--txt)}
+.turn{position:fixed; z-index:30; right:18px; bottom:16px; display:flex; align-items:center; gap:10px; padding:6px 16px 6px 6px; border:1px solid color-mix(in srgb, var(--A) 45%, transparent); border-radius:999px; background:rgba(7,7,10,.9); text-decoration:none; color:var(--txt); font:500 9.5px/1 var(--fu); letter-spacing:.18em; text-transform:uppercase; box-shadow:0 0 24px color-mix(in srgb, var(--A) 22%, transparent)}
+.turn .pt{width:28px; height:36px}
+.turn em{font-style:normal; color:var(--A)}
+.proto{position:fixed; z-index:31; right:18px; bottom:68px}
+.proto>button{padding:8px 14px; border:1px solid var(--line); border-radius:999px; background:rgba(7,7,10,.88); cursor:pointer; font:500 9px var(--fu); letter-spacing:.22em; text-transform:uppercase; color:var(--mute)}
+.proto div{position:absolute; right:0; bottom:42px; display:none; flex-direction:column; min-width:220px; padding:8px; border:1px solid var(--line2); border-radius:16px; background:rgba(10,10,14,.97)}
+.proto.open div{display:flex}
+.proto a{padding:9px 12px; border-radius:10px; text-decoration:none; color:var(--soft); font:400 16px var(--fd)}
+.proto a:hover{background:rgba(255,255,255,.04); color:var(--txt)}
+
+/* ---------- pagina di un cielo ---------- */
+.whero{position:relative; min-height:86svh; display:flex; align-items:flex-end; padding:0 6vw 70px; overflow:hidden}
+.whero .ph{position:absolute; inset:0; z-index:-2}
+.whero .ph img{filter:grayscale(1) brightness(.45) contrast(1.2)}
+.whero::after{content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(5,5,7,.4), transparent 30%, transparent 50%, var(--ink) 98%), linear-gradient(90deg, rgba(5,5,7,.85), transparent 65%)}
+.whero h1{margin:0; font:italic 300 clamp(90px, 12vw, 190px)/.82 var(--fd); text-shadow:0 0 60px color-mix(in srgb, var(--c) 45%, transparent)}
+.whero .land{margin:18px 0 0; font:500 11px/1 var(--fu); letter-spacing:.36em; text-transform:uppercase; color:var(--c)}
+.whero p{max-width:600px; margin:22px 0 0; font:italic 400 21px/1.5 var(--ft); color:var(--soft)}
+.crumbs{display:flex; gap:12px; margin-bottom:26px; font:500 9.5px var(--fu); letter-spacing:.24em; text-transform:uppercase; color:var(--mute)}
+.crumbs a{text-decoration:none; color:var(--soft)}
+.crumbs a:hover{color:var(--c, var(--w))}
+.crumbs i{font-style:normal; color:var(--c, var(--w))}
+.facts{display:grid; grid-template-columns:repeat(3, 1fr); border-top:1px solid var(--line); border-bottom:1px solid var(--line)}
+.facts div{padding:26px 30px; border-left:1px solid var(--line)}
+.facts div:first-child{border-left:0}
+.facts b{display:block; font:500 9.5px var(--fu); letter-spacing:.3em; text-transform:uppercase; color:var(--c)}
+.facts p{margin:10px 0 0; font:400 17px/1.5 var(--ft); color:var(--soft)}
+.wcards{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:22px; margin-top:34px}
+.wcard{position:relative; display:grid; grid-template-rows:200px auto; border:1px solid var(--line); border-radius:22px; overflow:hidden; text-decoration:none; color:var(--txt); background:rgba(8,8,12,.75); transition:.45s}
+.wcard .ph{height:200px}
+.wcard .ttl2{position:absolute; left:24px; right:24px; top:128px; z-index:3; font:400 38px/1 var(--fd); text-shadow:0 2px 20px rgba(0,0,0,.8)}
+.wcard .body{padding:16px 24px 20px}
+.wcard .body p{margin:0; font:italic 400 16px/1.45 var(--ft); color:var(--mute)}
+.wcard .body .pl{margin-top:10px; font:500 8.5px/1.5 var(--fu); letter-spacing:.2em; text-transform:uppercase; color:color-mix(in srgb, var(--c) 75%, #fff)}
+.wcard .foot{display:flex; justify-content:space-between; align-items:center; gap:16px; margin-top:16px; padding-top:14px; border-top:1px solid var(--line)}
+.wcard .foot .last{flex:1; border:0; padding:0}
+.wcard:hover{border-color:color-mix(in srgb, var(--c) 40%, transparent); transform:translateY(-4px); box-shadow:0 20px 60px rgba(0,0,0,.5), 0 0 40px color-mix(in srgb, var(--c) 12%, transparent)}
+.wcard:hover .ph img{transform:scale(1.05)}
+.people{display:flex; gap:20px; flex-wrap:wrap; margin-top:26px}
+.people a{width:112px; text-align:center; text-decoration:none; color:var(--txt)}
+.people .pt{width:112px; height:146px; margin-bottom:12px}
+.people b{display:block; font:400 19px/1.1 var(--fd)}
+.people span{display:block; margin-top:4px; font:500 8px/1.4 var(--fu); letter-spacing:.18em; text-transform:uppercase; color:var(--c)}
+
+/* ---------- pagina di sezione ---------- */
+.shead{position:relative; display:flex; align-items:flex-end; min-height:420px; padding:0 6vw 46px; overflow:hidden}
+.shead .ph{position:absolute; inset:0; z-index:-2}
+.shead::after{content:''; position:absolute; inset:0; z-index:-1; background:linear-gradient(180deg, rgba(5,5,7,.5), transparent 40%, var(--ink)), linear-gradient(90deg, rgba(5,5,7,.8), transparent 70%)}
+.shead h1{margin:0; font:400 clamp(60px, 7vw, 108px)/.9 var(--fd); text-shadow:0 0 50px color-mix(in srgb, var(--c) 40%, transparent)}
+.shead p{max-width:640px; margin:16px 0 0; font:italic 400 19px/1.5 var(--ft); color:var(--soft)}
+.shead .pl{margin-top:14px; font:500 9.5px/1.5 var(--fu); letter-spacing:.24em; text-transform:uppercase; color:var(--c)}
+.tools{display:flex; align-items:center; justify-content:space-between; gap:16px; margin:30px 0 14px}
+.tools .tiny b{color:var(--txt); font-weight:500}
+.topics{border-top:1px solid var(--line)}
+.topic{display:grid; grid-template-columns:44px minmax(0, 1fr) 170px 120px 190px; gap:20px; align-items:center; padding:18px 10px; border-bottom:1px solid var(--line); text-decoration:none; color:var(--txt); transition:background .35s}
+.topic:hover{background:linear-gradient(90deg, color-mix(in srgb, var(--c) 8%, transparent), transparent 70%)}
+.topic .ic{display:grid; place-items:center; width:40px; height:48px; border:1px solid var(--line2); border-radius:999px 999px 6px 6px; color:var(--mute); font-size:13px}
+.topic.me .ic{border-color:var(--c); color:var(--c); box-shadow:0 0 16px color-mix(in srgb, var(--c) 35%, transparent)}
+.topic.closed .ic{opacity:.5}
+.topic h3{margin:0; font:400 25px/1.1 var(--fd)}
+.topic h3 .tg{margin-left:10px; padding:3px 9px; border:1px solid color-mix(in srgb, var(--c) 55%, transparent); border-radius:999px; font:500 8px var(--fu); letter-spacing:.2em; text-transform:uppercase; color:var(--c); vertical-align:middle}
+.topic h3 .tg.g{border-color:color-mix(in srgb, var(--gold) 60%, transparent); color:var(--gold)}
+.topic p{margin:4px 0 0; font:italic 400 15px var(--ft); color:var(--mute)}
+.who{display:flex}
+.who .pt{width:28px; height:37px; margin-left:-6px; box-shadow:0 0 0 2px var(--ink)}
+.who .pt:first-child{margin-left:0}
+.topic .tn{font:500 9px/1.6 var(--fu); letter-spacing:.18em; text-transform:uppercase; color:var(--mute)}
+.topic .tn b{display:block; font:300 24px/1 var(--fd); letter-spacing:0; color:var(--txt)}
+.topic.me .tn em{font-style:normal; color:var(--c)}
+
+/* ---------- la giocata (discussione) ---------- */
+.thead{padding:130px 6vw 30px; text-align:center}
+.thead .k{justify-content:center}
+.thead h1{margin:0 auto; max-width:1000px; font:300 clamp(50px, 6vw, 92px)/.95 var(--fd); text-shadow:0 0 50px color-mix(in srgb, var(--c) 40%, transparent)}
+.thead h1 em{font-style:italic; color:var(--c)}
+.thead .lede{margin:18px auto 0; max-width:680px}
+.tmeta{display:flex; justify-content:center; flex-wrap:wrap; gap:0; margin:30px auto 0; width:fit-content; border:1px solid var(--line); border-radius:18px; overflow:hidden}
+.tmeta div{padding:14px 24px; border-left:1px solid var(--line); text-align:left}
+.tmeta div:first-child{border-left:0}
+.tmeta b{display:block; font:500 8.5px var(--fu); letter-spacing:.26em; text-transform:uppercase; color:var(--mute)}
+.tmeta span{display:block; margin-top:6px; font:400 18px/1.2 var(--fd)}
+.tmeta .order{display:flex; align-items:center; gap:8px; margin-top:8px}
+.order .pt{width:26px; height:34px; opacity:.45}
+.order .pt.now{opacity:1; box-shadow:0 0 0 1px var(--c), 0 0 14px var(--c)}
+.order i{font-style:normal; color:var(--dim); font-size:11px}
+.posts{width:min(1180px, 100%); margin:30px auto 0; padding:0 4vw}
+.post{display:grid; grid-template-columns:250px minmax(0, 1fr); border:1px solid var(--line); border-radius:26px; background:rgba(8,8,12,.82); overflow:hidden; margin-bottom:26px}
+.post .who2{position:relative; padding:34px 26px 28px; text-align:center; border-right:1px solid var(--line); background:radial-gradient(90% 60% at 50% 20%, color-mix(in srgb, var(--c) 12%, transparent), transparent 70%)}
+.post .who2 .frame{position:relative; width:180px; height:244px; margin:0 auto; padding:7px; border:1px solid rgba(238,231,218,.4); border-radius:999px 999px 8px 8px; box-shadow:0 0 44px color-mix(in srgb, var(--c) 30%, transparent)}
+.post .who2 .frame .pt{width:100%; height:100%; border-radius:999px 999px 4px 4px}
+.post .who2 .sp{position:absolute; bottom:-7px; font:400 12px/1 var(--fd); color:#fff; text-shadow:0 0 8px var(--c), 0 0 16px var(--c)}
+.post .who2 .sp.l{left:-6px} .post .who2 .sp.r{right:-6px}
+.post .who2 h3{margin:22px 0 0; font:400 30px/1 var(--fd)}
+.post .who2 h3 a{text-decoration:none}
+.post .who2 i{display:block; margin-top:5px; font:italic 400 15px var(--ft); color:var(--soft)}
+.post .who2 .tiny{margin-top:12px; color:var(--c)}
+.post .who2 .pl2{margin-top:16px; padding-top:14px; border-top:1px solid var(--line); font:500 8.5px/1.8 var(--fu); letter-spacing:.2em; text-transform:uppercase; color:var(--mute)}
+.post .who2 .pl2 b{color:var(--txt); font-weight:500}
+.post .txt{padding:30px 44px 34px}
+.post .ph2{display:flex; justify-content:space-between; gap:16px; padding-bottom:16px; margin-bottom:24px; border-bottom:1px solid var(--line); font:500 9px var(--fu); letter-spacing:.22em; text-transform:uppercase; color:var(--mute)}
+.post .ph2 em{font-style:normal; color:var(--c)}
+.post .txt p{margin:0 0 16px; font:400 18px/1.78 var(--ft); color:#e2dbcd}
+.post .txt p:first-of-type::first-letter{float:left; margin:6px 10px 0 0; font:400 64px/.8 var(--fd); color:var(--c); text-shadow:0 0 20px color-mix(in srgb, var(--c) 50%, transparent)}
+.post .txt .dl{color:color-mix(in srgb, var(--c) 55%, #fff)}
+.post .loc{display:inline-block; margin-bottom:20px; padding:6px 12px; border-left:2px solid var(--c); font:italic 400 15px var(--ft); color:var(--soft); background:linear-gradient(90deg, color-mix(in srgb, var(--c) 9%, transparent), transparent)}
+.reply{display:grid; grid-template-columns:250px minmax(0, 1fr); border:1px dashed var(--line2); border-radius:26px; overflow:hidden}
+.reply .who2{padding:26px; border-right:1px dashed var(--line2); text-align:center}
+.reply .who2 .chars a .pt{height:70px}
+.reply textarea{width:100%; min-height:170px; padding:28px 34px; border:0; background:transparent; color:var(--txt); font:400 17px/1.7 var(--ft); resize:vertical; outline:none}
+.reply .acts{display:flex; justify-content:space-between; align-items:center; gap:12px; padding:14px 22px; border-top:1px solid var(--line)}
+
+/* ---------- la scheda (stella) ---------- */
+.sheet{width:min(1240px, 100%); margin:0 auto; padding:120px 4vw 80px}
+.shero{display:grid; grid-template-columns:330px minmax(0, 1fr) 300px; gap:48px; align-items:center}
+.shero .frame{position:relative; width:310px; height:430px; padding:9px; border:1px solid rgba(238,231,218,.45); border-radius:999px 999px 10px 10px; box-shadow:0 0 90px color-mix(in srgb, var(--c) 32%, transparent), inset 0 0 0 4px rgba(5,5,7,.9), inset 0 0 0 5px rgba(238,231,218,.12)}
+.shero .frame .pt{width:100%; height:100%; border-radius:999px 999px 4px 4px}
+.shero .frame .pt img{filter:grayscale(1) brightness(.85) contrast(1.06)}
+.shero .frame .sp{position:absolute; bottom:-8px; font:400 13px/1 var(--fd); color:#fff; text-shadow:0 0 8px var(--c), 0 0 18px var(--c)}
+.shero .frame .sp.l{left:-7px} .shero .frame .sp.r{right:-7px}
+.shero h1{margin:0; font:300 clamp(60px, 6.4vw, 100px)/.88 var(--fd)}
+.shero .ep{margin:14px 0 0; font:italic 400 24px var(--ft); color:var(--c)}
+.chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:22px}
+.chips span{padding:7px 13px; border:1px solid var(--line2); border-radius:999px; font:500 9px var(--fu); letter-spacing:.2em; text-transform:uppercase; color:var(--soft)}
+.chips span.c{border-color:color-mix(in srgb, var(--c) 60%, transparent); color:var(--c)}
+.quote{margin:26px 0 0; padding-left:20px; border-left:1px solid var(--c); font:italic 400 19px/1.5 var(--ft); color:var(--soft)}
+.dl2{display:grid; grid-template-columns:1fr 1fr; gap:16px 22px; margin:0}
+.dl2 div{padding-bottom:12px; border-bottom:1px solid var(--line)}
+.dl2 dt{font:500 8.5px var(--fu); letter-spacing:.26em; text-transform:uppercase; color:var(--mute)}
+.dl2 dd{margin:6px 0 0; font:400 19px/1.25 var(--fd)}
+.constel{margin-top:24px; padding:16px; border:1px solid var(--line); border-radius:18px; background:rgba(6,6,9,.6)}
+.constel svg{display:block; width:100%; height:auto}
+.constel .tiny{margin-top:8px; text-align:center}
+.tabs{display:flex; gap:4px; margin:56px 0 0; border-bottom:1px solid var(--line)}
+.tabs button{position:relative; padding:14px 20px; border:0; background:none; cursor:pointer; font:500 10px var(--fu); letter-spacing:.28em; text-transform:uppercase; color:var(--mute)}
+.tabs button.on{color:var(--txt)}
+.tabs button.on::after{content:''; position:absolute; left:20px; right:20px; bottom:-1px; height:1px; background:var(--c); box-shadow:0 0 10px var(--c)}
+.tabp{display:none; padding:34px 0 0}
+.tabp.on{display:block; animation:fadein .5s ease}
+.cols{display:grid; grid-template-columns:minmax(0, 1.4fr) minmax(0, 1fr); gap:56px}
+.cols p{margin:0 0 16px; font:400 18px/1.75 var(--ft); color:#ddd5c6}
+.gifts{display:flex; flex-direction:column; gap:12px}
+.gift{padding:16px 18px; border:1px solid var(--line); border-radius:16px; background:linear-gradient(90deg, color-mix(in srgb, var(--c) 7%, transparent), transparent)}
+.gift b{display:block; font:400 21px/1.1 var(--fd)}
+.gift span{display:block; margin-top:5px; font:italic 400 15px/1.45 var(--ft); color:var(--mute)}
+.mood{display:grid; grid-template-columns:repeat(4, 1fr); grid-auto-rows:170px; gap:10px}
+.mood .ph{border-radius:14px}
+.mood .ph:nth-child(1){grid-row:span 2}
+.mood .ph:nth-child(4){grid-column:span 2}
+.bonds{display:grid; grid-template-columns:repeat(3, 1fr); gap:16px}
+.bond-c{display:grid; grid-template-columns:62px 1fr; gap:16px; align-items:center; padding:14px; border:1px solid var(--line); border-radius:18px; text-decoration:none; color:var(--txt)}
+.bond-c .pt{width:62px; height:80px}
+.bond-c b{display:block; font:400 22px/1.05 var(--fd)}
+.bond-c span{display:block; margin-top:6px; font:500 8.5px var(--fu); letter-spacing:.22em; text-transform:uppercase; color:var(--gold)}
+.bond-c p{margin:6px 0 0; font:italic 400 14px/1.4 var(--ft); color:var(--mute)}
+.bond-c:hover{border-color:color-mix(in srgb, var(--c) 45%, transparent)}
+
+/* ---------- guida ---------- */
+.guide{display:grid; grid-template-columns:270px minmax(0, 1fr); gap:70px; width:min(1200px, 100%); margin:0 auto; padding:140px 4vw 100px}
+.toc{position:sticky; top:110px; align-self:start}
+.toc a{display:flex; gap:14px; padding:11px 0; border-bottom:1px solid var(--line); text-decoration:none; color:var(--mute); font:400 19px/1.2 var(--fd); transition:.3s}
+.toc a i{font-style:normal; font:500 9px/2 var(--fu); letter-spacing:.2em; color:var(--dim); width:22px}
+.toc a:hover, .toc a.on{color:var(--txt)}
+.toc a.on i{color:var(--w)}
+.ch{padding:0 0 70px; margin-bottom:70px; border-bottom:1px solid var(--line); scroll-margin-top:110px}
+.ch:last-child{border:0}
+.ch h2{margin:0 0 24px; font:300 clamp(46px, 5vw, 72px)/.95 var(--fd)}
+.ch h2 em{font-style:italic; color:var(--c, var(--w))}
+.ch p{margin:0 0 18px; max-width:720px; font:400 19px/1.8 var(--ft); color:#ddd5c6}
+.ch>p:first-of-type::first-letter{float:left; margin:7px 12px 0 0; font:400 76px/.78 var(--fd); color:var(--c, var(--w))}
+.ch .ph{height:280px; margin:30px 0; border-radius:22px}
+.box3{display:grid; grid-template-columns:repeat(3, 1fr); gap:14px; margin-top:28px}
+.box3 div{padding:18px; border:1px solid var(--line); border-radius:16px}
+.box3 b{display:block; font:500 9px var(--fu); letter-spacing:.28em; text-transform:uppercase; color:var(--c, var(--w))}
+.box3 p{margin:8px 0 0; font:400 16px/1.5 var(--ft); color:var(--soft)}
+.steps{counter-reset:s; list-style:none; margin:24px 0 0; padding:0}
+.steps li{counter-increment:s; display:grid; grid-template-columns:54px 1fr; gap:18px; padding:16px 0; border-bottom:1px solid var(--line)}
+.steps li::before{content:counter(s, upper-roman); font:300 32px/1 var(--fd); color:var(--w)}
+.steps b{display:block; font:400 22px/1.2 var(--fd)}
+.steps span{display:block; margin-top:4px; font:400 16px/1.55 var(--ft); color:var(--mute)}
+
+/* ---------- pagina d'errore ---------- */
+.lost{position:relative; height:100svh; min-height:560px; display:grid; place-items:center; padding:84px 20px 30px; overflow:hidden}
+.lost .veil{z-index:0}
+.lost .card2{position:relative; z-index:1; width:min(440px, 92vw); padding:70px 40px 40px; text-align:center; border:1px solid var(--line2); border-radius:999px 999px 22px 22px; background:rgba(8,8,12,.9); box-shadow:0 40px 100px rgba(0,0,0,.7), 0 0 80px color-mix(in srgb, var(--w) 14%, transparent)}
+.lost .card2::before{content:''; position:absolute; inset:6px; border:1px solid rgba(238,231,218,.06); border-radius:inherit; pointer-events:none}
+.lost h1{margin:14px 0 0; font:300 50px/1 var(--fd)}
+.lost p{margin:16px 0 0; font:italic 400 18px/1.5 var(--ft); color:var(--soft)}
+.lost .err{margin:22px 0 0; padding:12px; border-top:1px solid var(--line); border-bottom:1px solid var(--line); font:500 9.5px/1.6 var(--fu); letter-spacing:.16em; text-transform:uppercase; color:var(--mute)}
+.lost .links{display:flex; flex-wrap:wrap; justify-content:center; gap:8px 18px; margin:20px 0 26px}
+.lost .links a{font:500 9px var(--fu); letter-spacing:.22em; text-transform:uppercase; color:var(--soft); text-decoration:none}
+.lost .links a:hover{color:var(--w)}
+
+/* ---------- schermi piccoli ---------- */
+@media (max-width:1100px){
+ nav.mn{display:none}
+ .ofg, .world, .world.rev, .soglia, .shero, .cols, .guide{grid-template-columns:1fr}
+ .world.rev .win{order:0}
+ .win{position:relative; top:0}
+ .doors{grid-template-columns:repeat(2, 1fr)}
+ .sec{grid-template-columns:90px 1fr}
+ .sec .last{display:none}
+ .state, .wcards, .bonds, .box3{grid-template-columns:1fr}
+ .tonight{grid-template-columns:1fr 1fr}
+ .topic{grid-template-columns:44px 1fr}
+ .topic>:nth-child(n+3){display:none}
+ .post, .reply{grid-template-columns:1fr}
+ .post .who2, .reply .who2{border-right:0; border-bottom:1px solid var(--line)}
+ .toc{position:relative; top:0}
+ .alm .x{display:none}
+}
+@media (max-width:640px){
+ .arches{gap:14px} .arch{width:92px; height:150px} .arch.main{width:118px; height:196px}
+ .arch small{display:none}
+ .bar{padding:0 12px; gap:10px} .brand i{display:none} .icons .ib:not(.acc):nth-child(-n+2){display:none}
+ .plate{padding:100px 22px 70px}
+ .turn span{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important; transition:none!important} .veil .core{stroke-dashoffset:0}}
+
+/* ---------- ingresso: il velo da strappare ---------- */
+.intro{position:fixed; inset:0; z-index:100; display:grid; place-items:center; cursor:pointer; transition:opacity 1s ease 1.3s}
+.intro .half{position:absolute; top:0; bottom:0; width:50.4%; background:#030304; transition:transform 1.7s cubic-bezier(.75,0,.15,1), box-shadow 1.7s}
+.intro .half.l{left:0} .intro .half.r{right:0}
+.intro .veil{z-index:2}
+.intro .it{position:relative; z-index:3; text-align:center; pointer-events:none; transition:opacity .5s}
+.intro .it .k{justify-content:center}
+.intro .it h2{margin:0; font:300 clamp(46px, 6vw, 86px)/1 var(--fd)}
+.intro .it h2 em{font-style:italic; color:var(--gold); text-shadow:0 0 30px rgba(220,194,138,.5)}
+.intro .it p{margin:26px 0 0; font:500 9.5px var(--fu); letter-spacing:.4em; text-transform:uppercase; color:var(--mute); animation:breathe 2.6s ease-in-out infinite}
+.intro .skip{position:absolute; z-index:4; right:26px; bottom:22px; font:500 9px var(--fu); letter-spacing:.3em; text-transform:uppercase; color:var(--dim)}
+.intro.open{opacity:0; pointer-events:none}
+.intro.open .half.l{transform:translateX(-101%); box-shadow:10px 0 80px rgba(255,246,228,.35)}
+.intro.open .half.r{transform:translateX(101%); box-shadow:-10px 0 80px rgba(255,246,228,.35)}
+.intro.open .it, .intro.open .skip{opacity:0}
+.intro.open .veil .core{stroke-width:5; transition:stroke-width .4s}
+
+/* ---------- binario delle tavole (solo home) ---------- */
+.rail{position:fixed; z-index:20; right:22px; top:50%; transform:translateY(-50%); display:flex; flex-direction:column; gap:15px}
+body:not(.v-home) .rail{display:none}
+.rail a{display:flex; align-items:center; justify-content:flex-end; gap:12px; text-decoration:none; font:500 8.5px/1 var(--fu); letter-spacing:.26em; text-transform:uppercase; color:transparent; transition:color .3s}
+.rail a i{flex:none; width:7px; height:7px; border:1px solid var(--line3); border-radius:50%; transition:.4s}
+.rail a:hover, .rail a.on{color:var(--soft)}
+.rail a.on i{background:var(--w); border-color:var(--w); box-shadow:0 0 10px var(--w)}
+
+/* ---------- desiderio e avvisi ---------- */
+.wish{position:absolute; right:34px; bottom:26px; padding:0; border:0; background:none; cursor:pointer; font:500 9px var(--fu); letter-spacing:.3em; text-transform:uppercase; color:var(--dim); transition:color .3s}
+.wish:hover{color:var(--w)}
+.toast{position:fixed; z-index:70; left:50%; bottom:76px; max-width:90vw; padding:13px 22px; border:1px solid var(--line2); border-radius:999px; background:rgba(10,10,14,.96); box-shadow:0 18px 50px rgba(0,0,0,.6); font:italic 400 17px var(--ft); color:var(--soft); opacity:0; transform:translate(-50%, 16px); pointer-events:none; transition:.45s}
+.toast.show{opacity:1; transform:translate(-50%, 0)}
+.toast b{font-style:normal; font-weight:500; color:var(--w)}
+
+/* ---------- lume di candela ---------- */
+.candle{position:fixed; inset:0; z-index:55; pointer-events:none; opacity:0; transition:opacity .9s; background:radial-gradient(circle 330px at var(--mx, 50%) var(--my, 50%), rgba(255,196,120,.07), rgba(4,3,3,.5) 42%, rgba(2,2,2,.94) 78%)}
+body.candle-on .candle{opacity:1}
+.cbtn.on{border-color:#ffc98a; color:#ffd9a8; box-shadow:0 0 24px rgba(255,190,110,.35)}
+
+/* ---------- velo: frammenti ---------- */
+.meter .shards i{cursor:help; transition:.3s}
+.meter .shards i:hover{transform:translateY(-3px)}
+.meter .shards i:not(.on):hover{border-color:var(--line3)}
+#shardtxt{min-height:46px}
+
+/* ---------- mappa delle stelle: barra e nuova stella ---------- */
+.mapbar{display:flex; align-items:center; gap:14px; padding:14px 18px; border-bottom:1px solid var(--line)}
+.mapbar .tiny{color:var(--soft)}
+.starmap.placing svg{cursor:crosshair}
+.starmap .veilline{fill:none; stroke:var(--gold); stroke-width:1; opacity:.18; stroke-dasharray:3 7}
+.star.new .cr{animation:born 1.4s ease-out}
+@keyframes born{0%{r:30; opacity:0}60%{opacity:1}}
+.namebox{position:absolute; z-index:6; display:flex; gap:6px; padding:8px; border:1px solid var(--line2); border-radius:14px; background:rgba(10,10,14,.97); box-shadow:0 20px 50px rgba(0,0,0,.6)}
+.namebox input{width:190px; padding:9px 12px; border:1px solid var(--line2); border-radius:10px; background:rgba(255,255,255,.03); color:var(--txt); font:400 16px var(--ft); outline:none}
+.namebox button{padding:0 14px; border:1px solid color-mix(in srgb, var(--w) 60%, transparent); border-radius:10px; background:color-mix(in srgb, var(--w) 14%, transparent); cursor:pointer; font:500 9px var(--fu); letter-spacing:.2em; text-transform:uppercase}
+.star.off, .bond.off{opacity:.07!important}
+
+/* ---------- sigillo della scheda ---------- */
+.seal{display:block; width:124px; height:124px; margin:26px auto 0; opacity:0; transform:scale(1.7) rotate(-30deg); filter:drop-shadow(0 6px 12px rgba(0,0,0,.6))}
+.seal.in{animation:stamp .75s cubic-bezier(.3,1.5,.5,1) .5s forwards}
+@keyframes stamp{to{opacity:1; transform:scale(1) rotate(-12deg)}}
+.constel path{stroke-dasharray:400; stroke-dashoffset:400; animation:draw 2.4s ease .3s forwards}
+.post-sep{display:flex; align-items:center; gap:16px; margin:-6px auto 20px; width:min(520px, 80%); font:italic 400 15px var(--ft); color:var(--mute)}
+.post-sep::before, .post-sep::after{content:''; flex:1; height:1px; background:linear-gradient(90deg, transparent, var(--gold))}
+.post-sep::after{transform:scaleX(-1)}
+.wcount{font:500 9px var(--fu); letter-spacing:.2em; text-transform:uppercase; color:var(--dim)}
+
+</style>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<div class="aura" aria-hidden="true"></div><div class="aura b" aria-hidden="true"></div>
+<svg class="engr" viewBox="-500 -500 1000 1000" aria-hidden="true" id="engr"></svg>
+<div class="grain" aria-hidden="true"></div>
+
+<!-- barra in alto: menu di ForumFree come icone con finestre a comparsa -->
+<header class="bar">
+ <a class="brand" href="#home" aria-label="Tre Cieli, home">
+  <svg viewBox="0 0 34 30" aria-hidden="true"><g fill="none" stroke-width="1"><circle cx="11" cy="18.5" r="9" style="stroke:var(--A)"/><circle cx="17" cy="10.5" r="9" style="stroke:var(--M)"/><circle cx="23" cy="18.5" r="9" style="stroke:var(--I)"/></g><path d="M17 1 L17.6 8 L16.4 14 L17.5 21 L16.6 29" stroke="#fff6e8" stroke-width=".9" fill="none" style="filter:drop-shadow(0 0 2px #fff)"/></svg>
+  <span><b>Tre Cieli</b><i>un velo che si incrina</i></span>
+ </a>
+ <nav class="mn" aria-label="Navigazione">
+  <a href="#home" data-nav="home">Il velo</a>
+  <a href="#cielo/ataraxia" data-nav="ataraxia" class="cA"><span class="d"></span>Ataraxia</a>
+  <a href="#cielo/midgard" data-nav="midgard" class="cM"><span class="d"></span>Midgard</a>
+  <a href="#cielo/iphraxia" data-nav="iphraxia" class="cI"><span class="d"></span>Iphraxia</a>
+  <a href="#guida" data-nav="guida">Guida</a>
+ </nav>
+ <div class="icons">
+  <button class="ib" data-pop="cerca" aria-label="Cerca (Ctrl K)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg></button>
+  <button class="ib" data-pop="sussurri" aria-label="Sussurri (tagboard)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M4 5h16v11h-9l-5 4v-4H4z"/><path d="M12 8.2l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z" fill="currentColor" stroke="none"/></svg><span class="n">4</span></button>
+  <button class="ib" data-pop="messaggi" aria-label="Messaggi privati"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3.5 7 12 13l8.5-6"/></svg><span class="n">2</span></button>
+  <button class="ib" data-pop="notifiche" aria-label="Notifiche"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"><path d="M6 16.5V11a6 6 0 0 1 12 0v5.5l1.5 2h-15z"/><path d="M10 21h4"/></svg><span class="n">3</span></button>
+  <span class="sep"></span>
+  <button class="ib acc" data-pop="account" aria-label="Il tuo account"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><circle cx="12" cy="9" r="3.6"/><path d="M5 20c1.2-3.6 4-5.4 7-5.4s5.8 1.8 7 5.4"/></svg></button>
+ </div>
+</header>
+
+<div class="pop" id="pop-cerca" role="dialog" aria-label="Cerca"></div>
+<div class="pop" id="pop-sussurri" role="dialog" aria-label="Sussurri"></div>
+<div class="pop" id="pop-messaggi" role="dialog" aria-label="Messaggi"></div>
+<div class="pop" id="pop-notifiche" role="dialog" aria-label="Notifiche"></div>
+<div class="pop" id="pop-account" role="dialog" aria-label="Account"></div>
+
+<main>
+<!-- ================= HOME ================= -->
+<section class="view" data-view="home">
+ <header class="hero" data-world="soglia">
+  <div class="bg"><span class="ph"><img src="https://images.unsplash.com/photo-1726711340790-ccaa3ae7e0c9?w=1800&q=60&auto=format&fit=crop" alt=""></span></div>
+  <div class="veil" aria-hidden="true"><svg viewBox="0 0 120 1000" preserveAspectRatio="none"><path class="halo" vector-effect="non-scaling-stroke" d="M60 0 L63 90 L55 170 L66 260 L58 330 L61 420 L52 500 L64 580 L57 660 L62 760 L54 850 L60 1000"/><path class="core" vector-effect="non-scaling-stroke" d="M60 0 L63 90 L55 170 L66 260 L58 330 L61 420 L52 500 L64 580 L57 660 L62 760 L54 850 L60 1000 M55 170 L38 205 M58 330 L72 352 M64 580 L84 606 M57 660 L41 690"/></svg></div>
+  <div class="hk">GDR play by forum &nbsp;·&nbsp; Maasverse</div>
+  <div class="arches" id="arches"></div>
+  <h1 class="ttl"><i>tre</i>Cieli</h1>
+  <p class="sub">Tre mondi, un velo che si incrina.</p>
+  <div class="meta"><span>Ataraxia</span><span>✦</span><span>Midgard</span><span>✦</span><span>Iphraxia</span></div>
+  <div class="ctas"><a class="btn" href="#" data-goto="p-ataraxia"><span class="st">✦</span> Attraversa il velo</a><a class="btn gh" href="#guida">Leggi la guida</a></div>
+  <div class="cue">scorri</div>
+ </header>
+
+ <div class="tonight" id="tonight" data-world="soglia"></div>
+
+ <section class="plate" id="p-forum" data-world="soglia">
+  <div class="wrap ofg">
+   <div class="rv">
+    <div class="k">La soglia del forum</div>
+    <h2 class="h2">Prima di <em>attraversare</em></h2>
+    <p class="lede">Otto porte per tutto ciò che non è gioco: presentarsi, prenotare un volto, cercare un legame, chiacchierare davanti al fuoco.</p>
+    <div class="doors" id="doors"></div>
+   </div>
+   <aside class="side rv">
+    <h4>Ultime dal velo <small>in tempo reale</small></h4>
+    <ul class="feed" id="feed"></ul>
+    <div class="news" id="news"></div>
+   </aside>
+  </div>
+ </section>
+
+ <section class="plate cA" id="p-ataraxia" data-world="ataraxia"><div class="wrap world" id="w-ataraxia"></div></section>
+ <section class="plate cM" id="p-midgard" data-world="midgard"><div class="wrap world rev" id="w-midgard"></div></section>
+ <section class="plate cI" id="p-iphraxia" data-world="iphraxia"><div class="wrap world" id="w-iphraxia"></div></section>
+
+ <section class="plate cS" id="p-varchi" data-world="soglia">
+  <div class="wrap soglia">
+   <div class="rv">
+    <div class="k">La Soglia</div>
+    <h2 class="h2">Dove i cieli<br>si <em>toccano</em></h2>
+    <p class="lede">Ogni punto acceso è un Varco aperto: una giocata in cui due mondi si sfiorano. Al centro, dove si toccano tutti e tre, lo staff accende gli eventi di trama.</p>
+    <div class="secs mini" id="soglia-secs"></div>
+    <div class="meter">
+     <div class="tiny">Lo stato del velo</div>
+     <div class="shards" id="shards"></div>
+     <p>Incrinatura <b style="color:var(--txt);font-style:normal">III di VII</b>. Quando il velo arriverà a sette, qualcosa attraverserà per sempre.</p>
+    </div>
+   </div>
+   <div class="venn rv" id="venn"><div class="tip" id="vtip"></div></div>
+  </div>
+ </section>
+
+ <section class="plate" id="p-stelle" data-world="soglia">
+  <div class="wrap rv">
+   <div class="k">Le stelle</div>
+   <h2 class="h2">Ogni personaggio è una <em>stella</em>.<br>Ogni legame, una costellazione.</h2>
+   <p class="lede">Passa sopra una stella per conoscerla, cliccala per aprire la sua scheda. Le linee dorate attraversano il velo.</p>
+   <div class="starmap" id="starmap"></div>
+  </div>
+ </section>
+
+ <section class="plate" id="p-stato" data-world="soglia" style="min-height:auto">
+  <div class="wrap rv">
+   <div class="k">Il registro</div>
+   <h2 class="h2">Lo stato dei <em>tre cieli</em></h2>
+   <div class="state" id="state"></div>
+  </div>
+ </section>
+ <footer class="ft"><b>Tre Cieli</b><br>GDR play by forum ispirato al Maasverse · personaggi originali · grafica e codice di Skylark<br>prototipo: niente di questa pagina è ancora sul forum</footer>
+</section>
+
+<!-- ================= ALTRE PAGINE (generate da script) ================= -->
+<section class="view" data-view="cielo" id="v-cielo"></section>
+<section class="view" data-view="sezione" id="v-sezione"></section>
+<section class="view" data-view="giocata" id="v-giocata"></section>
+<section class="view" data-view="stella" id="v-stella"></section>
+<section class="view" data-view="guida" id="v-guida"></section>
+<section class="view" data-view="perso" id="v-perso">
+ <div class="lost">
+  <div class="veil" aria-hidden="true"><svg viewBox="0 0 120 1000" preserveAspectRatio="none"><path class="halo" vector-effect="non-scaling-stroke" d="M60 0 L64 120 L54 240 L65 360 L56 470 L62 600 L53 720 L61 840 L58 1000"/><path class="core" vector-effect="non-scaling-stroke" d="M60 0 L64 120 L54 240 L65 360 L56 470 L62 600 L53 720 L61 840 L58 1000 M54 240 L36 268 M62 600 L80 628"/></svg></div>
+  <div class="card2">
+   <div class="k" style="justify-content:center">Messaggio dal velo</div>
+   <h1>Il sentiero si perde</h1>
+   <p>Questo sentiero si perde nella nebbia tra i mondi: la pagina potrebbe essere stata spostata o cancellata, oppure non hai il permesso di vederla.</p>
+   <div class="err">La pagina richiesta non esiste o è stata cancellata.</div>
+   <div class="links"><a href="#home">Torna al velo</a><a href="#guida">La guida</a><a href="#">Contatta lo staff</a><a href="#">Recupera la password</a></div>
+   <a class="btn" href="#home"><span class="st">✦</span> Torna indietro</a>
+  </div>
+ </div>
+</section>
+</main>
+
+<!-- almanacco e scorciatoie -->
+<div class="alm" id="alm"></div>
+<a class="turn" href="#giocata" id="turnchip"></a>
+<div class="proto" id="proto"><button type="button">Pagine del prototipo ▾</button><div>
+ <a href="#home">La home</a><a href="#cielo/ataraxia">Un cielo: Ataraxia</a><a href="#cielo/midgard">Un cielo: Midgard</a><a href="#sezione/65123166">Una sezione: Corte della Notte</a><a href="#giocata">Una giocata</a><a href="#stella/elowen">Una scheda: Elowen</a><a href="#guida">La guida</a><a href="#perso">La pagina d'errore</a>
+</div></div>
+
+<script>
+/* ===================== Tre Cieli · prototipo · dati ===================== */
+'use strict';
+const U = (id, w = 900, h) => `https://images.unsplash.com/photo-${id}?w=${w}${h ? '&h=' + h : ''}&q=62&auto=format&fit=crop`;
+const CL = { ataraxia: 'cA', midgard: 'cM', iphraxia: 'cI', soglia: 'cS' };
+
+/* i tre cieli */
+const W = {
+ ataraxia: { n: 'Ataraxia', land: 'Prythian, le Sette Corti e le terre mortali', tag: 'le sette corti', img: '1726711340790-ccaa3ae7e0c9',
+  lo: 'Sette corti, sette stagioni del potere e un Muro che separa chi vive per sempre da chi muore. Ad Ataraxia le stelle sono così basse che sembra di poterle toccare, e c’è chi giura che rispondano.',
+  sky: 'Stelle basse e luminose, aurore nelle notti di festa. Quando una cade, a Velaris qualcuno esprime un desiderio.',
+  who: 'Fae Supremi, fae minori, guerrieri alati, umani oltre il Muro e i Fatti: umani rifatti immortali.',
+  seek: 'Patti magici, intrighi di corte, balli sotto il solstizio e amori che le corti non perdonano.',
+  secs: ['65123166', '65123167', '65123168', '65123169', '65123170', '65123171', '65123172', '65123173'] },
+ midgard: { n: 'Midgard', land: 'Lunathion, la Città della Luna Crescente', tag: 'la luna crescente', img: '1558584402-61820fd81dec',
+  lo: 'Una città di neon, angeli e lupi, dove la magia si paga in luce e tutto ha un prezzo. A Lunathion la luna crescente non tramonta mai del tutto, e le porte sotto la città sono sigillate. Quasi tutte.',
+  sky: 'Una falce di luna sempre accesa e insegne rosse riflesse sulle nuvole basse. Quando piove, la pioggia ha il colore dei neon.',
+  who: 'Fae, mutaforma, angeli, streghe, umani e ciò che a volte risale dal sottosuolo.',
+  seek: 'Indagini, debiti, legioni, notti che finiscono male e amori che finiscono peggio.',
+  secs: ['65123174', '65123175', '65123176', '65123177', '65123178'] },
+ iphraxia: { n: 'Iphraxia', land: 'Erilea, regni di ferro, vetro e fuoco', tag: 'ferro, vetro e fuoco', img: '1579515272228-47115b24824c',
+  lo: 'Regni di ferro, vetro e fuoco. Un impero che ha messo la magia in catene, un Nord che non ha mai smesso di aspettare la sua corona, e streghe che volano dove nessun re osa guardare.',
+  sky: 'Fuochi di veglia sulle torri e, sopra le foreste del Nord, stelle che si tingono di verde.',
+  who: 'Umani, fae, mezzosangue, streghe, assassini e re senza trono.',
+  seek: 'Corone da riprendere, magia proibita, giuramenti di sangue e locande dove nessuno fa domande.',
+  secs: ['65123179', '65123180', '65123181', '65123182', '65123183'] }
+};
+
+/* le sezioni del forum (gli id veri di ForumFree) */
+const S = {
+ '65116514': { n: 'Presentazioni', w: 'soglia', d: 'Chi c’è dietro al personaggio: presentati alla community.', img: '1500412830877-c77d92c33203', q: 'Ogni storia comincia con un nome sussurrato.' },
+ '65116515': { n: 'Bacheca', w: 'soglia', d: 'Annunci dello staff, novità e assenze.', img: '1643970118347-e11ad4d48a51', q: 'Le voci dello staff, portate dal vento tra i mondi.' },
+ '65116516': { n: 'Alleanze e partner', w: 'soglia', d: 'Affiliazioni, gemellaggi e pubblicità.', img: '1617800161096-81981e027982', q: 'Ponti gettati verso altri cieli.' },
+ '65116527': { n: 'Schede approvate', w: 'soglia', d: 'I personaggi in gioco, riconosciuti dal velo.', img: '1603032966995-00c987a1eb0c', q: 'Coloro che il velo ha riconosciuto.' },
+ '65116528': { n: 'Schede in revisione', w: 'soglia', d: 'Le schede in attesa del sigillo.', img: '1689710214853-c65cf042345e', q: 'Inchiostro ancora fresco, in attesa di sigillo.' },
+ '65116529': { n: 'Prestavolti', w: 'soglia', d: 'Prenota il volto del tuo personaggio prima di scrivere la scheda.', img: '1610489740082-8e71e9e1d9ff', q: 'Un volto da prestare a un’anima nuova.' },
+ '65123165': { n: 'Richieste e legami', w: 'soglia', d: 'Cerchi un amante, un nemico, un fratello perduto? Chiedi qui.', pl: 'Romantici, familiari, amicizie, rivalità', img: '1678624351417-2bd583ac87e2', q: 'Fili rossi in cerca dell’altro capo.' },
+ '65123166': { n: 'Corte della Notte', w: 'ataraxia', d: 'La più settentrionale delle corti solari: stelle, ombre e una città che nasconde la propria luce.', pl: 'Velaris, Città Scavata, Illyria, Monti Ramiel', img: '1698678518432-bac8d6ef5746', q: 'Sotto stelle che non dormono mai.' },
+ '65123167': { n: 'Corte del Giorno', w: 'ataraxia', d: 'Cupole d’oro e biblioteche senza fine: la corte del sapere.', pl: 'La Città del Sole, le Biblioteche, la Baia Dorata', img: '1571834870678-24294e1ecf72', q: 'Ogni libro custodisce una luce.' },
+ '65123168': { n: 'Corte dell’Alba', w: 'ataraxia', d: 'Guaritori, inventori e torri affacciate sull’aurora.', pl: 'Le Torri dell’Aurora, le Officine, il Porto', img: '1722521090736-a2dc3d250252', q: 'Dove la notte si arrende, qualcuno veglia.' },
+ '65123169': { n: 'Corte d’Inverno', w: 'ataraxia', d: 'Neve eterna, lupi e silenzi lunghi.', pl: 'La Fortezza di Ghiaccio, i Fiordi, il Passo', img: '1704642039606-4c19b14b7149', q: 'Il freddo conserva ciò che il cuore dimentica.' },
+ '65123170': { n: 'Corte d’Autunno', w: 'ataraxia', d: 'Foreste di rosso e oro, casate antiche e pericolose.', pl: 'La Rocca, i Boschi Rossi, il Fiume', img: '1656835272616-0837a9e56f61', q: 'Foglie rosse, promesse antiche.' },
+ '65123171': { n: 'Corte dell’Estate', w: 'ataraxia', d: 'Un trono di corallo su una città di mare.', pl: 'Adriata, le Isole, il Mercato del Sale', img: '1760159201329-521cd85a5bf9', q: 'Il sale ricorda ogni naufragio.' },
+ '65123172': { n: 'Corte della Primavera', w: 'ataraxia', d: 'Giardini senza fine e una corte che porta ancora le sue cicatrici.', pl: 'Il Maniero, i Roseti, il Confine', img: '1501059520966-c59141726d6c', q: 'Anche le rose più belle hanno le spine.' },
+ '65123173': { n: 'Terre mortali', w: 'ataraxia', d: 'Oltre il Muro: villaggi, mercanti e regine umane.', pl: 'I Villaggi, il Continente, il Muro', img: '1761693011559-81861e97688e', q: 'Oltre il Muro, la vita è breve e feroce.' },
+ '65123174': { n: 'Città Vecchia', w: 'midgard', d: 'Vicoli, locali notturni e corrieri che non fanno domande.', pl: 'Le Porte, i Locali, i Magazzini', img: '1593193260007-9b6f5083b9e4', q: 'Neon, vicoli e segreti a buon mercato.' },
+ '65123175': { n: 'Cinque Rose', w: 'midgard', d: 'Ville di fae e streghe dietro cancelli fioriti.', pl: 'Le Ville, i Giardini, il Viale', img: '1597913201593-522ed9bc1731', q: 'Dietro i cancelli fioriti, il potere sussurra.' },
+ '65123176': { n: 'Mercato della Carne', w: 'midgard', d: 'Tutto ha un prezzo, se sai a chi chiedere.', pl: 'I Banchi, le Fosse, i Bassifondi', img: '1446052377488-d40ee7263458', q: 'Qui tutto si vende, anche la verità.' },
+ '65123177': { n: 'Bosco della Luna', w: 'midgard', d: 'Il quartiere dei lupi e dei mutaforma.', pl: 'Le Tane, il Parco, le Torri', img: '1544008009-d2389e57b0e1', q: 'Ululati sotto la luna crescente.' },
+ '65123178': { n: 'Oltre Lunathion', w: 'midgard', d: 'Valbara, Pangera e il resto di Midgard.', pl: 'Valbara, Pangera, le Rovine', img: '1617154219393-1a84be367f57', q: 'Il mondo è più grande delle sue mura.' },
+ '65123179': { n: 'Adarlan', w: 'iphraxia', d: 'Un impero di ferro e un castello di vetro.', pl: 'Rifthold, il Castello di Vetro, i Bassifondi', img: '1643447727844-1e2e31544237', q: 'Vetro che scintilla, ferro che stringe.' },
+ '65123180': { n: 'Terrasen', w: 'iphraxia', d: 'Il Nord selvaggio: foreste antiche e una corona da riprendere.', pl: 'Orynth, Oakwald, le Staghorn', img: '1446729444801-31245ddba81a', q: 'Il Nord ricorda, e attende.' },
+ '65123181': { n: 'Wendlyn', w: 'iphraxia', d: 'Oltre il mare, dove le fae non hanno mai smesso di regnare.', pl: 'Doranelle, Varese, i Monti Cambrian', img: '1601037140588-3137faf39d52', q: 'Oltre il mare, l’antico sangue fae.' },
+ '65123182': { n: 'Eyllwe e il Sud', w: 'iphraxia', d: 'Fiumi, giungle e regni del Sud.', pl: 'Banjali, il Deserto Rosso, il Continente Meridionale', img: '1782773397230-57a253d0e227', q: 'Fiumi d’oro e regni del Sud.' },
+ '65123183': { n: 'Terre delle Streghe', w: 'iphraxia', d: 'Clan, montagne e il volo delle viverne.', pl: 'Il Passo Ferian, le Desolazioni, Morath', img: '1605470881237-8688cdfa7e38', q: 'Ali di viverna in un cielo di ferro.' },
+ '65123184': { n: 'I Varchi', w: 'soglia', d: 'Giocate tra i mondi: chi attraversa, chi accoglie, chi resta dall’altra parte.', pl: 'Due cieli, una fessura', img: '1559833656-6c2256504176', q: 'Un passo, e il cielo cambia colore.' },
+ '65123185': { n: 'Eventi di trama', w: 'soglia', d: 'Le notti in cui il velo si assottiglia: eventi guidati dallo staff.', pl: 'Tutti e tre i cieli', img: '1471279242033-069fff896a57', q: 'Le notti in cui il velo si assottiglia.' },
+ '65123186': { n: 'Chiacchiere', w: 'soglia', d: 'Tutto ciò che non è gioco.', img: '1629596596897-5be5b7445d1b', q: 'Una tazza di tè tra un mondo e l’altro.' },
+ '65123187': { n: 'Giochi e contest', w: 'soglia', d: 'Sfide, sondaggi e premi.', img: '1630415011135-217fc996f1ed', q: 'Sfide, sorrisi e premi.' },
+ '65123188': { n: 'Giocate concluse', w: 'soglia', d: 'L’archivio delle storie finite.', img: '1759731501981-bfbb0f7797dd', q: 'Storie chiuse, custodite per sempre.' }
+};
+
+/* le stelle (personaggi d'esempio, tutti originali) */
+const CH = {
+ elowen: { n: 'Elowen Vael', ep: 'la Fatta di Velaris', w: 'ataraxia', s: '65123166', r: 'Fae Suprema · Fatta', img: '1636075204407-b60d5ee00d44', p: 'Skylark', x: 190, y: 250, m: 7, msg: 214,
+  bio: 'Nata umana oltre il Muro, rifatta fae da una magia che nessuno le ha chiesto il permesso di usare.' },
+ kaeryn: { n: 'Kaeryn Ashveil', ep: 'ali di cenere', w: 'ataraxia', s: '65123166', r: 'Guerriero alato', img: '1589304380370-2f7f69da78b5', p: 'Corvo', x: 262, y: 120, m: 5, msg: 96,
+  bio: 'Addestra le reclute sui Monti Ramiel e non ha mai perso un duello. Tranne quelli che contano.' },
+ caspian: { n: 'Caspian Thornvale', ep: 'l’erede delle foglie rosse', w: 'ataraxia', s: '65123170', r: 'Fae Supremo', img: '1745957014356-a1e867ea303b', p: 'Vesper', x: 118, y: 410, m: 5, msg: 77,
+  bio: 'Terzo figlio di una casata che conta i figli come pedine. Sorride sempre, soprattutto quando mente.' },
+ selene: { n: 'Selene Arcieri', ep: 'la stella caduta', w: 'midgard', s: '65123174', r: 'Nata dalle stelle · mezza fae', img: '1720389757972-5fdd2fdf723c', p: 'Skylark', x: 470, y: 238, m: 7, msg: 158,
+  bio: 'Corriera della Città Vecchia, legge i tarocchi per arrotondare. La luce le sale sotto la pelle quando ha paura.' },
+ ilian: { n: 'Ilian Vesper', ep: 'l’angelo che vende', w: 'midgard', s: '65123176', r: 'Angelo senza legione', img: '1787045196044-a21278b7e503', p: 'Moth', x: 590, y: 130, m: 5, msg: 63,
+  bio: 'Ha venduto le piume una a una al Mercato della Carne. Gli restano le ali e pochi scrupoli.' },
+ dante: { n: 'Dante Morrow', ep: 'il lupo senza branco', w: 'midgard', s: '65123177', r: 'Mutaforma · lupo', img: '1612537550127-24232ea565aa', p: 'Nox', x: 540, y: 400, m: 5, msg: 88,
+  bio: 'Cacciato dal branco del Bosco della Luna per una colpa che non ha commesso. O quasi.' },
+ isolde: { n: 'Isolde Varenne', ep: 'l’ultima fiamma', w: 'iphraxia', s: '65123180', r: 'Erede del fuoco · mezza fae', img: '1636005811079-ea1b09d86e5a', p: 'Skylark', x: 800, y: 246, m: 7, msg: 131,
+  bio: 'Ultima di una casata del Nord che tutti credono estinta. Il fuoco le obbedisce, il resto meno.' },
+ corvin: { n: 'Corvin Hale', ep: 'il coltello di Rifthold', w: 'iphraxia', s: '65123179', r: 'Assassino', img: '1578176603894-57973e38890f', p: 'Nox', x: 868, y: 402, m: 5, msg: 74,
+  bio: 'Il miglior assassino di Rifthold, secondo lui. Il secondo migliore, secondo tutti gli altri.' },
+ ysolde: { n: 'Ysolde Crowmere', ep: 'la strega dalle ali di ferro', w: 'iphraxia', s: '65123183', r: 'Strega', img: '1648333675371-8fe250de4d33', p: 'Vesper', x: 905, y: 140, m: 5, msg: 52,
+  bio: 'Cavaliera di viverne di un clan che non perdona. Ha cent’anni e ne dimostra venti, finché non sorride.' }
+};
+const BONDS = [
+ ['elowen', 'caspian', 'rivali', 'Debito di sangue'], ['elowen', 'kaeryn', 'alleati', 'Maestro d’armi'], ['elowen', 'selene', 'varco', 'La stella caduta'],
+ ['selene', 'dante', 'amore', 'Un amore che non si dice'], ['selene', 'ilian', 'debito', 'Gli deve un favore'], ['dante', 'ilian', 'rivali', 'Vecchi conti'],
+ ['isolde', 'corvin', 'alleati', 'Lama e fiamma'], ['isolde', 'ysolde', 'debito', 'Una promessa di sangue'], ['corvin', 'ysolde', 'rivali', 'Si sono già incontrati'],
+ ['caspian', 'isolde', 'varco', 'Foglie rosse sul Nord'], ['ilian', 'corvin', 'varco', 'Vetro e neon'], ['kaeryn', 'caspian', 'rivali', 'Non si sopportano']
+];
+const BOND_LBL = { amore: 'Amore', alleati: 'Alleanza', rivali: 'Rivalità', debito: 'Debito', varco: 'Oltre il velo' };
+
+/* ultimi messaggi per sezione */
+const LAST = {
+ '65123166': ['Una stella caduta a Velaris', 'kaeryn', '12 min'], '65123168': ['Prima dell’alba', 'kaeryn', '2 giorni'], '65123170': ['Il banchetto delle foglie rosse', 'caspian', '3 ore'],
+ '65123174': ['La Torre, capovolta', 'selene', '1 ora'], '65123176': ['Tutto ha un prezzo', 'ilian', '2 ore'], '65123177': ['Ululati sotto la falce', 'dante', 'ieri'],
+ '65123179': ['Il coltello e il vetro', 'corvin', '40 min'], '65123180': ['Cenere su Orynth', 'isolde', '5 ore'], '65123183': ['Ali di ferro', 'ysolde', 'ieri'],
+ '65123184': ['Foglie rosse sul Nord', 'caspian', '6 ore'], '65123185': ['La notte dell’Incrinatura', 'ysolde', '3 ore']
+};
+const cnt = id => { const n = +id.slice(-3); return { g: n % 7 + 1, m: (n % 7 + 1) * 23 + n % 41 }; };
+
+/* i varchi: dove i cieli si toccano */
+const VARCHI = [
+ { at: [218, 252], t: 'Una stella caduta a Velaris', d: 'Ataraxia e Midgard · aperto tre notti fa', who: ['elowen', 'selene', 'kaeryn'], go: '#giocata' },
+ { at: [382, 252], t: 'Vetro e neon', d: 'Midgard e Iphraxia · aperto ieri', who: ['ilian', 'corvin'], go: '#sezione/65123184' },
+ { at: [300, 398], t: 'Foglie rosse sul Nord', d: 'Ataraxia e Iphraxia · aperto sei notti fa', who: ['caspian', 'isolde'], go: '#sezione/65123184' },
+ { at: [300, 300], t: 'La notte dell’Incrinatura', d: 'Evento di trama · tutti e tre i cieli · guidato dallo staff', who: [], go: '#sezione/65123185', c: 1 }
+];
+const INCR = [
+ 'I · La notte dell’Incrinatura. Il velo si spezza nello stesso istante in tutti e tre i cieli, e per un’ora nessuna stella è al suo posto.',
+ 'II · Il fiume di Velaris si ferma per un minuto intero. Nella Città Vecchia, nello stesso minuto, tutte le insegne si spengono.',
+ 'III · Una stella cade su Velaris dal cielo di Midgard. Si chiama Selene, e ha perso una scarpa.',
+ 'IV · Non ancora. Lo staff lo scriverà con voi.', 'V · Non ancora.', 'VI · Non ancora.', 'VII · Quando il velo arriverà qui, qualcosa attraverserà per sempre.'
+];
+
+/* le porte del fuori gioco */
+const DOORS = [
+ ['65116514', 'Presentazioni', 'Chi c’è dietro alla stella.', 'quill', '48 messaggi · 2 ore fa'],
+ ['65116515', 'Bacheca', 'Annunci, novità e assenze.', 'scroll', '12 messaggi · ieri'],
+ ['65116527', 'Schedario', 'Le stelle riconosciute dal velo.', 'book', '9 schede · oggi', 'e le schede in revisione'],
+ ['65116529', 'Prestavolti', 'Prenota un volto prima della scheda.', 'mask', '31 volti · 4 ore fa'],
+ ['65123165', 'Richieste e legami', 'Amanti, nemici, fratelli perduti.', 'knot', '22 messaggi · 1 ora fa'],
+ ['65116516', 'Alleanze', 'Ponti gettati verso altri cieli.', 'link', '6 messaggi · 3 giorni'],
+ ['65123186', 'Chiacchiere', 'Tutto ciò che non è gioco.', 'cup', '130 messaggi · 5 min', 'e i giochi e contest'],
+ ['65123188', 'Archivio', 'Le storie finite, custodite.', 'candle', '4 giocate · la scorsa settimana']
+];
+const ICON = {
+ quill: '<path d="M19.5 3.5C13 4.5 9 9.5 7 16l-2 4.5 3.2-2.2C14.5 16 18.6 11 19.5 3.5z"/><path d="M8.5 15.5 14 10"/>',
+ scroll: '<path d="M7 4h10.5a2 2 0 0 1 0 4H7z"/><path d="M7 4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h9.5a2 2 0 0 0 2-2V8"/><path d="M9 12h6M9 15h4"/>',
+ book: '<path d="M5 5.5A2.5 2.5 0 0 1 7.5 3H19v15H7.5A2.5 2.5 0 0 0 5 20.5z"/><path d="M5 20.5V5.5"/><path d="M12 7.2l.6 1.6 1.6.6-1.6.6-.6 1.6-.6-1.6-1.6-.6 1.6-.6z" fill="currentColor"/>',
+ mask: '<path d="M4 6.5c3-1.2 5.5-1 8 .8 2.5-1.8 5-2 8-.8 0 6.5-3.2 11-8 13-4.8-2-8-6.5-8-13z"/><path d="M8 11.2c.8-.6 1.8-.6 2.6 0M13.4 11.2c.8-.6 1.8-.6 2.6 0"/>',
+ knot: '<circle cx="9" cy="12" r="5"/><circle cx="15" cy="12" r="5"/>',
+ link: '<path d="M10.5 13.5 13.5 10.5"/><path d="M9 15.5l-1.6 1.6a3 3 0 0 1-4.2-4.2L6.8 9.3"/><path d="M15 8.5l1.6-1.6a3 3 0 0 1 4.2 4.2l-3.6 3.6"/>',
+ cup: '<path d="M5 10h11v4.5A4.5 4.5 0 0 1 11.5 19h-2A4.5 4.5 0 0 1 5 14.5z"/><path d="M16 11h1.5a2 2 0 0 1 0 4H16"/><path d="M8.5 3.5c0 1.8 1.5 1.8 1.5 3.6M12 3.5c0 1.8 1.5 1.8 1.5 3.6"/>',
+ candle: '<path d="M10 10h4v10h-4z"/><path d="M12 10V8.2"/><path d="M12 3c1.6 1.7 1.6 3.4 0 4.6-1.6-1.2-1.6-2.9 0-4.6z"/><path d="M7 20.5h10"/>'
+};
+const FEED = [['kaeryn', 'Una stella caduta a Velaris', 'Corte della Notte', '12 min', '#giocata'], ['corvin', 'Il coltello e il vetro', 'Adarlan', '40 min'], ['selene', 'La Torre, capovolta', 'Città Vecchia', '1 ora'],
+ ['caspian', 'Il banchetto delle foglie rosse', 'Corte d’Autunno', '3 ore'], ['ysolde', 'La notte dell’Incrinatura', 'Eventi di trama', '3 ore'], ['isolde', 'Cenere su Orynth', 'Terrasen', '5 ore']];
+const TONIGHT = { ataraxia: ['Stelle limpide', 'Una scia luminosa sopra Velaris: qualcuno l’ha vista cadere nel fiume.'], midgard: ['Pioggia rossa', 'Blackout nella Città Vecchia. I corrieri non rispondono.'], iphraxia: ['Fuochi di veglia', 'Sulle torri di Orynth ardono di verde. Nessuno sa perché.'] };
+
+/* la giocata d'esempio */
+const TOPIC = {
+ s: '65123166', w: 'ataraxia', t: 'Una stella caduta a <em>Velaris</em>', sub: 'Una notte di luna nuova, una fessura nel cielo e qualcuno che non doveva esserci.',
+ luogo: 'Velaris, la riva del fiume', quando: 'Notte di luna nuova', order: ['elowen', 'selene', 'kaeryn'], now: 'elowen',
+ posts: [
+  { c: 'elowen', n: 1, at: '14 dic, 22:41', loc: 'La terrazza sopra il fiume, poi la riva',
+   p: ['Le stelle sopra Velaris non cadono. Elowen lo sapeva come si sanno le cose imparate tardi, a prezzo di tutto il resto: da quando si era risvegliata fae, il cielo di quella città era l’unica cosa che non le avesse mai mentito.',
+    'Eppure una stella stava cadendo.',
+    'La vide dalla terrazza, una scia bianca che piegava verso il fiume invece di spegnersi, e per un istante il mondo intero sembrò trattenere il respiro: le luci delle case si abbassarono, l’acqua smise di correre. Poi il cielo si aprì. Non c’era altro modo per dirlo. Una fessura sottile, dritta come un taglio di lama, e dall’altra parte un bagliore rosso che non apparteneva a nessuna delle sette corti.',
+    'Elowen scese le scale di corsa, il mantello ancora slacciato. <span class="dl">— Se è un incubo,</span> mormorò, <span class="dl">— almeno è nuovo.</span>'] },
+  { c: 'selene', n: 2, at: '15 dic, 09:12',
+   p: ['Il pavimento era fatto di stelle. Questa fu la prima cosa che Selene pensò, e la seconda fu che aveva perso una scarpa.',
+    'Si tirò su a sedere in mezzo all’acqua bassa, i capelli incollati al viso, la carta dei tarocchi ancora stretta tra le dita. La Torre. Ovviamente. Dietro di lei, sospesa a mezz’aria, la fessura da cui era caduta si stava richiudendo come una ferita, e attraverso il taglio vedeva ancora le insegne rosse della Città Vecchia, la pioggia, il furgone del corriere che la stava aspettando.',
+    '<span class="dl">— Okay,</span> disse alla notte. <span class="dl">— Okay. Qualcuno mi spiega dove sono?</span>',
+    'La luce le saliva sotto la pelle, piano, come faceva sempre quando aveva paura. Solo che stavolta il cielo sopra di lei rispose, e diventò più luminoso.'] },
+  { c: 'kaeryn', n: 3, at: '16 dic, 18:57',
+   p: ['Kaeryn atterrò sulla riva con le ali ancora aperte e la spada già in mano, perché era così che atterrava sempre.',
+    'Davanti a lui c’erano due donne: una la conosceva fin troppo bene, l’altra brillava. Letteralmente. <span class="dl">— Elowen.</span> Non staccò gli occhi dalla straniera. <span class="dl">— Dimmi che hai visto anche tu il cielo spaccarsi.</span>',
+    '<span class="dl">— L’ho visto.</span>',
+    '<span class="dl">— E dimmi che lei non è venuta da lì.</span>',
+    'Il silenzio di Elowen fu una risposta sufficiente. Sopra di loro, dove la fessura si era chiusa, restava una cicatrice di luce rossa che le stelle di Velaris sembravano evitare.'] }
+ ]
+};
+
+/* titoli di giocate d'esempio per le sezioni */
+const POOL = {
+ ataraxia: [['Prima dell’alba', 'Un addestramento che nessuno ha autorizzato.'], ['Il prezzo di un patto', 'Tre favori, un nome vero, nessuna via d’uscita.'], ['Danze sotto il solstizio', 'La notte più lunga dell’anno, e le maschere cadono.'], ['Lettere mai spedite', 'Chiusa · finita male, come previsto.']],
+ midgard: [['La Torre, capovolta', 'Una lettura dei tarocchi che non doveva uscire così.'], ['Neon e cenere', 'Un incendio al Mercato, e nessun testimone.'], ['Tutto ha un prezzo', 'Una piuma d’angelo, venduta due volte.'], ['Il corriere non risponde', 'Chiusa · il pacco è arrivato. Il corriere no.']],
+ iphraxia: [['Il coltello e il vetro', 'Un contratto nel castello di vetro.'], ['Cenere su Orynth', 'Le torri ardono di verde, e qualcuno sa perché.'], ['Ali di ferro', 'Una viverna ferita in un fienile del Nord.'], ['Il ballo del re', 'Chiusa · la musica è finita prima del sangue.']],
+ soglia: [['Benvenuti tra i tre cieli', 'Leggete prima di attraversare.'], ['Regolamento', 'Poche regole, scritte con cura.'], ['Domande e risposte', 'Chiedete pure: lo staff risponde.'], ['Archivio annunci', 'Le novità passate.']]
+};
+</script>
+
+<script>
+/* ===================== Tre Cieli · prototipo · motore ===================== */
+(function () {
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const html = document.documentElement; html.classList.add('js');
+const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ph = (id, w = 900, cls = '') => `<span class="ph ${cls}"><img src="${U(id, w)}" alt="" loading="lazy"></span>`;
+const pt = (k, w = 200, cls = '') => { const c = CH[k]; return `<span class="pt ${CL[c.w]} ${cls}"><img src="${U(c.img, w)}" alt="${c.n}" loading="lazy"></span>`; };
+const ic = (k, s = 30) => `<svg viewBox="0 0 24 24" width="${s}" height="${s}" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">${ICON[k]}</svg>`;
+const sp = '<span class="sp l">✦</span><span class="sp r">✦</span>';
+let curW = 'soglia';
+const setW = w => { html.dataset.w = w; };
+
+/* ---------- cielo animato: stelle, pioggia rossa, braci ---------- */
+const Sky = (() => {
+ const c = $('#sky'), x = c.getContext('2d'); let w, h, dpr, stars = [], rain = [], emb = [], shoot = [], mix = { a: 0, m: 0, i: 0 }, last = 0, next = 3000;
+ function size() {
+  dpr = Math.min(1.6, devicePixelRatio || 1); w = innerWidth; h = innerHeight; c.width = w * dpr; c.height = h * dpr; x.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const n = Math.round(w * h / 4600);
+  stars = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, r: Math.random() ** 3 * 1.5 + .25, a: Math.random() * .55 + .15, s: Math.random() * 1.8 + .4, p: Math.random() * 6.3 }));
+  rain = Array.from({ length: Math.round(w / 9) }, () => ({ x: Math.random() * w * 1.2, y: Math.random() * h, l: 10 + Math.random() * 22, v: 9 + Math.random() * 8 }));
+  emb = Array.from({ length: Math.round(w / 16) }, () => newEmb(true));
+ }
+ function newEmb(any) { return { x: Math.random() * w, y: any ? Math.random() * h : h + 10, v: .3 + Math.random() * .8, d: Math.random() * 6.3, r: .6 + Math.random() * 1.8, g: Math.random() < .55 }; }
+ function launch(big) {
+  const sx = Math.random() * w * .7 + w * .15, sy = Math.random() * h * .3;
+  shoot.push({ x: sx, y: sy, vx: (Math.random() < .5 ? -1 : 1) * (6 + Math.random() * 4) * (big ? 1.4 : 1), vy: 3 + Math.random() * 2, life: 1, big });
+ }
+ function frame(t) {
+  const dt = Math.min(50, t - last || 16); last = t;
+  const W0 = html.dataset.w; const tg = { a: W0 === 'ataraxia' ? 1 : 0, m: W0 === 'midgard' ? 1 : 0, i: W0 === 'iphraxia' ? 1 : 0 };
+  for (const k in mix) mix[k] += (tg[k] - mix[k]) * .025;
+  x.clearRect(0, 0, w, h);
+  const sy = scrollY * .04, starA = 1 - mix.m * .45;
+  for (const s of stars) {
+   const tw = .55 + .45 * Math.sin(t / 1000 * s.s + s.p); let y = (s.y - sy * s.r) % h; if (y < 0) y += h;
+   x.globalAlpha = s.a * tw * starA * (1 + mix.a * .5); x.fillStyle = '#eee7da'; x.beginPath(); x.arc(s.x, y, s.r * (1 + mix.a * .25), 0, 6.3); x.fill();
+  }
+  if (mix.m > .02) {
+   x.strokeStyle = '#ff5a6c'; x.lineWidth = 1;
+   for (const d of rain) { d.y += d.v * dt / 16; d.x -= d.v * .18 * dt / 16; if (d.y > h) { d.y = -d.l; d.x = Math.random() * w * 1.2; }
+    x.globalAlpha = mix.m * .22; x.beginPath(); x.moveTo(d.x, d.y); x.lineTo(d.x + d.l * .18, d.y - d.l); x.stroke(); }
+  }
+  if (mix.i > .02) {
+   for (const e of emb) { e.y -= e.v * dt / 16; e.d += .02; e.x += Math.sin(e.d) * .35; if (e.y < -10) Object.assign(e, newEmb(false));
+    const f = .5 + .5 * Math.sin(t / 180 + e.d * 3); x.globalAlpha = mix.i * (.25 + .55 * f) * Math.min(1, e.y / h * 1.6);
+    x.fillStyle = e.g ? '#7ee0a8' : '#ffc76e'; x.shadowColor = x.fillStyle; x.shadowBlur = 8; x.beginPath(); x.arc(e.x, e.y, e.r, 0, 6.3); x.fill(); }
+   x.shadowBlur = 0;
+  }
+  next -= dt; if (next < 0) { launch(false); next = (2500 + Math.random() * 5000) / (.35 + mix.a * 1.4); }
+  for (let i = shoot.length - 1; i >= 0; i--) {
+   const s = shoot[i]; s.x += s.vx * dt / 16; s.y += s.vy * dt / 16; s.life -= (s.big ? .007 : .014) * dt / 16;
+   if (s.life <= 0) { shoot.splice(i, 1); continue; }
+   const g = x.createLinearGradient(s.x, s.y, s.x - s.vx * (s.big ? 22 : 14), s.y - s.vy * (s.big ? 22 : 14));
+   g.addColorStop(0, 'rgba(255,248,232,' + s.life + ')'); g.addColorStop(1, 'rgba(255,248,232,0)');
+   x.globalAlpha = 1; x.strokeStyle = g; x.lineWidth = s.big ? 2.2 : 1.3; x.beginPath(); x.moveTo(s.x, s.y); x.lineTo(s.x - s.vx * (s.big ? 22 : 14), s.y - s.vy * (s.big ? 22 : 14)); x.stroke();
+  }
+  x.globalAlpha = 1;
+  if (!RM) requestAnimationFrame(frame);
+ }
+ size(); addEventListener('resize', size); requestAnimationFrame(frame);
+ return { launch };
+})();
+
+/* ---------- incisione dell'astrolabio sullo sfondo ---------- */
+(() => {
+ let s = '<g fill="none" stroke="#dcc28a" stroke-width=".8">';
+ [110, 190, 260, 330, 400, 470].forEach((r, i) => s += `<circle r="${r}"${i % 2 ? ' stroke-dasharray="2 6"' : ''}/>`);
+ for (let a = 0; a < 360; a += 15) { const t = a * Math.PI / 180; s += `<line x1="${Math.cos(t) * 110}" y1="${Math.sin(t) * 110}" x2="${Math.cos(t) * (a % 45 ? 400 : 470)}" y2="${Math.sin(t) * (a % 45 ? 400 : 470)}"/>`; }
+ for (let a = 0; a < 360; a += 3) { const t = a * Math.PI / 180, l = a % 15 ? 462 : 452; s += `<line x1="${Math.cos(t) * l}" y1="${Math.sin(t) * l}" x2="${Math.cos(t) * 470}" y2="${Math.sin(t) * 470}"/>`; }
+ s += '<ellipse rx="400" ry="150" transform="rotate(-23)"/><ellipse rx="330" ry="330" cx="40" cy="-30" stroke-dasharray="1 5"/></g>';
+ $('#engr').innerHTML = s;
+})();
+
+/* ---------- ingresso: strappa il velo ---------- */
+(() => {
+ let seen = false; try { seen = sessionStorage.getItem('tc-velo') === '1'; } catch (e) {}
+ if (seen || location.hash.length > 2) return;
+ const d = document.createElement('div'); d.className = 'intro';
+ d.innerHTML = `<div class="half l"></div><div class="half r"></div><div class="veil"><svg viewBox="0 0 120 1000" preserveAspectRatio="none"><path class="halo" vector-effect="non-scaling-stroke" d="M60 0 L63 110 L55 220 L66 330 L57 450 L62 560 L53 680 L63 800 L58 1000"/><path class="core" vector-effect="non-scaling-stroke" d="M60 0 L63 110 L55 220 L66 330 L57 450 L62 560 L53 680 L63 800 L58 1000 M55 220 L38 250 M62 560 L80 590"/></svg></div>
+  <div class="it"><div class="k">Tre Cieli</div><h2>Tre mondi.<br><em>Un velo.</em></h2><p>Tocca il velo per attraversarlo</p></div><div class="skip">invio per entrare</div>`;
+ document.body.appendChild(d);
+ const open = () => { if (d.classList.contains('open')) return; d.classList.add('open'); try { sessionStorage.setItem('tc-velo', '1'); } catch (e) {} setTimeout(() => Sky.launch(true), 900); setTimeout(() => d.remove(), 2600); };
+ d.addEventListener('click', open); addEventListener('keydown', open, { once: true }); addEventListener('wheel', open, { once: true, passive: true });
+})();
+
+/* ---------- avvisi ---------- */
+const toast = (() => { const t = document.createElement('div'); t.className = 'toast'; document.body.appendChild(t); let h; return m => { t.innerHTML = m; t.classList.add('show'); clearTimeout(h); h = setTimeout(() => t.classList.remove('show'), 3600); }; })();
+const candle = document.createElement('div'); candle.className = 'candle'; document.body.appendChild(candle);
+addEventListener('pointermove', e => { candle.style.setProperty('--mx', e.clientX + 'px'); candle.style.setProperty('--my', e.clientY + 'px'); });
+
+/* ===================== HOME ===================== */
+function arches() {
+ const a = (k, main) => `<a class="arch ${CL[k]}${main ? ' main' : ''}" href="#" data-goto="p-${k}" data-hw="${k}"><span class="fr"></span>${ph(W[k].img, 520)}<b>${W[k].n}</b><small>${W[k].tag}</small>${sp}</a>`;
+ $('#arches').innerHTML = a('ataraxia') + a('midgard', 1) + a('iphraxia');
+ const hero = $('.hero'); const wish = document.createElement('button'); wish.className = 'wish'; wish.type = 'button'; wish.textContent = '✦ esprimi un desiderio'; hero.appendChild(wish);
+ const lines = ['Il tuo desiderio è passato oltre il velo.', 'Una stella ha sentito. Forse risponderà.', 'Desiderio custodito. Non dirlo a nessuno.', 'Stanotte ne sono stati espressi <b>{n}</b>. Il tuo era il più bello.'];
+ let n = 11; wish.addEventListener('click', () => { Sky.launch(true); n++; toast(lines[n % lines.length].replace('{n}', n)); });
+}
+function moonPhase(d = new Date()) { const syn = 29.530588853, ref = Date.UTC(2000, 0, 6, 18, 14); const p = (((d - ref) / 864e5) / syn) % 1; return (p + 1) % 1; }
+function moonSVG(p, sz = 44) {
+ const k = Math.cos(2 * Math.PI * p), rx = Math.abs(k) * 50, wax = p < .5;
+ const lit = wax ? `M50 0 A50 50 0 0 1 50 100 A${rx} 50 0 0 ${k > 0 ? 0 : 1} 50 0` : `M50 0 A50 50 0 0 0 50 100 A${rx} 50 0 0 ${k > 0 ? 1 : 0} 50 0`;
+ return `<svg class="moon" viewBox="-4 -4 108 108" width="${sz}" height="${sz}"><circle cx="50" cy="50" r="50" fill="rgba(238,231,218,.08)" stroke="rgba(238,231,218,.3)" stroke-width="2"/><path d="${lit}" fill="#efe6d2" style="filter:drop-shadow(0 0 6px rgba(255,240,210,.6))"/></svg>`;
+}
+const moonTxt = p => { const il = Math.round((1 - Math.cos(2 * Math.PI * p)) / 2 * 100); return il < 3 ? 'luna nuova' : il > 97 ? 'luna piena' : `luna ${il}% ${p < .5 ? 'crescente' : 'calante'}`; };
+function tonight() {
+ const p = moonPhase(), d = new Date(); const mesi = ['gennaio', 'febbraio', 'marzo', 'aprile', 'maggio', 'giugno', 'luglio', 'agosto', 'settembre', 'ottobre', 'novembre', 'dicembre'];
+ let s = `<div>${moonSVG(p)}<div><b>Notte del ${d.getDate()} ${mesi[d.getMonth()]}</b><span>Anno I dopo l’Incrinatura · ${moonTxt(p)}</span></div></div>`;
+ for (const k of ['ataraxia', 'midgard', 'iphraxia']) s += `<div class="${CL[k]}"><div class="wk">${W[k].n} · ${TONIGHT[k][0]}</div><span>${TONIGHT[k][1]}</span></div>`;
+ $('#tonight').innerHTML = s;
+}
+function doors() {
+ $('#doors').innerHTML = DOORS.map(d => `<a class="door" href="#sezione/${d[0]}">${ic(d[3])}<h3>${d[1]}</h3><p>${d[2]}</p>${d[5] ? `<div class="sub2">${d[5]}</div>` : ''}<div class="tiny">${d[4]}</div></a>`).join('');
+ $('#feed').innerHTML = FEED.map(f => { const c = CH[f[0]]; return `<li class="${CL[c.w]}"><a href="${f[4] || '#sezione/' + c.s}">${pt(f[0], 120)}<div><b>${f[1]}</b><span>${c.n.split(' ')[0]} · <em>${f[2]}</em> · ${f[3]}</span></div></a></li>`; }).join('');
+ $('#news').innerHTML = '<p><time>16 dicembre</time>Il velo si incrina ancora: è aperto l’evento <i>La notte dell’Incrinatura</i>, in tutti e tre i cieli.</p><p><time>12 dicembre</time>Aperte le prenotazioni dei volti. Una stella per cielo: al massimo un personaggio per mondo.</p>';
+}
+function lastHTML(id) { const l = LAST[id]; if (!l) return '<div class="last none">Nessuna giocata, per ora.</div>'; const c = CH[l[1]]; return `<div class="last ${CL[c.w]}">${pt(l[1], 90)}<div><b>${l[0]}</b><span>${c.n.split(' ')[0]} · ${l[2]}</span></div></div>`; }
+function secRow(id) { const s = S[id], k = cnt(id); return `<a class="sec ${CL[s.w]}" href="#sezione/${id}"><span class="ph th">${`<img src="${U(s.img, 300)}" alt="" loading="lazy">`}</span><div><h3>${s.n}</h3><p>${s.d}</p>${s.pl ? `<div class="pl">${s.pl}</div>` : `<div class="pl">${k.g} giocate · ${k.m} messaggi</div>`}</div>${lastHTML(id)}</a>`; }
+function worldPlates() {
+ for (const k of ['ataraxia', 'midgard', 'iphraxia']) {
+  const w = W[k], chars = Object.values(CH).filter(c => c.w === k).length;
+  $('#w-' + k).innerHTML = `<div class="win rv"><div class="big">${ph(w.img, 700)}${sp}</div><h2>${w.n}</h2><div class="land">${w.land}</div><p class="lo">${w.lo}</p>
+   <div class="stats"><div><b>${chars * 4 + 2}</b><span>stelle</span></div><div><b>${w.secs.length * 3 - 1}</b><span>giocate aperte</span></div><div><b>${w.secs.length}</b><span>luoghi</span></div></div>
+   <a class="lk" href="#cielo/${k}">Entra nel cielo di ${w.n} →</a></div><div class="secs rv">${w.secs.map(secRow).join('')}</div>`;
+ }
+ $('#soglia-secs').innerHTML = ['65123184', '65123185'].map(secRow).join('');
+}
+function shards() {
+ const el = $('#shards'); el.innerHTML = INCR.map((t, i) => `<i class="${i < 3 ? 'on' : ''}" data-i="${i}"></i>`).join('');
+ const p = el.nextElementSibling; p.id = 'shardtxt'; const def = p.innerHTML;
+ el.addEventListener('mouseover', e => { const i = e.target.dataset.i; if (i != null) p.innerHTML = INCR[i]; });
+ el.addEventListener('mouseleave', () => p.innerHTML = def);
+}
+function venn() {
+ const C = { midgard: [300, 190], ataraxia: [205, 355], iphraxia: [395, 355] }, r = 165;
+ let s = `<svg viewBox="0 -14 600 574"><defs>${['ataraxia', 'midgard', 'iphraxia'].map(k => `<radialGradient id="vg-${k}"><stop offset="0" style="stop-color:var(--${k[0].toUpperCase()});stop-opacity:.2"/><stop offset="1" style="stop-color:var(--${k[0].toUpperCase()});stop-opacity:.02"/></radialGradient>`).join('')}</defs>`;
+ for (const k in C) s += `<circle class="ring" cx="${C[k][0]}" cy="${C[k][1]}" r="${r}" fill="url(#vg-${k})" style="stroke:var(--${k[0].toUpperCase()})" stroke-opacity=".75"/><circle cx="${C[k][0]}" cy="${C[k][1]}" r="${r - 6}" fill="none" style="stroke:var(--${k[0].toUpperCase()})" stroke-opacity=".18" stroke-dasharray="1 5"/>`;
+ s += `<text class="vt" x="300" y="2" text-anchor="middle">Midgard</text><text class="vs" x="300" y="18" text-anchor="middle">la luna crescente</text>
+  <text class="vt" x="70" y="540" text-anchor="middle">Ataraxia</text><text class="vs" x="70" y="556" text-anchor="middle">le sette corti</text>
+  <text class="vt" x="530" y="540" text-anchor="middle">Iphraxia</text><text class="vs" x="530" y="556" text-anchor="middle">ferro, vetro e fuoco</text>`;
+ VARCHI.forEach((v, i) => {
+  const big = v.c; s += `<g class="vp" data-i="${i}" transform="translate(${v.at[0]} ${v.at[1]})"><circle class="pulse" r="${big ? 14 : 9}" fill="none" stroke="#fff4dc" stroke-width="1"/><circle r="${big ? 18 : 12}" fill="rgba(255,236,200,.12)"/>
+  ${big ? '<text y="7" text-anchor="middle" style="font-size:22px;fill:#fff6e4;filter:drop-shadow(0 0 6px #ffd98a)">✦</text>' : '<circle r="4.2" fill="#fff6e4" style="filter:drop-shadow(0 0 5px #ffd98a) drop-shadow(0 0 12px #ffd98a)"/>'}</g>`;
+ });
+ s += '</svg>';
+ const box = $('#venn'); box.insertAdjacentHTML('afterbegin', s); const tip = $('#vtip');
+ $$('.vp', box).forEach(g => {
+  const v = VARCHI[g.dataset.i];
+  g.addEventListener('mouseenter', () => {
+   const b = box.getBoundingClientRect(), sv = $('svg', box).getBoundingClientRect(), X = (v.at[0]) / 600 * sv.width + sv.left - b.left, Y = (v.at[1] + 14) / 574 * sv.height + sv.top - b.top;
+   tip.innerHTML = `<div class="tiny">${v.c ? 'Evento di trama' : 'Varco aperto'}</div><b>${v.t}</b><p>${v.d}</p>${v.who.length ? `<div class="who" style="margin-top:10px">${v.who.map(k => pt(k, 80)).join('')}</div>` : ''}`;
+   tip.style.left = Math.min(b.width - 260, X + 18) + 'px'; tip.style.top = (Y - 30) + 'px'; tip.classList.add('show');
+  });
+  g.addEventListener('mouseleave', () => tip.classList.remove('show'));
+  g.addEventListener('click', () => location.hash = v.go);
+ });
+}
+function starmap() {
+ const box = $('#starmap');
+ const sgr = ['A', 'M', 'I'].map(k => `<radialGradient id="sg${k}"><stop offset="0" style="stop-color:var(--${k});stop-opacity:.55"/><stop offset=".35" style="stop-color:var(--${k});stop-opacity:.16"/><stop offset="1" style="stop-color:var(--${k});stop-opacity:0"/></radialGradient>`).join('');
+ let s = `<svg viewBox="0 0 1000 600"><defs>${sgr}</defs>
+  <text class="zone" x="185" y="560" text-anchor="middle">Ataraxia</text><text class="zone" x="500" y="560" text-anchor="middle">Midgard</text><text class="zone" x="815" y="560" text-anchor="middle">Iphraxia</text>
+  <path class="veilline" d="M340 0 L344 90 L336 190 L345 300 L338 410 L343 520 L340 600"/><path class="veilline" d="M660 0 L656 100 L664 210 L655 320 L662 430 L657 520 L660 600"/>`;
+ BONDS.forEach((b, i) => { const a = CH[b[0]], c = CH[b[1]], mx = (a.x + c.x) / 2, my = (a.y + c.y) / 2 - Math.abs(a.x - c.x) * .12 - 18; s += `<path class="bond ${b[2]}" data-a="${b[0]}" data-b="${b[1]}" d="M${a.x} ${a.y} Q${mx} ${my} ${c.x} ${c.y}"/>`; });
+ for (const k in CH) { const c = CH[k], L = CL[c.w][1]; s += `<g class="star ${CL[c.w]}" data-id="${k}" data-w="${c.w}" transform="translate(${c.x} ${c.y})"><circle r="${c.m * 5}" fill="url(#sg${L})"/><path d="M${-c.m * 2.4} 0H${c.m * 2.4}M0 ${-c.m * 2.4}V${c.m * 2.4}" stroke="#fff" stroke-width=".7" opacity=".6"/><circle class="cr" r="${c.m * .45 + 1.7}" fill="#fffaf0" style="filter:drop-shadow(0 0 4px var(--c))"/><text y="${c.m * 2.6 + 16}" text-anchor="middle">${c.n.split(' ')[0]}</text></g>`; }
+ s += '</svg>';
+ const leg = ['amore', 'alleati', 'rivali', 'debito', 'varco'].map(t => `<span><svg viewBox="0 0 28 6"><path class="bond ${t}" d="M1 3H27" style="opacity:1"/></svg>${BOND_LBL[t]}</span>`).join('');
+ box.innerHTML = `<div class="mapbar"><span class="tiny">${Object.keys(CH).length} stelle · ${BONDS.length} legami · ${BONDS.filter(b => b[2] === 'varco').length} oltre il velo</span><div class="filters"><button class="on" data-f="">Tutti</button><button data-f="ataraxia">Ataraxia</button><button data-f="midgard">Midgard</button><button data-f="iphraxia">Iphraxia</button></div><button class="btn" type="button" id="light" style="padding:10px 16px"><span class="st">✦</span> Accendi la tua stella</button></div>${s}<div class="legend">${leg}</div><div class="scard" id="scard"></div>`;
+ box.querySelector('.legend svg') && $$('.legend svg', box).forEach(v => v.setAttribute('class', 'starmap-leg'));
+ const svg = $('svg:not(.starmap-leg)', box), card = $('#scard');
+ const pos = (cx, cy) => { const b = box.getBoundingClientRect(), r = svg.getBoundingClientRect(); return [cx / 1000 * r.width + r.left - b.left, cy / 600 * r.height + r.top - b.top]; };
+ $$('.star', svg).forEach(g => {
+  const k = g.dataset.id, c = CH[k];
+  g.addEventListener('mouseenter', () => {
+   box.classList.add('focus'); g.classList.add('hl');
+   $$('.bond', svg).forEach(b => { if (b.dataset.a === k || b.dataset.b === k) { b.classList.add('hl'); $(`.star[data-id="${b.dataset.a === k ? b.dataset.b : b.dataset.a}"]`, svg).classList.add('hl'); } });
+   const [X, Y] = pos(c.x, c.y); const bw = box.getBoundingClientRect().width;
+   card.className = 'scard ' + CL[c.w]; card.innerHTML = `${pt(k, 200)}<div><b>${c.n}</b><i>${c.ep}</i><div class="tiny">${W[c.w].n} · ${S[c.s].n}</div><p>${c.bio}</p><div class="tiny" style="color:var(--mute)">${c.r} · giocata da ${c.p}</div></div>`;
+   card.style.left = (X > bw * .6 ? X - 350 : X + 26) + 'px'; card.style.top = Math.max(10, Y - 70) + 'px'; requestAnimationFrame(() => card.classList.add('show'));
+  });
+  g.addEventListener('mouseleave', () => { box.classList.remove('focus'); $$('.hl', svg).forEach(e => e.classList.remove('hl')); card.classList.remove('show'); });
+  g.addEventListener('click', () => location.hash = '#stella/' + k);
+ });
+ $$('.filters button', box).forEach(b => b.addEventListener('click', () => {
+  $$('.filters button', box).forEach(x => x.classList.toggle('on', x === b)); const f = b.dataset.f;
+  $$('.star', svg).forEach(g => g.classList.toggle('off', !!f && g.dataset.w !== f));
+  $$('.bond', svg).forEach(p => p.classList.toggle('off', !!f && CH[p.dataset.a].w !== f && CH[p.dataset.b].w !== f));
+  if (f) setW(f); else setW(curW);
+ }));
+ /* accendi la tua stella */
+ const light = $('#light'); let placing = false;
+ light.addEventListener('click', () => { placing = !placing; box.classList.toggle('placing', placing); toast(placing ? 'Scegli un punto del cielo: dove cade, lì vivrà.' : 'Va bene, la stella può aspettare.'); });
+ svg.addEventListener('click', e => {
+  if (!placing || e.target.closest('.star')) return; placing = false; box.classList.remove('placing');
+  const p = svg.createSVGPoint(); p.x = e.clientX; p.y = e.clientY; const q = p.matrixTransform(svg.getScreenCTM().inverse());
+  const w = q.x < 340 ? 'ataraxia' : q.x < 660 ? 'midgard' : 'iphraxia', L = CL[w];
+  let near = null, nd = 1e9; for (const k in CH) { const c = CH[k], d = (c.x - q.x) ** 2 + (c.y - q.y) ** 2; if (d < nd) { nd = d; near = c; } }
+  const ns = 'http://www.w3.org/2000/svg'; const g = document.createElementNS(ns, 'g'); g.setAttribute('class', 'star new ' + L); g.setAttribute('transform', `translate(${q.x} ${q.y})`);
+  g.innerHTML = `<circle r="30" fill="url(#sg${L[1]})"/><circle class="cr" r="4.6" fill="#fffaf0" style="filter:drop-shadow(0 0 5px var(--c))"/><text y="30" text-anchor="middle">?</text>`;
+  const path = document.createElementNS(ns, 'path'); path.setAttribute('class', 'bond debito'); path.setAttribute('d', `M${q.x} ${q.y} L${near.x} ${near.y}`); path.style.opacity = '.5';
+  svg.insertBefore(path, svg.querySelector('.star')); svg.appendChild(g); setW(w);
+  const [X, Y] = pos(q.x, q.y); const nb = document.createElement('div'); nb.className = 'namebox'; nb.style.left = Math.max(8, X - 140) + 'px'; nb.style.top = (Y + 44) + 'px';
+  nb.innerHTML = '<input placeholder="Il nome della tua stella" maxlength="24"><button type="button">Accendi</button>'; box.appendChild(nb); const inp = $('input', nb); inp.focus();
+  const done = () => { const v = inp.value.trim() || 'Senza nome'; $('text', g).textContent = v; nb.remove(); toast(`<b>${v}</b> si accende sopra ${W[w].n}. Un filo la lega già a ${near.n.split(' ')[0]}: ora tocca alla scheda.`); };
+  $('button', nb).addEventListener('click', done); inp.addEventListener('keydown', e2 => { if (e2.key === 'Enter') done(); });
+ });
+}
+function state() {
+ const by = k => Object.values(CH).filter(c => c.w === k).length * 4 + 2;
+ $('#state').innerHTML = `<div class="card"><h4>Stelle per cielo</h4><div class="moons">${['ataraxia', 'midgard', 'iphraxia'].map(k => `<div class="${CL[k]}"><span class="pt"><img src="${U(W[k].img, 160)}" alt=""></span><b>${by(k)}</b><span>${W[k].n}</span></div>`).join('')}</div>
+  <div class="nums"><div><b>42</b><span>viandanti</span></div><div><b>27</b><span>giocate aperte</span></div><div><b>3.214</b><span>messaggi</span></div></div>
+  <div class="tiny" style="margin-top:18px">Sotto i tre cieli adesso</div><div class="online">${['elowen', 'corvin', 'dante', 'ysolde', 'kaeryn'].map(k => pt(k, 90)).join('')}<span class="tiny" style="align-self:center;margin-left:6px">e 3 ospiti</span></div></div>
+  <div class="card"><h4>Chi veglia sul velo</h4><div class="staff"><a href="#"><span class="pt cS"><img src="${U('1770718537227-f52ca0b26919', 160)}" alt=""></span><div><b>Skylark</b><span>Amministrazione</span></div></a><a href="#"><span class="pt cS" style="background:#111;display:grid;place-items:center;color:var(--dim)">✦</span><div><b style="color:var(--mute)">Posto vacante</b><span>Moderazione · candidati in bacheca</span></div></a></div>
+  <h4 style="margin-top:26px">Ultimi arrivati</h4><div class="online">${['ysolde', 'ilian', 'caspian'].map(k => pt(k, 90)).join('')}</div></div>
+  <div class="card"><h4>Alleanze</h4><div class="banners">${'<span>il tuo banner</span>'.repeat(6)}</div><p class="tiny" style="margin:18px 0 0">88×31 · affiliazioni nella sezione dedicata</p><a class="lk" style="display:inline-block;margin-top:22px" href="#sezione/65116516">Richiedi l’affiliazione →</a></div>`;
+}
+function rail() {
+ const items = [['h-hero', 'Il velo'], ['p-forum', 'Le porte'], ['p-ataraxia', 'Ataraxia'], ['p-midgard', 'Midgard'], ['p-iphraxia', 'Iphraxia'], ['p-varchi', 'I Varchi'], ['p-stelle', 'Le stelle'], ['p-stato', 'Il registro']];
+ $('.hero').id = 'h-hero';
+ const r = document.createElement('nav'); r.className = 'rail'; r.innerHTML = items.map(i => `<a href="#" data-goto="${i[0]}">${i[1]}<i></i></a>`).join(''); document.body.appendChild(r);
+}
+
+/* colore del mondo che cambia mentre scorri la home */
+function homeObserver() {
+ const io = new IntersectionObserver(es => es.forEach(e => {
+  if (!e.isIntersecting) return; curW = e.target.dataset.world || 'soglia'; if (!$('.arch:hover')) setW(curW);
+  const id = e.target.id; $$('.rail a').forEach(a => a.classList.toggle('on', a.dataset.goto === id));
+ }), { rootMargin: '-45% 0px -45% 0px' });
+ $$('[data-view=home] [data-world]').forEach(el => io.observe(el));
+ $$('.arch').forEach(a => { a.addEventListener('mouseenter', () => setW(a.dataset.hw)); a.addEventListener('mouseleave', () => setW(curW)); });
+}
+const rvIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); rvIO.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+const reveal = root => $$('.rv', root).forEach(el => rvIO.observe(el));
+
+/* ===================== PAGINA DI UN CIELO ===================== */
+function renderCielo(k) {
+ const w = W[k]; if (!w) return false; const L = CL[k];
+ const people = Object.keys(CH).filter(c => CH[c].w === k);
+ const open = w.secs.filter(id => LAST[id]).map(id => { const l = LAST[id], c = CH[l[1]]; return `<a class="topic ${L}" href="${id === '65123166' ? '#giocata' : '#sezione/' + id}"><span class="ic">✦</span><div><h3>${l[0]}</h3><p>${S[id].n} · ultimo messaggio di ${c.n.split(' ')[0]}, ${l[2]} fa</p></div><div class="who">${pt(l[1], 80)}</div><div class="tn"><b>${cnt(id).g + 3}</b>risposte</div><div class="tn">${l[2]} fa</div></a>`; }).join('');
+ $('#v-cielo').innerHTML = `<header class="whero ${L}">${ph(w.img, 1800)}<div class="wrap" style="margin:0"><div class="crumbs"><a href="#home">Tre Cieli</a><i>✦</i><span>${w.n}</span></div><h1>${w.n}</h1><div class="land">${w.land}</div><p>${w.lo}</p>
+  <div class="ctas" style="justify-content:flex-start;margin-top:30px"><a class="btn" href="#sezione/${w.secs[0]}"><span class="st">✦</span> Apri una giocata</a><a class="btn gh" href="#guida" data-ch="g-${k}">Leggi il cielo nella guida</a></div></div></header>
+  <div class="facts ${L}"><div><b>Il cielo</b><p>${w.sky}</p></div><div><b>Chi ci vive</b><p>${w.who}</p></div><div><b>Cosa si cerca</b><p>${w.seek}</p></div></div>
+  <section class="plate ${L}" style="min-height:auto"><div class="wrap"><div class="k">I luoghi</div><h2 class="h2">Dove si gioca, sotto il cielo di <em>${w.n}</em></h2>
+  <div class="wcards">${w.secs.map(id => { const s = S[id]; return `<a class="wcard ${L}" href="#sezione/${id}">${ph(s.img, 900)}<div class="ttl2">${s.n}</div><div class="body"><p>${s.d}</p><div class="pl">${s.pl}</div><div class="foot">${lastHTML(id)}<span class="wcount">${cnt(id).g} giocate</span></div></div></a>`; }).join('')}</div>
+  <div class="k" style="margin-top:70px">Le stelle di ${w.n}</div><div class="people">${people.map(c => `<a class="${L}" href="#stella/${c}">${pt(c, 260)}<b>${CH[c].n}</b><span>${CH[c].r}</span></a>`).join('')}<a href="#home" data-goto="p-stelle" style="opacity:.6"><span class="pt cS" style="display:grid;place-items:center;background:rgba(255,255,255,.03);border:1px dashed var(--line2);color:var(--gold);font-size:22px">✦</span><b>La tua</b><span style="color:var(--mute)">accendila</span></a></div>
+  ${open ? `<div class="k" style="margin-top:70px">Giocate aperte stanotte</div><div class="topics">${open}</div>` : ''}</div></section>`;
+ setW(k); return true;
+}
+
+/* ===================== PAGINA DI SEZIONE ===================== */
+function renderSezione(id) {
+ const s = S[id]; if (!s) return false; const L = CL[s.w], wk = s.w;
+ const pool = POOL[wk] || POOL.soglia, chars = Object.keys(CH).filter(c => wk === 'soglia' || CH[c].w === wk);
+ const rows = [];
+ if (id === '65123166') rows.push({ t: 'Una stella caduta a Velaris', tg: 'Varco', d: TOPIC.sub, who: TOPIC.order, turn: 'elowen', me: 1, r: 3, last: '12 min', go: '#giocata' });
+ if (id === '65123184') VARCHI.filter(v => !v.c).forEach((v, i) => rows.push({ t: v.t, tg: 'Varco', d: v.d, who: v.who, turn: v.who[0], me: i === 0, r: 3 + i * 4, last: ['12 min', 'ieri', '6 ore'][i], go: i === 0 ? '#giocata' : null }));
+ else if (id === '65123185') rows.push({ t: 'La notte dell’Incrinatura', tg: 'Evento', d: 'Tutti e tre i cieli · guidato dallo staff · III di VII', who: ['ysolde', 'dante', 'caspian'], turn: 'ysolde', r: 14, last: '3 ore' });
+ else pool.forEach((p, i) => { const who = [chars[i % chars.length], chars[(i + 1) % chars.length]]; const closed = /^Chiusa/.test(p[1]); rows.push({ t: p[0], d: p[1], who, turn: closed || wk === 'soglia' ? null : who[i % 2], closed, r: 4 + i * 5, last: ['3 ore', 'ieri', '2 giorni', 'la scorsa settimana'][i] }); });
+ const crumbW = s.w !== 'soglia' ? `<a href="#cielo/${s.w}">${W[s.w].n}</a><i>✦</i>` : '';
+ $('#v-sezione').innerHTML = `<header class="shead ${L}">${ph(s.img, 1800)}<div><div class="crumbs"><a href="#home">Tre Cieli</a><i>✦</i>${crumbW}<span>${s.n}</span></div><h1>${s.n}</h1><p>${s.d}</p>${s.pl ? `<div class="pl">${s.pl}</div>` : ''}<p style="font-size:16px;color:var(--mute);margin-top:10px">“${s.q}”</p></div></header>
+  <section class="${L}" style="padding:0 6vw 120px"><div class="wrap"><div class="tools"><span class="tiny"><b>${rows.length}</b> giocate · ✦ acceso = tocca a te</span><div class="ctas"><a class="btn gh" href="#">Segna come letta</a><a class="btn" href="#"><span class="st">✦</span> ${s.w === 'soglia' ? 'Nuova discussione' : 'Nuova giocata'}</a></div></div>
+  <div class="topics">${rows.map(r => `<a class="topic ${L}${r.me ? ' me' : ''}${r.closed ? ' closed' : ''}" href="${r.go || '#giocata'}"><span class="ic">${r.closed ? '◦' : '✦'}</span><div><h3>${r.t}${r.tg ? `<span class="tg g">${r.tg}</span>` : ''}${r.closed ? '<span class="tg">Chiusa</span>' : ''}</h3><p>${r.d}</p></div><div class="who">${r.who.map(k => pt(k, 80)).join('')}</div><div class="tn"><b>${r.r}</b>risposte</div><div class="tn">${r.turn ? `${r.me ? '<em>tocca a te</em>' : 'tocca a ' + CH[r.turn].n.split(' ')[0]}<br>` : ''}${r.last} fa</div></a>`).join('')}</div></div></section>`;
+ setW(s.w); return true;
+}
+
+/* ===================== LA GIOCATA ===================== */
+function renderGiocata() {
+ const T = TOPIC, L = CL[T.w], s = S[T.s];
+ let posts = '', prevW = null;
+ T.posts.forEach(p => {
+  const c = CH[p.c];
+  if (prevW && prevW !== c.w) posts += `<div class="post-sep">${c.w === T.w ? 'di nuovo sotto il cielo di ' + W[T.w].n : 'dall’altra parte del velo'}</div>`; prevW = c.w;
+  posts += `<article class="post ${CL[c.w]}" id="post-${p.n}"><div class="who2"><div class="frame">${pt(p.c, 420)}${sp}</div><h3><a href="#stella/${p.c}">${c.n}</a></h3><i>${c.ep}</i><div class="tiny">${c.r}</div><div class="pl2">${W[c.w].n} · ${S[c.s].n}<br>giocata da <b>${c.p}</b> · ${c.msg} messaggi</div></div>
+   <div class="txt"><div class="ph2"><span><em>✦</em> ${T.quando} · messaggio ${p.n}</span><span>${p.at}</span></div>${p.loc ? `<div class="loc">${p.loc}</div>` : ''}${p.p.map(x => `<p>${x}</p>`).join('')}</div></article>`;
+ });
+ $('#v-giocata').innerHTML = `<header class="thead ${L}"><div class="crumbs" style="justify-content:center"><a href="#home">Tre Cieli</a><i>✦</i><a href="#cielo/${T.w}">${W[T.w].n}</a><i>✦</i><a href="#sezione/${T.s}">${s.n}</a></div><div class="k">Varco aperto · Ataraxia e Midgard</div><h1>${T.t}</h1><p class="lede">${T.sub}</p>
+  <div class="tmeta"><div><b>Luogo</b><span>${T.luogo}</span></div><div><b>Quando</b><span>${T.quando}</span></div><div><b>Ordine dei turni</b><span class="order">${T.order.map(k => pt(k, 80, k === T.now ? 'now' : '')).join('<i>›</i>')}</span></div><div><b>Tocca a</b><span style="color:var(--A)">Elowen · a te</span></div></div>
+  <div class="ctas" style="margin-top:26px"><button class="btn gh cbtn" type="button" id="cbtn">🕯 Lume di candela</button><a class="btn gh" href="#">Segui la giocata</a><a class="btn" href="#rispondi" data-goto="rispondi"><span class="st">✦</span> Rispondi</a></div></header>
+  <div class="posts">${posts}
+  <div class="reply cA" id="rispondi"><div class="who2"><div class="tiny" style="margin-bottom:12px">Rispondi come</div><div class="chars">${['elowen', 'selene', 'isolde'].map((k, i) => `<a href="#" class="${CL[CH[k].w]}${i === 0 ? ' on' : ''}" data-as="${k}">${pt(k, 140)}${CH[k].n.split(' ')[0]}</a>`).join('')}</div><div class="tiny" style="color:var(--dim)">una stella per cielo</div></div>
+   <div><textarea placeholder="La notte aspetta il tuo turno, Elowen…"></textarea><div class="acts"><span class="tiny">Il prossimo turno passerà a Selene</span><div class="ctas"><button class="btn gh" type="button">Anteprima</button><button class="btn" type="button" id="send"><span class="st">✦</span> Invia</button></div></div></div></div></div><div style="height:120px"></div>`;
+ const cb = $('#cbtn'); cb.addEventListener('click', () => { const on = document.body.classList.toggle('candle-on'); cb.classList.toggle('on', on); toast(on ? 'Lume di candela acceso: leggi solo dove guardi.' : 'Candela spenta.'); });
+ $$('.reply .chars a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); $$('.reply .chars a').forEach(x => x.classList.toggle('on', x === a)); const k = a.dataset.as, c = CH[k]; const r = $('.reply'); r.className = 'reply ' + CL[c.w]; $('.reply textarea').placeholder = `La notte aspetta il tuo turno, ${c.n.split(' ')[0]}…`; }));
+ $('#send').addEventListener('click', () => { Sky.launch(true); toast('Messaggio inviato oltre il velo. Il turno passa a <b>Selene</b>.'); });
+ setW(T.w); return true;
+}
+
+/* ===================== LA SCHEDA (STELLA) ===================== */
+function seal(c) {
+ let pts = ''; for (let i = 0; i < 48; i++) { const a = i / 48 * Math.PI * 2, r = 56 + (i % 2 ? 2.6 : -1.2) + Math.sin(i * 1.7) * 1.4; pts += `${60 + Math.cos(a) * r},${60 + Math.sin(a) * r} `; }
+ return `<svg class="seal" viewBox="0 0 120 120"><defs><radialGradient id="wax" cx=".38" cy=".32"><stop offset="0" style="stop-color:color-mix(in srgb, var(--c) 70%, #fff)"/><stop offset=".55" style="stop-color:var(--c2)"/><stop offset="1" style="stop-color:color-mix(in srgb, var(--c2) 55%, #000)"/></radialGradient><path id="sealp" d="M60 60 m-36 0 a36 36 0 1 1 72 0 a36 36 0 1 1 -72 0"/></defs>
+  <polygon points="${pts}" fill="url(#wax)"/><circle cx="60" cy="60" r="44" fill="none" stroke="rgba(0,0,0,.35)" stroke-width="1.5"/><circle cx="60" cy="60" r="43" fill="none" stroke="rgba(255,255,255,.18)" stroke-width=".8"/>
+  <text style="font:600 7.4px var(--fu);letter-spacing:2.6px;fill:rgba(255,255,255,.75);text-transform:uppercase"><textPath href="#sealp">approvata dal velo ✦ approvata dal velo ✦</textPath></text>
+  <g fill="none" stroke="rgba(255,255,255,.8)" stroke-width="1.2"><circle cx="54" cy="64" r="11"/><circle cx="60" cy="54" r="11"/><circle cx="66" cy="64" r="11"/></g></svg>`;
+}
+function constellation(k) {
+ let h = 0; for (const ch of k) h = (h * 31 + ch.charCodeAt(0)) >>> 0; const rnd = () => (h = (h * 1103515245 + 12345) >>> 0) / 4294967296;
+ const P = Array.from({ length: 7 }, (_, i) => [30 + i * 40 + rnd() * 20, 30 + rnd() * 110]);
+ const d = 'M' + P.map(p => p.map(v => v.toFixed(1)).join(' ')).join(' L') + ` M${P[2][0].toFixed(1)} ${P[2][1].toFixed(1)} L${P[5][0].toFixed(1)} ${(P[5][1] * .6 + 20).toFixed(1)}`;
+ return `<svg viewBox="0 0 330 170"><path d="${d}" fill="none" stroke-width="1" opacity=".7" style="stroke:var(--c);filter:drop-shadow(0 0 3px var(--c))"/>${P.map((p, i) => `<circle cx="${p[0]}" cy="${p[1]}" r="${i % 3 ? 2 : 3.3}" fill="#fffaf0" style="filter:drop-shadow(0 0 4px var(--c))"/>`).join('')}<circle cx="${P[5][0]}" cy="${P[5][1] * .6 + 20}" r="1.8" fill="#fffaf0"/></svg>`;
+}
+const DETAIL = {
+ elowen: {
+  q: 'Mi hanno rifatta immortale senza chiedermelo. Il minimo che possa fare è vivere come voglio.',
+  facts: [['Mondo', 'Ataraxia'], ['Corte', 'della Notte'], ['Razza', 'Fae Suprema, Fatta'], ['Età', '24 anni, 2 da fae'], ['Dono', 'Fili di stelle'], ['Temperamento', 'Ribelle']],
+  aspetto: ['Capelli scuri che non riesce mai a tenere legati, occhi grigi che alla luce delle stelle diventano quasi argento. Le orecchie a punta sono ancora una novità: le tocca quando è nervosa, come a controllare che siano davvero sue.', 'Veste di nero perché a Velaris lo fanno tutti, ma tiene in tasca un nastro azzurro della sua vita di prima.'],
+  carattere: ['Testarda, gentile con chi non lo merita, pessima a obbedire. Ha imparato a sopravvivere prima di imparare a vivere, e si vede: conta le uscite di ogni stanza, non spreca mai il cibo, non si fida delle promesse dette ad alta voce.', 'Ma quando ride lo fa con tutta se stessa, e a Velaris ha scoperto di saperlo ancora fare.'],
+  storia: ['Era una cacciatrice nelle terre mortali, oltre il Muro, quando una magia che non aveva chiesto l’ha strappata alla morte e l’ha rifatta immortale. Nessuno le ha mai spiegato il perché.', 'La Corte della Notte l’ha accolta come si accoglie una lama trovata per strada: con gratitudine e con sospetto. Da quando il velo si è incrinato, Elowen sente le crepe come si sente un temporale in arrivo.', 'E la notte in cui una stella è caduta nel fiume di Velaris, è stata la prima ad arrivare sulla riva.'],
+  doni: [['Fili di stelle', 'Vede i legami tra le persone come fili di luce. Non sempre vorrebbe.'], ['Orecchio del velo', 'Sente le crepe del velo prima che si aprano, come un ronzio dietro i denti.'], ['Cuore mortale', 'Ricorda la fame, il freddo e la paura. I fae nati tali non lo capiscono, e la sottovalutano.']],
+  mood: ['1698678518432-bac8d6ef5746', '1770718537227-f52ca0b26919', '1722244811564-8dccdd934b89', '1559833656-6c2256504176', '1783545379923-27a7c9093454', '1726711340790-ccaa3ae7e0c9']
+ }
+};
+function renderStella(k) {
+ const c = CH[k]; if (!c) return false; const L = CL[c.w], D = DETAIL[k] || {};
+ const facts = D.facts || [['Mondo', W[c.w].n], ['Luogo', S[c.s].n], ['Razza', c.r], ['Età', 'da scrivere'], ['Dono', 'in arrivo col sistema'], ['Giocata da', c.p]];
+ const bonds = BONDS.filter(b => b[0] === k || b[1] === k).map(b => { const o = b[0] === k ? b[1] : b[0]; return `<a class="bond-c ${CL[CH[o].w]}" href="#stella/${o}">${pt(o, 140)}<div><b>${CH[o].n}</b><span>${BOND_LBL[b[2]]} · ${b[3]}</span><p>${CH[o].ep}</p></div></a>`; }).join('');
+ const P = a => (a || [c.bio, 'Il resto della scheda verrà scritto dal suo giocatore.']).map(x => `<p>${x}</p>`).join('');
+ const gifts = (D.doni || [['In arrivo', 'Doni e poteri saranno definiti con il sistema di gioco.']]).map(g => `<div class="gift"><b>${g[0]}</b><span>${g[1]}</span></div>`).join('');
+ const mood = (D.mood || [S[c.s].img, W[c.w].img, c.img, S[c.s].img, W[c.w].img, c.img]).map(id => ph(id, 600)).join('');
+ const games = Object.entries(LAST).filter(([, l]) => l[1] === k).map(([id, l]) => `<a class="topic ${L}" href="${id === '65123166' ? '#giocata' : '#sezione/' + id}"><span class="ic">✦</span><div><h3>${l[0]}</h3><p>${S[id].n}</p></div><div class="who">${pt(k, 80)}</div><div class="tn"><b>${cnt(id).g + 2}</b>risposte</div><div class="tn">${l[2]} fa</div></a>`).join('') || (k === 'elowen' || k === 'selene' ? '' : '<p class="tiny">Nessuna giocata aperta.</p>');
+ const g2 = (k === 'elowen' || k === 'selene') ? `<a class="topic ${L} me" href="#giocata"><span class="ic">✦</span><div><h3>Una stella caduta a Velaris<span class="tg g">Varco</span></h3><p>Corte della Notte · tocca a Elowen</p></div><div class="who">${TOPIC.order.map(o => pt(o, 80)).join('')}</div><div class="tn"><b>3</b>risposte</div><div class="tn">12 min fa</div></a>` : '';
+ $('#v-stella').innerHTML = `<div class="sheet ${L}"><div class="crumbs"><a href="#home">Tre Cieli</a><i>✦</i><a href="#sezione/65116527">Schedario</a><i>✦</i><span>${c.n}</span></div>
+  <div class="shero"><div class="frame">${pt(k, 700)}${sp}</div>
+   <div><div class="k">${W[c.w].n} · ${S[c.s].n}</div><h1>${c.n}</h1><div class="ep">${c.ep}</div><div class="chips"><span class="c">${W[c.w].n}</span><span>${c.r}</span><span>giocata da ${c.p}</span><span>${c.msg} messaggi</span></div>
+    <div class="quote">${D.q || c.bio}</div><div class="ctas" style="justify-content:flex-start;margin-top:26px"><a class="btn" href="#"><span class="st">✦</span> Proponi un legame</a><a class="btn gh" href="#">Messaggio a ${c.p}</a></div></div>
+   <div><dl class="dl2">${facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('')}</dl><div class="constel">${constellation(k)}<div class="tiny">La costellazione di ${c.n.split(' ')[0]}</div></div>${seal(c)}</div></div>
+  <div class="tabs" role="tablist">${['Aspetto', 'Carattere', 'Storia', 'Doni', 'Legami', 'Moodboard', 'Giocate'].map((t, i) => `<button class="${i ? '' : 'on'}" data-t="${i}" type="button">${t}</button>`).join('')}</div>
+  <div class="tabp on"><div class="cols"><div>${P(D.aspetto)}</div><div class="ph" style="height:360px;border-radius:999px 999px 18px 18px">${`<img src="${U(c.img, 600)}" alt="" loading="lazy">`}</div></div></div>
+  <div class="tabp"><div class="cols"><div>${P(D.carattere)}</div><div class="gifts">${(D.facts ? [['Ama', 'le notti limpide, il pane caldo, chi non le chiede scusa'], ['Odia', 'le promesse, le gabbie, il suono dei patti'], ['Teme', 'di svegliarsi di nuovo umana']] : [['Ama', '—'], ['Odia', '—'], ['Teme', '—']]).map(g => `<div class="gift"><b>${g[0]}</b><span>${g[1]}</span></div>`).join('')}</div></div></div>
+  <div class="tabp"><div class="cols"><div>${P(D.storia)}</div><div></div></div></div>
+  <div class="tabp"><div class="gifts" style="max-width:760px">${gifts}<p class="tiny" style="margin-top:8px">Statistiche e tiri arriveranno con il sistema di gioco.</p></div></div>
+  <div class="tabp"><div class="bonds">${bonds}</div></div>
+  <div class="tabp"><div class="mood">${mood}</div></div>
+  <div class="tabp"><div class="topics">${g2}${games}</div></div></div>`;
+ $$('#v-stella .tabs button').forEach(b => b.addEventListener('click', () => { $$('#v-stella .tabs button').forEach(x => x.classList.toggle('on', x === b)); $$('#v-stella .tabp').forEach((p, i) => p.classList.toggle('on', i == b.dataset.t)); }));
+ setTimeout(() => { const s = $('#v-stella .seal'); s && s.classList.add('in'); }, 50);
+ setW(c.w); return true;
+}
+
+/* ===================== GUIDA ===================== */
+function renderGuida() {
+ const CHs = [
+  ['g-velo', 'I', 'Il velo', 'cS', `<h2>Il <em>velo</em></h2><p>Per millenni i tre mondi hanno girato ciascuno sotto il proprio cielo, ignari l’uno dell’altro: le stelle sopra le corti di Ataraxia, la luna crescente sopra Lunathion, i fuochi di veglia sui regni di Iphraxia. Tra loro c’era il velo, sottile come seta e più antico di qualsiasi re.</p><p>Un anno fa, in una notte che ogni mondo ricorda in modo diverso, il velo si è incrinato. Da allora si aprono i Varchi: fessure di luce che uniscono per un’ora, o per una vita, due cieli che non avrebbero mai dovuto toccarsi. C’è chi attraversa per scelta, chi per sbaglio, e chi viene trascinato dall’altra parte.</p>${ph('1770718537227-f52ca0b26919', 1200)}<p>Tre Cieli è un GDR play by forum ispirato al Maasverse. I mondi sono riconoscibili, ma l’era è nostra: nessun personaggio canon, nessuna trama già scritta. Solo i mondi, le loro regole e le storie che porterete voi.</p><div class="box3"><div><b>Si gioca</b><p>Personaggi originali, in uno dei tre mondi o tra di essi.</p></div><div><b>Il tono</b><p>Romantico, misterioso, a tratti crudele. Come le fiabe vere.</p></div><div><b>Il ritmo</b><p>Nessun obbligo di frequenza: si scrive a turno, con calma.</p></div></div>`],
+  ...['ataraxia', 'midgard', 'iphraxia'].map((k, i) => ['g-' + k, ['II', 'III', 'IV'][i], W[k].n, CL[k], `<h2><em>${W[k].n}</em></h2><div class="tiny" style="color:var(--c);margin:-10px 0 22px">${W[k].land}</div><p>${W[k].lo}</p>${ph(W[k].img, 1200)}<div class="box3"><div><b>Il cielo</b><p>${W[k].sky}</p></div><div><b>Chi ci vive</b><p>${W[k].who}</p></div><div><b>Cosa si cerca</b><p>${W[k].seek}</p></div></div><p style="margin-top:28px"><a class="lk" href="#cielo/${k}">Vai al cielo di ${W[k].n} →</a></p>`]),
+  ['g-soglia', 'V', 'La Soglia e i Varchi', 'cS', `<h2>La Soglia e i <em>Varchi</em></h2><p>Un personaggio può lasciare il proprio cielo solo attraverso un Varco: aperto in gioco, da una giocata nella sezione dedicata, oppure dallo staff durante un evento. Nessuno sceglie dove porta un Varco. Si sceglie solo se attraversarlo.</p><p>Sotto un cielo straniero i poteri rispondono in modo diverso: più deboli, più forti, a volte sbagliati. E chi resta troppo a lungo dall’altra parte torna cambiato, con qualcosa addosso che il suo mondo non riconosce.</p><div class="box3"><div><b>Lo stato del velo</b><p>Un contatore di sette incrinature, segnato dallo staff man mano che la trama avanza.</p></div><div><b>Gli eventi</b><p>Le notti in cui il velo si assottiglia: aperte a tutti e tre i cieli.</p></div><div><b>I legami</b><p>Le linee dorate sulla mappa delle stelle: legami nati oltre il velo.</p></div></div>`],
+  ['g-gioco', 'VI', 'Come si gioca', 'cS', `<h2>Come si <em>gioca</em></h2><p>Sei passi, dalla prima parola alla prima giocata.</p><ol class="steps"><li><div><b>Presentati</b><span>Due righe su chi c’è dietro alla stella, nella sezione Presentazioni.</span></div></li><li><div><b>Prenota un volto</b><span>Nei Prestavolti, prima di scrivere la scheda.</span></div></li><li><div><b>Scrivi la scheda</b><span>Aspetto, carattere, storia, doni e legami. La moodboard è facoltativa ma fa sempre piacere.</span></div></li><li><div><b>Aspetta il sigillo</b><span>Lo staff legge, chiede, approva. La scheda riceve il sigillo e la tua stella si accende sulla mappa.</span></div></li><li><div><b>Apri o raggiungi una giocata</b><span>In uno dei luoghi del tuo cielo, oppure in un Varco.</span></div></li><li><div><b>Rispetta il turno</b><span>Si scrive nell’ordine dei turni. Quando tocca a te, la tua stella si accende in basso a destra.</span></div></li></ol>`],
+  ['g-regole', 'VII', 'Regole in breve', 'cS', `<h2>Regole in <em>breve</em></h2><ol class="steps"><li><div><b>Una stella per cielo</b><span>Fino a tre personaggi per account, al massimo uno per mondo.</span></div></li><li><div><b>Rating 16+</b><span>Violenza e romanticismo sì, con giudizio e con gli avvisi giusti.</span></div></li><li><div><b>Niente powerplay</b><span>I personaggi degli altri si muovono solo con il permesso di chi li gioca.</span></div></li><li><div><b>Il sistema di gioco</b><span>In arrivo: statistiche, doni e tiri avranno la loro pagina.</span></div></li></ol>`]
+ ];
+ $('#v-guida').innerHTML = `<div class="guide"><nav class="toc"><div class="k">La guida</div>${CHs.map(c => `<a href="#" data-ch="${c[0]}"><i>${c[1]}</i>${c[2]}</a>`).join('')}</nav><div>${CHs.map(c => `<section class="ch ${c[3]}" id="${c[0]}" data-w="${c[0] === 'g-ataraxia' ? 'ataraxia' : c[0] === 'g-midgard' ? 'midgard' : c[0] === 'g-iphraxia' ? 'iphraxia' : 'soglia'}">${c[4]}</section>`).join('')}</div></div>`;
+ const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { setW(e.target.dataset.w); $$('.toc a').forEach(a => a.classList.toggle('on', a.dataset.ch === e.target.id)); } }), { rootMargin: '-40% 0px -55% 0px' });
+ $$('#v-guida .ch').forEach(s => io.observe(s));
+ $$('#v-guida .toc a').forEach(a => a.addEventListener('click', e => { e.preventDefault(); document.getElementById(a.dataset.ch).scrollIntoView({ behavior: 'smooth' }); }));
+ setW('soglia'); return true;
+}
+
+/* ===================== FINESTRE A COMPARSA ===================== */
+function pops() {
+ $('#pop-cerca').innerHTML = `<h4>Cerca tra i tre cieli <small>Ctrl K</small></h4><input placeholder="Un nome, un luogo, una giocata…"><div class="hint">Suggeriti</div>${[['elowen', 'Elowen Vael', 'scheda · Ataraxia'], ['selene', 'Selene Arcieri', 'scheda · Midgard']].map(r => `<a class="row ${CL[CH[r[0]].w]}" href="#stella/${r[0]}">${pt(r[0], 80)}<div><b>${r[1]}</b><span>${r[2]}</span></div></a>`).join('')}<a class="row cS" href="#giocata"><span class="dot">✦</span><div><b>Una stella caduta a Velaris</b><span>giocata · Corte della Notte</span></div></a><a class="row cS" href="#guida"><span class="dot">✦</span><div><b>La guida</b><span>il velo, i tre cieli, le regole</span></div></a>`;
+ $('#pop-sussurri').innerHTML = `<h4>Sussurri <small>la tagboard</small></h4><div class="wh"><p class="cM"><b>Lark</b>Qualcuno per una giocata a Lunathion stanotte? Selene ha bisogno di un passaggio 🌙</p><p class="cI"><b>Nox</b>Corvin è libero. Corvin è sempre libero, purtroppo.</p><p class="cA"><b>Vesper</b>Avete visto la terza incrinatura? Sto ancora piangendo</p><p class="me"><b>Skylark</b>Stanotte esce il nuovo evento ✦</p></div><input placeholder="Sussurra qualcosa…">`;
+ $('#pop-messaggi').innerHTML = `<h4>Messaggi <small>2 non letti</small></h4>${[['caspian', 'Vesper', 'Per il legame Caspian–Elowen: ci sto. Debito di sangue mi piace un sacco.'], ['selene', 'Lark', 'Ho letto il tuo turno. La scarpa persa mi ha ucciso.'], ['kaeryn', 'Corvo', 'Turno fatto, a te! Kaeryn è già geloso.']].map(m => `<a class="row ${CL[CH[m[0]].w]}" href="#">${pt(m[0], 80)}<div><b>${m[1]}</b><span>${m[2]}</span></div></a>`).join('')}<div class="menu"><a href="#">Tutti i messaggi <span>→</span></a></div>`;
+ $('#pop-notifiche').innerHTML = `<h4>Notifiche <small>stanotte</small></h4><a class="row cA" href="#giocata"><span class="dot">✦</span><div><b>Tocca a te</b><span>Kaeryn ha risposto in <em>Una stella caduta a Velaris</em></span></div></a><a class="row cA" href="#stella/elowen"><span class="dot">⟡</span><div><b>Nuovo legame</b><span>Vesper ha accettato: Elowen e Caspian, <em>rivali</em></span></div></a><a class="row cS" href="#sezione/65123185"><span class="dot">◈</span><div><b>Il velo si incrina</b><span>Evento: <em>La notte dell’Incrinatura</em> · III di VII</span></div></a><a class="row cI" href="#stella/isolde"><span class="dot">✧</span><div><b>Sigillo</b><span>La scheda di <em>Isolde Varenne</em> è stata approvata</span></div></a>`;
+ $('#pop-account').innerHTML = `<h4>Gioca come <small>Skylark</small></h4><div class="chars">${['elowen', 'selene', 'isolde'].map((k, i) => `<a href="#stella/${k}" class="${CL[CH[k].w]}${i ? '' : ' on'}">${pt(k, 140)}${CH[k].n.split(' ')[0]}</a>`).join('')}</div><div class="menu"><a href="#stella/elowen">La mia scheda <span>→</span></a><a href="#sezione/65123166">Le mie giocate <span>3</span></a><a href="#">Profilo utente <span>→</span></a><a href="#">Impostazioni <span>→</span></a><a href="#">Amministrazione <span>→</span></a><a href="#">Esci <span>✦</span></a></div>`;
+ const close = () => { $$('.pop').forEach(p => p.classList.remove('show')); $$('.ib').forEach(b => b.classList.remove('open')); };
+ $$('.ib').forEach(b => b.addEventListener('click', e => { e.stopPropagation(); const p = $('#pop-' + b.dataset.pop), was = p.classList.contains('show'); close(); if (!was) { p.classList.add('show'); b.classList.add('open'); const i = $('input', p); if (i) setTimeout(() => i.focus(), 60); } }));
+ document.addEventListener('click', e => { if (!e.target.closest('.pop')) close(); });
+ $$('.pop').forEach(p => p.addEventListener('click', e => { if (e.target.closest('a[href^="#"]')) close(); }));
+ addEventListener('keydown', e => { if (e.key === 'Escape') close(); if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); $('[data-pop=cerca]').click(); } });
+ $('#proto button').addEventListener('click', e => { e.stopPropagation(); $('#proto').classList.toggle('open'); });
+ document.addEventListener('click', () => $('#proto').classList.remove('open'));
+}
+
+/* ---------- almanacco ---------- */
+function almanac() {
+ const draw = () => { const d = new Date(), p = moonPhase(d); $('#alm').innerHTML = `${moonSVG(p, 16)}<b>${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</b><i>✦</i><span>${moonTxt(p)}</span><i class="x">✦</i><span class="x">velo III di VII</span><i class="x">✦</i><span class="x">3 varchi aperti</span>`; };
+ draw(); setInterval(draw, 20000);
+ $('#turnchip').innerHTML = `${pt('elowen', 80)}<span>Tocca a te ✦ <em>Una stella caduta a Velaris</em></span>`;
+}
+
+/* ===================== ROUTER ===================== */
+const views = { home: () => true, cielo: renderCielo, sezione: renderSezione, giocata: renderGiocata, stella: renderStella, guida: renderGuida, perso: () => { setW('soglia'); return true; } };
+function route() {
+ const h = decodeURIComponent(location.hash.slice(1)) || 'home'; let [v, arg] = h.split('/');
+ if (!views[v]) v = 'perso';
+ let ok = views[v](arg); if (!ok) v = 'perso';
+ $$('.view').forEach(s => s.classList.toggle('on', s.dataset.view === v));
+ document.body.className = document.body.className.replace(/\bv-\S+/g, '').trim() + ' v-' + v;
+ if (v !== 'giocata') document.body.classList.remove('candle-on');
+ $$('nav.mn a').forEach(a => a.classList.toggle('on', a.dataset.nav === (v === 'cielo' ? arg : v === 'home' ? 'home' : v)));
+ if (v === 'home') setW(curW);
+ if (!pendingGoto) scrollTo({ top: 0, behavior: 'instant' });
+ reveal($(`.view[data-view="${v}"]`));
+ if (pendingGoto) { const t = pendingGoto; pendingGoto = null; setTimeout(() => { const el = document.getElementById(t); el && el.scrollIntoView({ behavior: 'smooth' }); }, 80); }
+}
+let pendingGoto = null;
+document.addEventListener('click', e => {
+ const a = e.target.closest('[data-goto]'); if (!a) return; e.preventDefault(); const t = a.dataset.goto, el = document.getElementById(t);
+ if (el && el.offsetParent !== null) el.scrollIntoView({ behavior: 'smooth' }); else { pendingGoto = t; const was = location.hash; if (was === '' || was === '#home') route(); else location.hash = '#home'; }
+});
+addEventListener('hashchange', route);
+document.addEventListener('click', e => { const a = e.target.closest('a[href="#"]'); if (a && !a.dataset.goto && !a.dataset.ch && !a.closest('.toc')) { e.preventDefault(); toast('Nel prototipo questo pulsante non porta ancora da nessuna parte.'); } });
+
+/* avvio */
+arches(); tonight(); doors(); worldPlates(); shards(); venn(); starmap(); state(); rail(); homeObserver(); pops(); almanac();
+route();
+})();
+</script>
+</body>
+</html>
