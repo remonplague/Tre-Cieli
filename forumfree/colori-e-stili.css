@@ -27,7 +27,12 @@ html:not(.tc-on) .menuwrap > ul.left > li:nth-child(2) > a{--i:url('https://cdn.
 html:not(.tc-on) .menuwrap > ul.left > li:nth-child(3) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-discussioni.svg')}
 html:not(.tc-on) .menuwrap > ul.left > li:nth-child(4) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-notifiche.svg')}
 html:not(.tc-on) .menuwrap > ul.left > li:nth-child(5) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@ff42ff4c46d9109cc344c6bb4d109850854e6017/forumfree/icona-amministrazione.svg')}
-html:not(.tc-on) .menuwrap > ul.right{display:none}
+/* la colonna destra e' di ForumFree (crea forum, altri forum, RSS, utenti, aiuto): ForumFree non permette di nasconderla, quindi ha le sue icone */
+html:not(.tc-on) .menuwrap > ul.right > li:not(.menu) > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@a435d4d02c853f065fd8a7d9a9e9feb108cd13fb/forumfree/icona-crea.svg')}
+html:not(.tc-on) .menuwrap > ul.right > li.menu > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@a435d4d02c853f065fd8a7d9a9e9feb108cd13fb/forumfree/icona-forumfree.svg')}
+html:not(.tc-on) .menuwrap > ul.right > li.rss > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@a435d4d02c853f065fd8a7d9a9e9feb108cd13fb/forumfree/icona-rss.svg')}
+html:not(.tc-on) .menuwrap > ul.right > li > a[href*="act=Members"]{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@a435d4d02c853f065fd8a7d9a9e9feb108cd13fb/forumfree/icona-utenti.svg')}
+html:not(.tc-on) .menuwrap > ul.right > li.help > a{--i:url('https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@a435d4d02c853f065fd8a7d9a9e9feb108cd13fb/forumfree/icona-aiuto.svg')}
 html:not(.tc-on) .menuwrap > ul > li > ul{display:none; position:absolute; z-index:5; top:48px; right:0; min-width:240px; padding:10px; box-sizing:border-box; background:rgba(11,11,16,.97); border:1px solid var(--tc-line2); border-radius:20px; box-shadow:0 34px 90px rgba(0,0,0,.65)}
 html:not(.tc-on) .menuwrap > ul > li:hover > ul, html:not(.tc-on) .menuwrap > ul > li:focus-within > ul{display:block}
 html:not(.tc-on) .menuwrap > ul > li > ul::before{content:''; position:absolute; left:0; right:0; top:-12px; height:12px}
