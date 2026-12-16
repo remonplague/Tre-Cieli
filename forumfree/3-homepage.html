@@ -1,43 +1,60 @@
-<link rel="stylesheet" type="text/css" href="https://cdn.jsdelivr.net/gh/remonplague/Tre-Cieli@v4/tc-home.css">
-<!-- TRE CIELI - HOMEPAGE: l'arrivo sotto i tre archi e il cruscotto (il velo, aggiornamenti, ultime attivita', guida, staff). Lo stile sta in tc-home.css, gli script in tc.js (GitHub). -->
-<section class="tc-land" aria-label="Tre Cieli">
-<span class="tc-land-kick">gdr play by forum &middot; maasverse</span>
-<div class="tc-arches">
-<a class="tc-arch" href="#f65123166" style="--ag:rgba(143,132,216,.4);--ag2:rgba(143,132,216,.46)"><i style="background-image:url('https://images.unsplash.com/photo-1726711340790-ccaa3ae7e0c9?w=420&amp;q=60&amp;sat=-100&amp;auto=format&amp;fit=crop')"></i><b>ataraxia</b><small>le sette corti</small><span class="tc-spark l">&#10022;</span><span class="tc-spark r">&#10022;</span></a>
-<a class="tc-arch is-main" href="#f65123174" style="--ag:rgba(120,185,196,.42);--ag2:rgba(120,185,196,.48)"><i style="background-image:url('https://images.unsplash.com/photo-1558584402-61820fd81dec?w=560&amp;q=60&amp;sat=-100&amp;auto=format&amp;fit=crop')"></i><b>midgard</b><small>la luna crescente</small><span class="tc-spark l">&#10022;</span><span class="tc-spark r">&#10022;</span></a>
-<a class="tc-arch" href="#f65123179" style="--ag:rgba(211,154,92,.38);--ag2:rgba(211,154,92,.42)"><i style="background-image:url('https://images.unsplash.com/photo-1579515272228-47115b24824c?w=420&amp;q=60&amp;sat=-100&amp;auto=format&amp;fit=crop')"></i><b>iphraxia</b><small>ferro, vetro e fuoco</small><span class="tc-spark l">&#10022;</span><span class="tc-spark r">&#10022;</span></a>
+<!-- TRE CIELI - HOMEPAGE. Qui lo staff scrive i contenuti della prima pagina: il motore li legge e li impagina, il riquadro resta invisibile.
+     Le sezioni, gli ultimi messaggi, i numeri, chi e' online e l'ultimo iscritto arrivano da soli dal forum.
+     data-velo        = quante incrinature ha il velo (da 0 a 7)
+     data-incrinatura = il testo di ogni incrinatura, nell'ordine (si legge passando sopra i frammenti)
+     data-stanotte    = cosa succede stanotte in un mondo (ataraxia, midgard, iphraxia): data-titolo, testo dentro
+     data-notizia     = una notizia dello staff: la data nell'attributo, il testo dentro
+     data-varco       = un punto acceso tra i cieli: AM (Ataraxia e Midgard), MI (Midgard e Iphraxia), AI (Ataraxia e Iphraxia), C (evento, al centro); data-titolo, data-chi (stelle), data-href (la giocata), testo dentro
+     data-stella      = una stella della mappa: data-nome, data-epiteto, data-mondo, data-sezione (id), data-razza, data-img (foto Unsplash o indirizzo), data-giocatore, data-x (0-1000), data-y (60-480), data-grandezza (5-7), data-href (la scheda), testo dentro
+     data-legame      = due stelle separate da virgola; data-tipo: amore, alleati, rivali, debito, varco; testo dentro
+     data-esempio     = una riga d'esempio per "Ultime dal velo", mostrata solo finche' il forum ha meno di tre giocate recenti
+     data-staff       = numero dell'account (MID) o nome; data-ruolo; data-img facoltativa
+     data-banner      = un bannerino 88x31 delle alleanze: indirizzo dell'immagine; data-href; data-titolo
+     Le stelle e i legami qui sotto sono d'esempio: si sostituiscono con quelli veri quando le schede vengono approvate. -->
+<div id="tc-cfg" hidden>
+<div data-velo="3"></div>
+<div data-incrinatura>I &#183; La notte dell&#8217;Incrinatura. Il velo si spezza nello stesso istante in tutti e tre i cieli, e per un&#8217;ora nessuna stella &#232; al suo posto.</div>
+<div data-incrinatura>II &#183; Il fiume di Velaris si ferma per un minuto intero. Nella Citt&#224; Vecchia, nello stesso minuto, tutte le insegne si spengono.</div>
+<div data-incrinatura>III &#183; Una stella cade su Velaris dal cielo di Midgard. Si chiama Selene, e ha perso una scarpa.</div>
+<div data-incrinatura>IV &#183; Non ancora. Lo staff lo scriver&#224; con voi.</div>
+<div data-incrinatura>V &#183; Non ancora.</div>
+<div data-incrinatura>VI &#183; Non ancora.</div>
+<div data-incrinatura>VII &#183; Quando il velo arriver&#224; qui, qualcosa attraverser&#224; per sempre.</div>
+<div data-stanotte="ataraxia" data-titolo="Stelle limpide">Una scia luminosa sopra Velaris: qualcuno l&#8217;ha vista cadere nel fiume.</div>
+<div data-stanotte="midgard" data-titolo="Pioggia rossa">Blackout nella Citt&#224; Vecchia. I corrieri non rispondono.</div>
+<div data-stanotte="iphraxia" data-titolo="Fuochi di veglia">Sulle torri di Orynth ardono di verde. Nessuno sa perch&#233;.</div>
+<div data-notizia="16 dicembre">Il velo si incrina ancora: &#232; aperto l&#8217;evento <i>La notte dell&#8217;Incrinatura</i>, in tutti e tre i cieli.</div>
+<div data-notizia="12 dicembre">Aperte le prenotazioni dei volti. Una stella per cielo: al massimo un personaggio per mondo.</div>
+<div data-varco="AM" data-titolo="Una stella caduta a Velaris" data-chi="elowen,selene,kaeryn" data-href="/?f=65123184">Ataraxia e Midgard &#183; aperto tre notti fa</div>
+<div data-varco="MI" data-titolo="Vetro e neon" data-chi="ilian,corvin" data-href="/?f=65123184">Midgard e Iphraxia &#183; aperto ieri</div>
+<div data-varco="AI" data-titolo="Foglie rosse sul Nord" data-chi="caspian,isolde" data-href="/?f=65123184">Ataraxia e Iphraxia &#183; aperto sei notti fa</div>
+<div data-varco="C" data-titolo="La notte dell&#8217;Incrinatura" data-chi="" data-href="/?f=65123185">Evento di trama &#183; tutti e tre i cieli &#183; guidato dallo staff</div>
+<div data-stella="elowen" data-nome="Elowen Vael" data-epiteto="la Fatta di Velaris" data-mondo="ataraxia" data-sezione="65123166" data-razza="Fae Suprema &#183; Fatta" data-img="1636075204407-b60d5ee00d44" data-giocatore="Skylark" data-x="190" data-y="250" data-grandezza="7" data-messaggi="214">Nata umana oltre il Muro, rifatta fae da una magia che nessuno le ha chiesto il permesso di usare.</div>
+<div data-stella="kaeryn" data-nome="Kaeryn Ashveil" data-epiteto="ali di cenere" data-mondo="ataraxia" data-sezione="65123166" data-razza="Guerriero alato" data-img="1589304380370-2f7f69da78b5" data-giocatore="Corvo" data-x="262" data-y="120" data-grandezza="5" data-messaggi="96">Addestra le reclute sui Monti Ramiel e non ha mai perso un duello. Tranne quelli che contano.</div>
+<div data-stella="caspian" data-nome="Caspian Thornvale" data-epiteto="l&#8217;erede delle foglie rosse" data-mondo="ataraxia" data-sezione="65123170" data-razza="Fae Supremo" data-img="1745957014356-a1e867ea303b" data-giocatore="Vesper" data-x="118" data-y="410" data-grandezza="5" data-messaggi="77">Terzo figlio di una casata che conta i figli come pedine. Sorride sempre, soprattutto quando mente.</div>
+<div data-stella="selene" data-nome="Selene Arcieri" data-epiteto="la stella caduta" data-mondo="midgard" data-sezione="65123174" data-razza="Nata dalle stelle &#183; mezza fae" data-img="1720389757972-5fdd2fdf723c" data-giocatore="Skylark" data-x="470" data-y="238" data-grandezza="7" data-messaggi="158">Corriera della Citt&#224; Vecchia, legge i tarocchi per arrotondare. La luce le sale sotto la pelle quando ha paura.</div>
+<div data-stella="ilian" data-nome="Ilian Vesper" data-epiteto="l&#8217;angelo che vende" data-mondo="midgard" data-sezione="65123176" data-razza="Angelo senza legione" data-img="1787045196044-a21278b7e503" data-giocatore="Moth" data-x="590" data-y="130" data-grandezza="5" data-messaggi="63">Ha venduto le piume una a una al Mercato della Carne. Gli restano le ali e pochi scrupoli.</div>
+<div data-stella="dante" data-nome="Dante Morrow" data-epiteto="il lupo senza branco" data-mondo="midgard" data-sezione="65123177" data-razza="Mutaforma &#183; lupo" data-img="1612537550127-24232ea565aa" data-giocatore="Nox" data-x="540" data-y="400" data-grandezza="5" data-messaggi="88">Cacciato dal branco del Bosco della Luna per una colpa che non ha commesso. O quasi.</div>
+<div data-stella="isolde" data-nome="Isolde Varenne" data-epiteto="l&#8217;ultima fiamma" data-mondo="iphraxia" data-sezione="65123180" data-razza="Erede del fuoco &#183; mezza fae" data-img="1636005811079-ea1b09d86e5a" data-giocatore="Skylark" data-x="800" data-y="246" data-grandezza="7" data-messaggi="131">Ultima di una casata del Nord che tutti credono estinta. Il fuoco le obbedisce, il resto meno.</div>
+<div data-stella="corvin" data-nome="Corvin Hale" data-epiteto="il coltello di Rifthold" data-mondo="iphraxia" data-sezione="65123179" data-razza="Assassino" data-img="1578176603894-57973e38890f" data-giocatore="Nox" data-x="868" data-y="402" data-grandezza="5" data-messaggi="74">Il miglior assassino di Rifthold, secondo lui. Il secondo migliore, secondo tutti gli altri.</div>
+<div data-stella="ysolde" data-nome="Ysolde Crowmere" data-epiteto="la strega dalle ali di ferro" data-mondo="iphraxia" data-sezione="65123183" data-razza="Strega" data-img="1648333675371-8fe250de4d33" data-giocatore="Vesper" data-x="905" data-y="140" data-grandezza="5" data-messaggi="52">Cavaliera di viverne di un clan che non perdona. Ha cent&#8217;anni e ne dimostra venti, finch&#233; non sorride.</div>
+<div data-legame="elowen,caspian" data-tipo="rivali">Debito di sangue</div>
+<div data-legame="elowen,kaeryn" data-tipo="alleati">Maestro d&#8217;armi</div>
+<div data-legame="elowen,selene" data-tipo="varco">La stella caduta</div>
+<div data-legame="selene,dante" data-tipo="amore">Un amore che non si dice</div>
+<div data-legame="selene,ilian" data-tipo="debito">Gli deve un favore</div>
+<div data-legame="dante,ilian" data-tipo="rivali">Vecchi conti</div>
+<div data-legame="isolde,corvin" data-tipo="alleati">Lama e fiamma</div>
+<div data-legame="isolde,ysolde" data-tipo="debito">Una promessa di sangue</div>
+<div data-legame="corvin,ysolde" data-tipo="rivali">Si sono gi&#224; incontrati</div>
+<div data-legame="caspian,isolde" data-tipo="varco">Foglie rosse sul Nord</div>
+<div data-legame="ilian,corvin" data-tipo="varco">Vetro e neon</div>
+<div data-legame="kaeryn,caspian" data-tipo="rivali">Non si sopportano</div>
+<div data-esempio="kaeryn" data-dove="Corte della Notte" data-quando="12 min">Una stella caduta a Velaris</div>
+<div data-esempio="corvin" data-dove="Adarlan" data-quando="40 min">Il coltello e il vetro</div>
+<div data-esempio="selene" data-dove="Citt&#224; Vecchia" data-quando="1 ora">La Torre, capovolta</div>
+<div data-esempio="caspian" data-dove="Corte d&#8217;Autunno" data-quando="3 ore">Il banchetto delle foglie rosse</div>
+<div data-esempio="ysolde" data-dove="Eventi di trama" data-quando="3 ore">La notte dell&#8217;Incrinatura</div>
+<div data-esempio="isolde" data-dove="Terrasen" data-quando="5 ore">Cenere su Orynth</div>
+<div data-staff="13171140" data-ruolo="Amministrazione"></div>
 </div>
-<h1 class="tc-land-title">tre cieli</h1>
-<p class="tc-land-sub">Tre mondi, un velo che si incrina.</p>
-<p class="tc-land-worlds">ataraxia<i>&#10022;</i>midgard<i>&#10022;</i>iphraxia</p>
-<a class="tc-land-cue" href="#tc-board">entra</a>
-</section>
-<div class="tc-strip">storia originale <i>&#10022;</i> personaggi originali <i>&#10022;</i> tre mondi <i>&#10022;</i> un solo velo</div>
-<section class="tc-dash" id="tc-board" aria-label="Benvenuto">
-<article class="tc-box tc-velo">
-<h3 class="tc-h">il velo</h3>
-<div class="tc-scroll">
-<p>Per millenni i tre mondi hanno girato ciascuno sotto il proprio cielo: le stelle sopra le Corti di Ataraxia, la luna crescente sopra Lunathion, il fuoco antico che veglia sui regni di Iphraxia.</p>
-<p>Poi, una notte, il velo tra loro si &egrave; incrinato. Varchi che si aprono senza preavviso, viaggiatori che non dovrebbero esistere, poteri che rispondono a un cielo straniero.</p>
-<p>Qui l&rsquo;era &egrave; nostra: nessun personaggio canon, nessuna trama gi&agrave; scritta. Solo i mondi, le loro regole e le storie che porterete voi.</p>
-</div>
-</article>
-<article class="tc-box tc-upd">
-<h3 class="tc-h">aggiornamenti</h3>
-<div class="tc-scroll">
-<a class="tc-u" href="/?f=65116515"><time>5 dic</time><b>Si alza il velo</b><span>Il forum apre i battenti: le sezioni di gioco dei tre mondi sono pronte.</span></a>
-<a class="tc-u" href="/?f=65116528"><time>5 dic</time><b>Lo Schedario &egrave; aperto</b><span>Prenota il volto in Prestavolti, poi scrivi la scheda.</span></a>
-<a class="tc-u" href="/?f=65123184"><time>5 dic</time><b>La Soglia</b><span>Le giocate tra i mondi: chi attraversa un varco, chi lo custodisce.</span></a>
-</div>
-</article>
-<div class="tc-box tc-live al-latest">
-<h3 class="tc-h">ultime attivit&agrave;</h3>
-<div class="wg-hub"></div>
-</div>
-<a class="tc-guide" href="/?f=65116515" aria-label="Guida al forum"><span class="tc-gw">guida</span><span class="tc-gb">conosci i tre cieli prima di attraversarli</span></a>
-<aside class="tc-box tc-staff">
-<h3 class="tc-h">staff</h3>
-<div class="tc-staff-list" data-auto="1"><span class="tc-mem"><span class="tc-pic">s</span><span class="tc-mem-t"><b>skylark</b><small>amministrazione</small></span></span></div>
-</aside>
-<nav class="tc-quick" aria-label="Collegamenti rapidi"><a href="/?f=65116514">Presentati</a><a href="/?f=65116529">Prestavolti</a><a href="/?f=65123165">Richieste e legami</a><a href="/?f=65123184">I Varchi</a><a href="/?f=65123185">Eventi di trama</a><a class="is-main" href="/?f=65116528">Crea la scheda</a></nav>
-</section>
