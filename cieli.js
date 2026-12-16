@@ -191,14 +191,21 @@ function pops() {
  const pc = $('#pop-cerca', root);
  pc.innerHTML = `<h4>Cerca tra i tre cieli <small>Ctrl K</small></h4><form id="tc-sf"><input name="q" placeholder="Un nome, un luogo, una giocata…" autocomplete="off"></form><div class="hint">Suggeriti</div><div id="tc-sres"></div>`;
  const res = $('#tc-sres', pc), inp = $('input', pc);
+ /* oltre a luoghi, stelle e guida, cerca tra i titoli delle discussioni (dall'API di ForumFree, tenuti 10 minuti) */
+ let TIDX = null;
+ const dec = x => { const t = d.createElement('textarea'); t.innerHTML = x || ''; return t.value; };
+ const loadT = () => { if (TIDX) return Promise.resolve(TIDX); const hit = store.get('tidx', 6e5); if (hit) return Promise.resolve(TIDX = hit);
+  return Promise.all(Object.keys(S).map(f => fetch('/api.php?f=' + f + '&cookie=1', { credentials: 'same-origin' }).then(r => r.json()).then(j => (j.threads || []).map(x => ({ t: dec(x.title), s: (worldOf(f) === 'soglia' ? 'discussione · ' : 'giocata · ') + S[f].n, h: '/?t=' + x.id, cls: CL[worldOf(f)] }))).catch(() => [])))
+   .then(all => { TIDX = [].concat(...all); store.set('tidx', TIDX); return TIDX; }); };
  const draw = q => {
   q = (q || '').toLowerCase().trim();
-  const items = SEARCH_IDX.filter(it => !q || it.t.toLowerCase().includes(q) || (it.s || '').toLowerCase().includes(q)).slice(0, 7);
-  res.innerHTML = items.map(it => `<a class="crow ${it.cls}" href="${esc(it.h)}">${it.pt || '<span class="dot">✦</span>'}<div><b>${esc(it.t)}</b><span>${esc(it.s)}</span></div></a>`).join('') || `<p class="hint" style="margin:6px 4px">Premi invio per cercare “${esc(q)}” in tutto il forum.</p>`;
+  const pool = q ? SEARCH_IDX.concat(TIDX || []) : SEARCH_IDX;
+  const items = pool.filter(it => !q || it.t.toLowerCase().includes(q) || (it.s || '').toLowerCase().includes(q)).slice(0, 7);
+  res.innerHTML = items.map(it => `<a class="crow ${it.cls}" href="${esc(it.h)}">${it.pt || '<span class="dot">✦</span>'}<div><b>${esc(it.t)}</b><span>${esc(it.s)}</span></div></a>`).join('') || `<p class="hint" style="margin:6px 4px">Nessun nome, luogo o giocata con queste parole.</p>`;
  };
  inp.addEventListener('input', () => draw(inp.value));
- $('#tc-sf', pc).addEventListener('submit', e => { e.preventDefault(); const q = inp.value.trim(); if (q) location.href = '/?act=Search&q=' + encodeURIComponent(q) + '&f=0'; });
- pc.addEventListener('tc-open', () => draw(inp.value));
+ $('#tc-sf', pc).addEventListener('submit', e => { e.preventDefault(); const a = $('a', res); if (a) location.href = a.href; });
+ pc.addEventListener('tc-open', () => { draw(inp.value); loadT().then(() => draw(inp.value)); });
  /* sussurri: la tagboard di ForumFree, se attiva */
  const tag = $('#tagboard') || $('.tag');
  const ps = $('#pop-sussurri', root);
@@ -623,6 +630,8 @@ function topicPage(view) {
   $('.tc-form', r).appendChild(form); box.appendChild(r);
   /* come nel prototipo: segnaposto, "il prossimo turno passerà a…", Anteprima e Invia */
   const fw = $('.tc-form', r), ta = $('textarea', fw);
+  /* ForumFree separa i pulsanti con &nbsp;: in una riga flessibile diventerebbero spazi in più */
+  $$('.Justify .left, .Justify .right', fw).forEach(el => [...el.childNodes].forEach(n => { if (n.nodeType === 3 && !n.textContent.replace(/[\s\u00a0]/g, '')) n.remove(); }));
   if (ta && !ta.getAttribute('placeholder')) ta.setAttribute('placeholder', 'La notte aspetta il tuo turno' + (ME ? ', ' + ME.n.split(' ')[0] : '') + '…');
   const mi = ME ? order.findIndex(p => p.mid === ME.id) : -1, nx = mi >= 0 && order.length > 1 ? order[(mi + 1) % order.length] : null;
   const bl = $('.bottom-editor .left', fw); if (bl && nx) bl.insertAdjacentHTML('afterbegin', `<span class="tc-next">Il prossimo turno passerà a ${esc(nx.n.split(' ')[0])}</span>`);
@@ -702,8 +711,10 @@ function genericHead() {
  const mt = $('.mtitle', c), raw = tx(mt) || d.title.replace(/\s*-\s*Tre Cieli\s*$/i, '').trim(); if (!raw || /^tre cieli$/i.test(raw)) return;
  const w = raw.split(' '), last = w.length > 1 ? w.pop() : '';
  const h = d.createElement('header'); h.className = 'tc-ghead';
- h.innerHTML = `<div class="k">Tre Cieli</div><h1>${esc(w.join(' '))}${last ? ' <em>' + esc(last) + '</em>' : ''}</h1>`;
- const nav = $('ul.nav', c); if (nav && nav.parentNode === c) nav.after(h); else c.prepend(h);
+ const nav = $('ul.nav', c), links = nav ? $$('a', nav).map(a => [tx(a), a.getAttribute('href')]).filter(l => l[0] && l[1]) : [];
+ if (!links.length) links.push(['Tre Cieli', '/']);
+ h.innerHTML = `<div class="k">${links.map(l => `<a href="${esc(l[1])}">${esc(l[0])}</a>`).join('<i>✦</i>')}<i>✦</i><span>${esc(raw)}</span></div><h1>${esc(w.join(' '))}${last ? ' <em>' + esc(last) + '</em>' : ''}</h1>`;
+ if (nav && nav.parentNode === c) { nav.after(h); nav.classList.add('tc-dup'); } else c.prepend(h);
  if (mt) { const mb = mt.closest('.mback') || mt; mb.classList.add('tc-dup'); }
 }
 
@@ -729,7 +740,8 @@ function boot() {
  skyLayers(); bar();
  hideFF($('.Fixed'), $('.menuwrap.Ghost'), $('.menuwrap'));
  const view = d.createElement('main'); view.id = 'tc-main'; root.appendChild(view);
- const page = body.id;
+ /* le pagine di errore di ForumFree hanno id="board" e la classe error: la carta ad arco arriva da Colori e stili */
+ const page = body.classList.contains('error') ? 'error' : body.id;
  let ok = false;
  try {
   if (page === 'board') {
@@ -745,7 +757,8 @@ function boot() {
   else if (page === 'topic') ok = topicPage(view);
   else if (page === 'profile') ok = profilePage(view);
  } catch (e) { console.error('Tre Cieli:', e); ok = false; }
- if (!ok) { view.remove(); html.classList.add('tc-generic'); setW('soglia'); try { genericHead(); } catch (e) { console.error('Tre Cieli:', e); } }
+ if (page === 'error') { view.remove(); html.classList.add('tc-error'); setW('soglia'); }
+ else if (!ok) { view.remove(); html.classList.add('tc-generic'); setW('soglia'); try { genericHead(); } catch (e) { console.error('Tre Cieli:', e); } }
  else if (page !== 'board') { body.classList.add('v-page'); navOn(NAVW); reveal(view); }
  searchIndex(); pops(); almanac(); turns();
  /* scorciatoie interne: le arcate, la barra delle tavole, i pulsanti che scendono a una parte della pagina */
